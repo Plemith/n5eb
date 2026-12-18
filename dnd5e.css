@@ -18981,19 +18981,24 @@ document-embed.spells ul li {
   stroke: white;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools {
+  --pool-height: 25px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(4, 25px);
+  grid-template-rows: repeat(4, var(--pool-height));
   gap: 3px;
   min-width: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter-group {
   display: grid;
+  height: var(--pool-height);
+  min-height: 0;
+  box-sizing: border-box;
   margin: 0;
+  padding: 0;
   gap: 0;
   min-width: 0;
-  grid-template-columns: 65px minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: stretch;
   background: var(--ink);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter-group > .label {
@@ -19005,8 +19010,12 @@ document-embed.spells ul li {
   font-size: 11px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter {
+  box-sizing: border-box;
   min-width: 0;
-  height: 100%;
+  min-height: 0;
+  height: var(--pool-height);
+  margin: 0;
+  padding: 0;
   border: var(--rule);
   border-radius: 0;
   background: #101419;
@@ -19024,6 +19033,7 @@ document-embed.spells ul li {
   border-left: var(--rule);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter .tmp input {
+  min-height: 0;
   padding: 0;
   color: #c0e2ff;
   font-size: 11px;
