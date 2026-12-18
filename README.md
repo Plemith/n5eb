@@ -10,17 +10,19 @@ The Game System within Foundry was made by [Benni](https://github.com/ImBenni)
 This game system offers a wide variety of Items in-built to the System's Compendium Packs. Such as all the classes, subclasses, items, jutsus and etc.
 The Compendiums was made and being managed by [Liviu50](https://github.com/Liviu50)'s Team
 
-## Installation Instructions for the OriginalPlemith fork
+## Installation Instructions for Plemith's fork
 
 This test build shares the `n5eb` system ID with upstream. Back up your worlds and use a separate Foundry User Data folder for side-by-side testing.
 
 In Foundry Setup, open **Game Systems → Install System** and paste this manifest URL.
 
 ```text
-https://raw.githubusercontent.com/OriginalPlemith/n5eb/foundry-test/system.json
+https://raw.githubusercontent.com/Plemith/n5eb/foundry-test/system.json
 ```
 
-Use **Check for Update** on this system after a successful [test build](https://github.com/OriginalPlemith/n5eb/actions/workflows/test-build.yml). Each push to main rebuilds the [compiled package](https://github.com/OriginalPlemith/n5eb/archive/refs/heads/foundry-test.zip). The source branch is for development. Use the manifest above for installation and updates.
+Use **Check for Update** on this system after a successful [test build](https://github.com/Plemith/n5eb/actions/workflows/test-build.yml). Each push to main rebuilds the [compiled package](https://github.com/Plemith/n5eb/archive/refs/heads/foundry-test.zip). The source branch is for development. Use the manifest above for installation and updates.
+
+Custom character sheet portrait cloud artwork adapted from [Dropoo 83 on Vecteezy](https://www.vecteezy.com/vector-art/71173517-handpainted-collection-of-auspicious-clouds-and-moire-patterns-in-chinese-style), under the Vecteezy Free License.
 
 ## Modified Modules
 

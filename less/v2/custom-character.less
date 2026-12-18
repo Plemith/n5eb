@@ -1,5 +1,5 @@
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) {
-  --dnd5e-sheet-header-height: 250px;
+  --dnd5e-sheet-header-height: 254px;
   --ink: #17151b;
   --trim: #bfa27b;
   --rule: 1px solid rgb(231 204 157 / 32%);
@@ -16,7 +16,7 @@
 
   .sheet-header.shinobi-header {
     display: grid;
-    grid-template-columns: 228px minmax(0, 1fr);
+    grid-template-columns: 264px minmax(0, 1fr);
     align-items: start;
     gap: 12px;
     padding: 32px 14px 10px;
@@ -40,17 +40,24 @@
       --portrait-top: 2px;
       --portrait-center-x: 130px;
       --portrait-center-y: 96px;
-      width: 228px;
-      height: 194px;
-      &::before {
+      width: 264px;
+      height: 210px;
+      @import "custom-portrait-ornament.less";
+      &::before, &::after {
         content: "";
         position: absolute;
-        // Match the ornament viewBox (-5 -2 244 210) to the portrait coordinates.
-        inset: -2px -11px -14px -5px;
-        background: url("ui/n5eb-portrait-ornament.svg") center / 100% 100% no-repeat;
-        z-index: 4;
+        // Each half of the raster composition shares the portrait coordinate space.
+        left: -22px;
+        top: -10px;
+        width: 300px;
+        height: 230px;
+        background-image: @portrait-ornament;
+        background-size: 200% 100%;
+        background-repeat: no-repeat;
         pointer-events: none;
       }
+      &::before { background-position: left center; z-index: 2; }
+      &::after { background-position: right center; z-index: 4; }
     }
     .portrait {
       position: absolute;
@@ -64,7 +71,7 @@
       border: 2px solid #e5c68b;
       border-radius: 50%;
       background: radial-gradient(circle, #52313a 0%, #211922 72%);
-      box-shadow: 0 0 0 3px #251822, 0 0 0 4px #b69b69, 0 4px 13px #100b14;
+      box-shadow: none;
       img, video {
         display: block;
         width: 100%;
@@ -100,6 +107,8 @@
         top: var(--portrait-center-y);
         width: 26px;
         height: 38px;
+        display: grid;
+        place-items: center;
         // Place each center on an outer arc and orient the flame along its tangent.
         transform: translate(-50%, -50%) rotate(var(--arc-angle)) translateX(112px) rotate(-180deg);
         min-width: 0;
@@ -110,16 +119,15 @@
         box-shadow: none;
         pointer-events: auto;
         cursor: pointer;
-        color: #916b38;
-        svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-        .flame-outline { fill: #34232e; stroke: #e4c48b; stroke-width: 1.5px; stroke-linejoin: round; }
-        .flame-core { fill: #8b5e37; opacity: .65; }
+        svg { width: 22px; height: 34px; overflow: visible; pointer-events: none; }
+        .flame-outline { stroke: #c3a16b; stroke-width: 1.5px; stroke-linejoin: round; }
+        .flame-core { stroke: #b38e54; stroke-width: .72px; stroke-linejoin: round; }
         &[data-n="1"] { --arc-angle: 150deg; }
         &[data-n="2"] { --arc-angle: 176deg; }
         &[data-n="3"] { --arc-angle: 202deg; }
         &[aria-pressed="true"] {
-          .flame-outline { fill: #e26c24; stroke: #ffe3a3; filter: drop-shadow(0 0 2px #ee8e48); }
-          .flame-core { fill: #fff0af; opacity: 1; }
+          .flame-outline { stroke: #f1ca76; }
+          .flame-core { stroke: #ffe3a3; }
         }
         &:not(:disabled):is(:hover, :focus-visible) {
           background: transparent;
