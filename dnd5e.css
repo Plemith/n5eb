@@ -18845,6 +18845,11 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem {
   position: relative;
   isolation: isolate;
+  --portrait-size: 188px;
+  --portrait-left: 36px;
+  --portrait-top: 2px;
+  --portrait-center-x: 130px;
+  --portrait-center-y: 96px;
   width: 228px;
   height: 194px;
 }
@@ -18858,11 +18863,11 @@ document-embed.spells ul li {
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait {
   position: absolute;
-  left: 36px;
-  top: 2px;
+  left: var(--portrait-left);
+  top: var(--portrait-top);
   z-index: 3;
-  width: 188px;
-  height: 188px;
+  width: var(--portrait-size);
+  height: var(--portrait-size);
   overflow: hidden;
   box-sizing: border-box;
   border: 2px solid #e5c68b;
@@ -18904,8 +18909,11 @@ document-embed.spells ul li {
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip {
   position: absolute;
-  width: 35px;
-  height: 43px;
+  left: var(--portrait-center-x);
+  top: var(--portrait-center-y);
+  width: 26px;
+  height: 38px;
+  transform: translate(-50%, -50%) rotate(var(--arc-angle)) translateX(112px) rotate(-180deg);
   min-width: 0;
   padding: 0;
   margin: 0;
@@ -18925,7 +18933,7 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip .flame-outline {
   fill: #34232e;
   stroke: #e4c48b;
-  stroke-width: 1.8px;
+  stroke-width: 1.5px;
   stroke-linejoin: round;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip .flame-core {
@@ -18933,24 +18941,18 @@ document-embed.spells ul li {
   opacity: 0.65;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip[data-n="1"] {
-  left: 16px;
-  top: 126px;
-  transform: rotate(-29deg);
+  --arc-angle: 150deg;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip[data-n="2"] {
-  left: 4px;
-  top: 74px;
-  transform: rotate(4deg);
+  --arc-angle: 176deg;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip[data-n="3"] {
-  left: 19px;
-  top: 25px;
-  transform: rotate(37deg);
+  --arc-angle: 202deg;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip[aria-pressed="true"] .flame-outline {
   fill: #e26c24;
   stroke: #ffe3a3;
-  filter: drop-shadow(0 0 4px #ee8e48);
+  filter: drop-shadow(0 0 2px #ee8e48);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip[aria-pressed="true"] .flame-core {
   fill: #fff0af;
