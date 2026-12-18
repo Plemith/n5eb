@@ -18794,6 +18794,42 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .main-content {
   grid-template-columns: minmax(0, 1fr);
 }
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] {
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] > .left,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] > .right {
+  min-width: 0;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] > .right .top .saves {
+  display: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] > .right .top .pills-lg {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] .skills,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] .tools {
+  width: 100%;
+  min-width: 0;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] .skills > ul,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] .tools > ul {
+  columns: 212px 2;
+  column-gap: 16px;
+  padding-inline: 12px;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] .skills > ul > li,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] .tools > ul > li {
+  break-inside: avoid;
+  gap: 5px;
+  padding-inline: 2px;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] .skills > ul > li .name,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] .tools > ul > li .name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
@@ -18908,7 +18944,7 @@ document-embed.spells ul li {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+  gap: 6px;
   box-sizing: border-box;
   border: 2px solid #e5c68b;
   background: radial-gradient(circle, #211d21, #080709 78%);
