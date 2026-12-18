@@ -1,26 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 194">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 228 194">
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2=".6" y2="1">
-      <stop stop-color="#f8df9f"/>
-      <stop offset=".5" stop-color="#b98e4f"/>
-      <stop offset="1" stop-color="#f6d59b"/>
+    <linearGradient id="gilded" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#ffe1a0"/>
+      <stop offset=".52" stop-color="#c29650"/>
+      <stop offset="1" stop-color="#f5d28a"/>
     </linearGradient>
-    <linearGradient id="ember" x1="0" y1="1" x2=".6" y2="0">
-      <stop stop-color="#8c492e"/>
-      <stop offset="1" stop-color="#c98848"/>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#c48847"/>
+      <stop offset=".48" stop-color="#9f5933"/>
+      <stop offset="1" stop-color="#7b3d27"/>
     </linearGradient>
+    <path id="cloud-outline" d="M 222.25 125.97 A 97 97 0 0 1 37.75 125.97
+C 35 118 41 113 49 116
+C 60 110 74 116 73 130
+C 84 126 93 133 90 145
+C 101 141 111 150 108 159
+C 118 157 125 166 130 172
+C 135 166 142 157 152 159
+C 149 150 159 141 170 145
+C 167 133 176 126 187 130
+C 186 116 200 110 211 116
+C 219 113 225 118 222.25 125.97 Z"/>
+    <clipPath id="rim-clip"><circle cx="130" cy="96" r="98"/></clipPath>
+    <clipPath id="cloud-clip"><use xlink:href="#cloud-outline"/></clipPath>
   </defs>
-  <!-- Low cloud scrolls tucked under the left and right rim. -->
-  <g stroke-linejoin="round" stroke-linecap="round">
-    <path d="M12 137 C18 150 29 146 36 132 C31 149 38 155 43 156 C51 151 61 157 61 166 C76 160 88 173 84 181 C67 176 58 192 41 184 C24 190 12 179 13 167 C5 159 7 148 12 137 Z"
-          fill="url(#ember)" stroke="url(#gold)" stroke-width="2.5"/>
-    <path d="M14 161 C20 151 33 153 34 163 C35 171 24 174 21 167 C20 163 25 160 27 165 M31 177 C39 169 46 175 51 179 C61 184 70 178 70 175"
-          fill="none" stroke="#f0cf8f" stroke-width="1.8"/>
-    <path d="M47 168 C62 182 80 188 103 186 C120 185 125 192 143 188 C157 184 171 187 184 183 C195 180 199 172 203 164 C214 166 223 152 225 143 C229 156 224 169 216 176 C204 189 192 192 176 190 C165 195 150 191 138 192 C117 192 108 189 94 190 C72 190 56 183 47 168 Z"
-          fill="url(#ember)" stroke="url(#gold)" stroke-width="2.2"/>
-    <path d="M205 180 C216 177 220 169 217 165 C211 161 205 169 209 173 M175 187 C184 184 188 179 184 176"
-          fill="none" stroke="#f0cf8f" stroke-width="1.7"/>
-    <path d="M15 142 C10 130 18 119 23 115 C20 128 26 135 28 142 C22 137 19 139 15 142 Z"
-          fill="url(#gold)" stroke="#583629" stroke-width=".9"/>
+  <!-- The outer arc is concentric with the 188px portrait and its 4px ring. -->
+  <g clip-path="url(#rim-clip)">
+    <use xlink:href="#cloud-outline" fill="url(#cloud)" stroke="#49271e" stroke-width="2.2" stroke-linejoin="round"/>
+    <use xlink:href="#cloud-outline" fill="none" stroke="url(#gilded)" stroke-width="1.6" stroke-linejoin="round"/>
+    <g clip-path="url(#cloud-clip)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 218.99 126.61 A 94 94 0 0 1 41.01 126.61" stroke="#f5d496" stroke-width="1"/>
+      <g stroke="#f3ce87" stroke-width="1.65">
+        <path id="left-scroll" d="M 43 125 C 47 120 55 120 59 126 C 64 133 59 140 53 137 C 48 135 49 129 54 130 C 57 131 55 134 53 133
+  M 56 145 C 61 139 70 137 75 142 C 81 148 77 155 70 153 C 65 151 65 146 70 146 C 73 146 74 149 71 150
+  M 78 164 C 83 154 95 151 101 157 C 105 161 101 167 96 165"/>
+        <use xlink:href="#left-scroll" transform="translate(260 0) scale(-1 1)"/>
+        <path d="M 100 174 Q 115 163 130 179 Q 145 163 160 174 M 115 184 Q 130 176 145 184"/>
+      </g>
+    </g>
   </g>
 </svg>

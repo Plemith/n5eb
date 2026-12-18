@@ -35,6 +35,11 @@
     .portrait-emblem {
       position: relative;
       isolation: isolate;
+      --portrait-size: 188px;
+      --portrait-left: 36px;
+      --portrait-top: 2px;
+      --portrait-center-x: 130px;
+      --portrait-center-y: 96px;
       width: 228px;
       height: 194px;
       &::before {
@@ -48,11 +53,11 @@
     }
     .portrait {
       position: absolute;
-      left: 36px;
-      top: 2px;
+      left: var(--portrait-left);
+      top: var(--portrait-top);
       z-index: 3;
-      width: 188px;
-      height: 188px;
+      width: var(--portrait-size);
+      height: var(--portrait-size);
       overflow: hidden;
       box-sizing: border-box;
       border: 2px solid #e5c68b;
@@ -90,8 +95,12 @@
       pointer-events: none;
       .flame-pip {
         position: absolute;
-        width: 35px;
-        height: 43px;
+        left: var(--portrait-center-x);
+        top: var(--portrait-center-y);
+        width: 26px;
+        height: 38px;
+        // Place each center on an outer arc and orient the flame along its tangent.
+        transform: translate(-50%, -50%) rotate(var(--arc-angle)) translateX(112px) rotate(-180deg);
         min-width: 0;
         padding: 0;
         margin: 0;
@@ -102,13 +111,13 @@
         cursor: pointer;
         color: #916b38;
         svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-        .flame-outline { fill: #34232e; stroke: #e4c48b; stroke-width: 1.8px; stroke-linejoin: round; }
+        .flame-outline { fill: #34232e; stroke: #e4c48b; stroke-width: 1.5px; stroke-linejoin: round; }
         .flame-core { fill: #8b5e37; opacity: .65; }
-        &[data-n="1"] { left: 16px; top: 126px; transform: rotate(-29deg); }
-        &[data-n="2"] { left: 4px; top: 74px; transform: rotate(4deg); }
-        &[data-n="3"] { left: 19px; top: 25px; transform: rotate(37deg); }
+        &[data-n="1"] { --arc-angle: 150deg; }
+        &[data-n="2"] { --arc-angle: 176deg; }
+        &[data-n="3"] { --arc-angle: 202deg; }
         &[aria-pressed="true"] {
-          .flame-outline { fill: #e26c24; stroke: #ffe3a3; filter: drop-shadow(0 0 4px #ee8e48); }
+          .flame-outline { fill: #e26c24; stroke: #ffe3a3; filter: drop-shadow(0 0 2px #ee8e48); }
           .flame-core { fill: #fff0af; opacity: 1; }
         }
         &:not(:disabled):is(:hover, :focus-visible) {
