@@ -2,10 +2,9 @@
 
 ![](https://github.com/ImBenni/n5eb/blob/main/ui/official/n5eb-repo.jpg)
 
-![](https://img.shields.io/github/v/release/ImBenni/n5eb?label=Latest%20Version)
 ![](https://img.shields.io/badge/FoundryVTT%20Compatibility-V13%2B%20%7C%20V14%20Verified-orange)
 
-This is the official implementation of the N5e System for Foundry VTT.
+This fork builds N5eB for testing on Foundry VTT.
 The Game System within Foundry was made by [Benni](https://github.com/ImBenni)
 
 This game system offers a wide variety of Items in-built to the System's Compendium Packs. Such as all the classes, subclasses, items, jutsus and etc.
@@ -15,14 +14,13 @@ The Compendiums was made and being managed by [Liviu50](https://github.com/Liviu
 
 This test build shares the `n5eb` system ID with upstream. Back up your worlds and use a separate Foundry User Data folder for side-by-side testing.
 
-To install and use the N5eB system for Foundry, simply paste the following URL into the
-**Install System** dialog on the Setup menu of the application.
+In Foundry Setup, open **Game Systems → Install System** and paste this manifest URL.
 
-(https://github.com/OriginalPlemith/n5eb/releases/latest/download/system.json)
+```text
+https://raw.githubusercontent.com/OriginalPlemith/n5eb/foundry-test/system.json
+```
 
-If you wish to manually install the system, you can download the release you want from the
-[Releases Page](https://github.com/OriginalPlemith/n5eb/releases) on github and extract it into the `Data/systems/n5eb`
-folder.
+Use **Check for Update** on this system after a successful [test build](https://github.com/OriginalPlemith/n5eb/actions/workflows/test-build.yml). Each push to main rebuilds the [compiled package](https://github.com/OriginalPlemith/n5eb/archive/refs/heads/foundry-test.zip). The source branch is for development. Use the manifest above for installation and updates.
 
 ## Modified Modules
 

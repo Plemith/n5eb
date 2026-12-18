@@ -8,8 +8,8 @@
     "verified": "14"
   },
   "url": "https://github.com/OriginalPlemith/n5eb",
-  "manifest": "https://github.com/OriginalPlemith/n5eb/releases/latest/download/system.json",
-  "download": "https://github.com/OriginalPlemith/n5eb/releases/download/v3.1.2/n5eb.zip",
+  "manifest": "https://raw.githubusercontent.com/OriginalPlemith/n5eb/foundry-test/system.json",
+  "download": "https://github.com/OriginalPlemith/n5eb/archive/refs/heads/foundry-test.zip",
   "authors": [
     {
       "name": "Benni",
@@ -1222,5 +1222,5 @@
   },
   "readme": "https://github.com/OriginalPlemith/n5eb/blob/main/README.md",
   "bugs": "https://github.com/OriginalPlemith/n5eb/issues",
-  "changelog": "https://github.com/OriginalPlemith/n5eb/releases"
+  "changelog": "https://github.com/OriginalPlemith/n5eb/commits/main/"
 }

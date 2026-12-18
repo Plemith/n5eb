@@ -81,3 +81,26 @@ jobs:
           git cat-file -e "$tree:dnd5e.mjs"
           commit=$(git commit-tree "$tree" "${parent[@]}" -m "Foundry test build from $GITHUB_SHA")
           git push origin "$commit:refs/heads/foundry-test"
+      - name: Verify public Foundry downloads
+        run: |
+          set -euo pipefail
+          url=$(node -p "require('./out/system.json').manifest")
+          zip=$(node -p "require('./out/system.json').download")
+          for i in {1..12}; do
+            if curl -fsSL --retry 2 "$url" -o "$RUNNER_TEMP/public.json" && cmp -s out/system.json "$RUNNER_TEMP/public.json"; then
+              break
+            fi
+            sleep 30
+          done
+          cmp out/system.json "$RUNNER_TEMP/public.json"
+          curl -fsSL --retry 3 "$zip" -o "$RUNNER_TEMP/build.zip"
+          python3 - "$RUNNER_TEMP/build.zip" <<'PY'
+          import pathlib, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              for path in pathlib.Path('out').rglob('*'):
+                  if path.is_file():
+                      name = 'n5eb-foundry-test/' + path.relative_to('out').as_posix()
+                      if archive.read(name) != path.read_bytes():
+                          raise ValueError(name)
+          print('Public ZIP matches the staged build.')
+          PY
