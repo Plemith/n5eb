@@ -27,6 +27,7 @@ const DND5E_COMPATIBILITY_SETTING_ALIASES = new Set([
   "disableConcentration",
   "honorScore",
   "metricLengthUnits",
+  "metricWeightUnits",
   "sanityScore"
 ]);
 
