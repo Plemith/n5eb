@@ -11,15 +11,17 @@ The Game System within Foundry was made by [Benni](https://github.com/ImBenni)
 This game system offers a wide variety of Items in-built to the System's Compendium Packs. Such as all the classes, subclasses, items, jutsus and etc.
 The Compendiums was made and being managed by [Liviu50](https://github.com/Liviu50)'s Team
 
-## Installation Instructions
+## Installation Instructions for the OriginalPlemith fork
+
+This test build shares the `n5eb` system ID with upstream. Back up your worlds and use a separate Foundry User Data folder for side-by-side testing.
 
 To install and use the N5eB system for Foundry, simply paste the following URL into the
 **Install System** dialog on the Setup menu of the application.
 
-(https://raw.githubusercontent.com/ImBenni/n5eb/main/system.json)
+(https://github.com/OriginalPlemith/n5eb/releases/latest/download/system.json)
 
 If you wish to manually install the system, you can download the release you want from the
-[Releases Page](https://github.com/ImBenni/n5eb/releases) on github and extract it into the `Data/systems/n5eb`
+[Releases Page](https://github.com/OriginalPlemith/n5eb/releases) on github and extract it into the `Data/systems/n5eb`
 folder.
 
 ## Modified Modules
