@@ -72022,6 +72022,13 @@ function escapeHTML(value) {
   return Handlebars.escapeExpression(value ?? "");
 }
 
+/** Opt-in character layout. Keep shared mechanics and templates on the base sheet. */
+class N5eCustomCharacterSheet extends CharacterActorSheet {
+  static DEFAULT_OPTIONS = {
+    classes: ["n5eb-custom-character"]
+  };
+}
+
 /**
  * An abstract class that implements functionality for sheets that contain multiple actors.
  * @extends {BaseActorSheet}
@@ -79348,6 +79355,7 @@ var _module$u = /*#__PURE__*/Object.freeze({
   LanguagesConfig: LanguagesConfig,
   LongRestDialog: LongRestDialog,
   MultiActorSheet: MultiActorSheet,
+  N5eCustomCharacterSheet: N5eCustomCharacterSheet,
   NPCActorSheet: NPCActorSheet,
   NpcBuilderConfig: NpcBuilderConfig,
   ShortRestDialog: ShortRestDialog,
@@ -105595,6 +105603,13 @@ Hooks.once("init", function() {
     types: ["character"],
     makeDefault: true,
     label: "DND5E.SheetClass.Character"
+  });
+  DocumentSheetConfig.registerSheet(Actor, "n5eb", N5eCustomCharacterSheet, {
+    types: ["character"],
+    makeDefault: false,
+    canConfigure: true,
+    canBeDefault: false,
+    label: "N5eB Custom Character Sheet"
   });
   DocumentSheetConfig.registerSheet(Actor, "n5eb", NPCActorSheet, {
     types: ["npc"],
