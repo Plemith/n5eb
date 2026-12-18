@@ -133,7 +133,21 @@
         &:hover, &:focus-visible { color: #ffda94; }
         i { font-size: 16px; }
       }
-      &[open] .exhaustion-toggle i { transform: rotate(180deg); }
+      &[open] .exhaustion-toggle {
+        position: relative;
+        z-index: 1;
+        background: var(--dnd5e-background-card, #25232b);
+        border-bottom: 0;
+        // Bridge the tray border under the caret so there is one continuous surface.
+        &::after {
+          content: "";
+          position: absolute;
+          inset: auto 0 -1px;
+          height: 1px;
+          background: var(--dnd5e-background-card, #25232b);
+        }
+        i { transform: rotate(180deg); }
+      }
       .exhaustion-panel {
         display: flex;
         justify-content: center;
