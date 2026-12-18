@@ -1,3 +1,4 @@
+import { migrateJutsuRank } from "./jutsu-rank.mjs";
 import { getRulesVersion } from "../../enrichers.mjs";
 import {
   CLASSMOD_ARTS_MECHANICAL_RANK, getClassmodArtRankLabel, getClassmodArtsCastingKey,
@@ -497,7 +498,7 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
     ActivitiesTemplate.migrateActivities(source);
     SpellData.#migrateJutsuConsumption(source);
     SpellData.#migrateActivation(source);
-    SpellData.#migrateJutsuData(source);
+    migrateJutsuRank(source, SpellData);
     SpellData.#migrateTarget(source);
     SpellData.#migratePreparation(source);
     SpellData.#migrateSourceItem(source);
@@ -718,24 +719,6 @@ export default class SpellData extends ItemDataModel.mixin(ActivitiesTemplate, I
     if ( !value ) return false;
     const trimmed = `${value}`.trim();
     return Number.isNumeric(trimmed) || /^\{.*"mode".*"value".*\}$/.test(trimmed);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Derive jutsu compatibility data from legacy spell level data.
-   * @param {object} source  The candidate source data from which the model will be constructed.
-   */
-  static #migrateJutsuData(source) {
-    if ( isClassmodArtItem(source) ) {
-      source.rank = CLASSMOD_ARTS_MECHANICAL_RANK;
-      source.level = SpellData.levelForRank(CLASSMOD_ARTS_MECHANICAL_RANK);
-      return;
-    }
-
-    const rank = SpellData.resolveRank(source.rank, source.level);
-    if ( rank ) source.rank = rank;
-    else source.rank = "d";
   }
 
   /* -------------------------------------------- */

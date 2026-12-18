@@ -1,3 +1,4 @@
+import { droppedRank, droppedRankChanges, snapshotJutsuDrops } from "../../../data/item/jutsu-rank.mjs";
 import * as Trait from "../../../documents/actor/trait.mjs";
 import Item5e from "../../../documents/item.mjs";
 import {
@@ -62,6 +63,7 @@ function serializeSetField(value) {
  */
 function prepareActorDropItemData(item) {
   const isDocument = item instanceof foundry.abstract.Document;
+  const rank = droppedRank(item, CONFIG.Item.dataModels.spell);
   const itemData = isDocument
     ? (item.pack
       ? game.items.fromCompendium(item, { clearSort: false, keepId: true, clearOwnership: false })
@@ -69,6 +71,10 @@ function prepareActorDropItemData(item) {
     : foundry.utils.deepClone(item);
   if ( itemData.type !== "spell" ) return itemData;
 
+  if ( rank ) {
+    itemData.system.rank = rank;
+    itemData.system.level = CONFIG.Item.dataModels.spell.levelForRank(rank);
+  }
   const jutsu = isDocument ? item.system?.jutsu : itemData.system?.jutsu;
   if ( !jutsu ) return itemData;
   itemData.system.jutsu ??= {};
@@ -77,31 +83,27 @@ function prepareActorDropItemData(item) {
   return itemData;
 }
 
-/**
- * Reconcile Jutsu SetField values on newly-created actor copies.
- * @param {Item5e[]} items    Created embedded Items.
- * @param {object[]} sources  Serialized creation data in matching order.
- * @returns {Promise<void>}
- */
-async function reconcileDroppedJutsuMetadata(items, sources) {
-  await Promise.all(items.map((item, index) => {
-    if ( item.type !== "spell" ) return null;
-    const jutsu = sources[index]?.system?.jutsu;
-    if ( !jutsu ) return null;
-
-    const components = serializeSetField(jutsu.components);
-    const keywords = serializeSetField(jutsu.keywords);
-    const hasComponents = (item.system.jutsu.components.size === components.length)
-      && components.every(component => item.system.jutsu.components.has(component));
-    const hasKeywords = (item.system.jutsu.keywords.size === keywords.length)
-      && keywords.every(keyword => item.system.jutsu.keywords.has(keyword));
-    if ( hasComponents && hasKeywords ) return null;
-
-    return item.update({
-      "system.jutsu.components": components,
-      "system.jutsu.keywords": keywords
-    }, { render: false });
+/** Preserve the source fields across Foundry creation and repair only new copies. */
+async function createDroppedItems(toCreate, parent) {
+  const SpellData = CONFIG.Item.dataModels.spell;
+  const sources = snapshotJutsuDrops(toCreate, SpellData);
+  const created = await Item5e.createDocuments(toCreate, { parent, keepId: true });
+  await Promise.all(created.map(item => {
+    const source = sources.get(item.id);
+    if ( !source || (item.type !== "spell") ) return;
+    const changes = droppedRankChanges(item, source.rank, SpellData);
+    if ( source.jutsu ) {
+      for ( const key of ["components", "keywords"] ) {
+        const values = serializeSetField(source.jutsu[key]);
+        const current = item.system.jutsu[key];
+        if ( (current.size !== values.length) || !values.every(value => current.has(value)) ) {
+          changes[`system.jutsu.${key}`] = values;
+        }
+      }
+    }
+    if ( Object.keys(changes).length ) return item.update(changes);
   }));
+  return created;
 }
 
 /**
@@ -2112,8 +2114,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
         return this._onDropSingleItem(event, itemData, { container: container.id });
       }
     });
-    const created = await Item5e.createDocuments(toCreate, { parent: this.inventorySource, keepId: true });
-    await reconcileDroppedJutsuMetadata(created, toCreate);
+    const created = await createDroppedItems(toCreate, this.inventorySource);
     if ( event._behavior === "move" ) item.delete({ deleteContents: true });
     return created;
   }
@@ -2170,33 +2171,9 @@ export default class BaseActorSheet extends PrimarySheetMixin(
         return this._onDropSingleItem(event, item);
       }
     });
-    const created = await Item5e.createDocuments(toCreate, { parent: this.inventorySource, keepId: true });
-    await reconcileDroppedJutsuMetadata(created, toCreate);
-    await this._onDropNormalizeJutsuRanks(created);
+    const created = await createDroppedItems(toCreate, this.inventorySource);
     if ( behavior === "move" ) items.forEach(i => i.delete({ deleteContents: true }));
     return created;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Normalize dropped jutsu ranks after document creation.
-   * @param {Item5e[]} items  Created items.
-   * @returns {Promise<void>}
-   * @protected
-   */
-  async _onDropNormalizeJutsuRanks(items) {
-    const SpellData = CONFIG.Item.dataModels.spell;
-    if ( !SpellData?.resolveRank ) return;
-    await Promise.all(items.map(item => {
-      if ( item.type !== "spell" ) return null;
-      const rank = SpellData.resolveRank(item.system.rank, item.system.level);
-      if ( !rank || (rank === item.system.rank) ) return null;
-      return item.update({
-        "system.rank": rank,
-        "system.level": SpellData.levelForRank(rank)
-      }, { render: false });
-    }));
   }
 
   /* -------------------------------------------- */

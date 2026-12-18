@@ -21,8 +21,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Test character dice preparation
-        run: node --test tests/class-dice.test.mjs
+      - name: Test character dice and jutsu drops
+        run: node --test tests/class-dice.test.mjs tests/jutsu-drop.test.mjs
       - name: Compile system and compendiums
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
