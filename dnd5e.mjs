@@ -345,6 +345,13 @@ Hooks.once("init", function() {
     makeDefault: true,
     label: "DND5E.SheetClass.Character"
   });
+  DocumentSheetConfig.registerSheet(Actor, "n5eb", applications.actor.N5eCustomCharacterSheet, {
+    types: ["character"],
+    makeDefault: false,
+    canConfigure: true,
+    canBeDefault: false,
+    label: "N5eB Custom Character Sheet"
+  });
   DocumentSheetConfig.registerSheet(Actor, "n5eb", applications.actor.NPCActorSheet, {
     types: ["npc"],
     makeDefault: true,
