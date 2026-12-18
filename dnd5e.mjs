@@ -72057,9 +72057,23 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     await super._onRender(context, options);
     if ( this.actor.limited ) return;
     this.element.classList.remove("sidebar-collapsed");
+    this._layoutInventory();
     this._syncDeathOverlay();
     const exhaustion = this.element.querySelector(".portrait-exhaustion");
     if ( exhaustion ) exhaustion.ontoggle = () => { this._portraitExhaustionOpen = exhaustion.open; };
+  }
+
+  /** The compact inventory omits the counter. Item attunement actions remain available. */
+  _renderAttunement() {}
+
+  _layoutInventory() {
+    const tab = this.element.querySelector('[data-application-part="inventory"]');
+    const inventory = tab?.querySelector(":scope > .inventory-element");
+    if ( !inventory ) return;
+    inventory.querySelector(':scope > .currency > [data-action="currency"]')?.remove();
+    // Leave list controls in their native component so filtering and width detection still work.
+    const top = tab.querySelector(":scope > .top");
+    if ( top ) inventory.prepend(top);
   }
 
   // Foundry replaces the header on render. Keep the outgoing overlay only for its fade.
