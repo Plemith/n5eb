@@ -72045,7 +72045,22 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     if ( this.actor.limited ) return context;
     context = await super._prepareSidebarContext(context, options);
     context.compactAbilities = this._prepareAbilities(context);
+    context.exhaustionOpen = this._portraitExhaustionOpen ?? false;
     return context;
+  }
+
+  /** @override */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    if ( this.actor.limited ) return;
+    this.element.classList.remove("sidebar-collapsed");
+    const exhaustion = this.element.querySelector(".portrait-exhaustion");
+    if ( exhaustion ) exhaustion.ontoggle = () => { this._portraitExhaustionOpen = exhaustion.open; };
+  }
+
+  /** @override */
+  _toggleSidebar(collapsed) {
+    return super._toggleSidebar(this.actor.limited ? collapsed : false);
   }
 }
 

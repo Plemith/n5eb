@@ -3,40 +3,6 @@
     {{!-- Character Card --}}
     <div class="card">
 
-        {{!-- Collapser --}}
-        <button type="button" class="sidebar-collapser collapser card-tab vertical unbutton always-interactive"
-            {{~#if sidebarCollapsed}} data-tooltip="JOURNAL.ViewExpand" aria-label="{{ localize 'JOURNAL.ViewExpand' }}"
-            {{~else}} data-tooltip="JOURNAL.ViewCollapse" aria-label="{{ localize 'JOURNAL.ViewCollapse' }}"{{/if}}
-            data-action="toggleSidebar">
-            <i class="fas fa-caret-{{#if sidebarCollapsed}}right{{else}}left{{/if}}" inert></i>
-        </button>
-
-        {{!-- Stats --}}
-        <div class="stats">
-
-            {{!-- AC & Exhaustion --}}
-            <div class="top">
-
-                {{#if exhaustion}}
-                <div class="pips" data-prop="system.attributes.exhaustion">
-                    {{#each exhaustion.left}}
-                    {{> ".pip" }}
-                    {{/each}}
-                </div>
-                {{/if}}
-
-                <span class="condition-title" data-tooltip="DND5E.Exhaustion"><i class="fa-solid fa-person-hiking" aria-hidden="true"></i></span>
-                {{#if exhaustion}}
-                <div class="pips" data-prop="system.attributes.exhaustion">
-                    {{#each exhaustion.right}}
-                    {{> ".pip" }}
-                    {{/each}}
-                </div>
-                {{/if}}
-            </div>
-
-        </div>
-
         {{!-- Death Saves --}}
         <div class="death-tray {{#if death.open}}open{{/if}}">
             <div class="death-saves">
