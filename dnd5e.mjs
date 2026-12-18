@@ -72022,11 +72022,31 @@ function escapeHTML(value) {
   return Handlebars.escapeExpression(value ?? "");
 }
 
-/** Opt-in character layout. Keep shared mechanics and templates on the base sheet. */
+/** Opt-in compact layout. All rolls and resource edits use the existing sheet actions. */
 class N5eCustomCharacterSheet extends CharacterActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["n5eb-custom-character"]
   };
+
+  /** @override */
+  _configureRenderParts(options) {
+    const parts = super._configureRenderParts(options);
+    if ( this.actor.limited ) return parts;
+    if ( parts.header ) parts.header = { ...parts.header, template: "systems/n5eb/templates/actors/custom-character-header.hbs" };
+    if ( parts.sidebar ) parts.sidebar = { ...parts.sidebar, template: "systems/n5eb/templates/actors/custom-character-sidebar.hbs" };
+    // Ability inputs live in the header. Never submit a second set of inputs.
+    delete parts.abilityScores;
+    return parts;
+  }
+
+  /** @override */
+  async _prepareHeaderContext(context, options) {
+    context = await super._prepareHeaderContext(context, options);
+    if ( this.actor.limited ) return context;
+    context = await super._prepareSidebarContext(context, options);
+    context.compactAbilities = this._prepareAbilities(context);
+    return context;
+  }
 }
 
 /**
