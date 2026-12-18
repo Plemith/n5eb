@@ -18856,8 +18856,8 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: url("ui/n5eb-portrait-ornament.svg") center / contain no-repeat;
+  inset: -2px -11px -14px -5px;
+  background: url("ui/n5eb-portrait-ornament.svg") center / 100% 100% no-repeat;
   z-index: 4;
   pointer-events: none;
 }
