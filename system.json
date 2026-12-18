@@ -1,15 +1,15 @@
 {
   "id": "n5eb",
-  "title": "N5eB - Naruto 5e Benni",
+  "title": "N5eB - Naruto 5e Benni (OriginalPlemith)",
   "description": "Naruto 5e Benni, a Naruto 5e system based on the D&D Fifth Edition system for Foundry Virtual Tabletop.",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "compatibility": {
     "minimum": "13.347",
     "verified": "14"
   },
-  "url": "https://github.com/ImBenni/n5eb",
-  "manifest": "https://github.com/ImBenni/n5eb/releases/latest/download/system.json",
-  "download": "https://github.com/ImBenni/n5eb/releases/latest/download/n5eb.zip",
+  "url": "https://github.com/OriginalPlemith/n5eb",
+  "manifest": "https://github.com/OriginalPlemith/n5eb/releases/latest/download/system.json",
+  "download": "https://github.com/OriginalPlemith/n5eb/releases/download/v3.1.2/n5eb.zip",
   "authors": [
     {
       "name": "Benni",
@@ -1211,18 +1211,7 @@
     },
     "needsMigrationVersion": "5.3.30",
     "compatibleMigrationVersion": "0.8",
-    "hotReload": {
-      "extensions": [
-        "css",
-        "hbs",
-        "json"
-      ],
-      "paths": [
-        "dnd5e.css",
-        "templates",
-        "lang"
-      ]
-    },
+    "hotReload": false,
     "n5eb": {
       "sourceBooks": {
         "Naruto 5e": "Naruto 5e",
@@ -1231,7 +1220,7 @@
       }
     }
   },
-  "readme": "https://github.com/ImBenni/n5eb/blob/v14/README.md",
-  "bugs": "https://github.com/ImBenni/n5eb/issues",
-  "changelog": "https://github.com/ImBenni/n5eb/releases"
+  "readme": "https://github.com/OriginalPlemith/n5eb/blob/main/README.md",
+  "bugs": "https://github.com/OriginalPlemith/n5eb/issues",
+  "changelog": "https://github.com/OriginalPlemith/n5eb/releases"
 }
