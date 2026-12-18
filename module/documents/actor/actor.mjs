@@ -366,13 +366,58 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
 
   /** @inheritDoc */
   prepareData() {
-    if ( this.system.modelProvider !== dnd5e ) return super.prepareData();
+    if ( this.system.modelProvider !== dnd5e ) {
+      super.prepareData();
+      this._resolveScaledUses();
+      return;
+    }
     this._clearCachedValues();
     this._preparationWarnings = [];
     this.labels = {};
     super.prepareData();
     this.items.forEach(item => item.prepareFinalAttributes());
+    this._resolveScaledUses();
     this._prepareSpellcasting();
+  }
+
+  /** Resolve any scale-based use limits still present after embedded data preparation. */
+  _resolveScaledUses() {
+    let scales;
+    const resolve = (uses, subject) => {
+      if ( typeof uses?.max !== "string" || !/@scale\./i.test(uses.max) ) return;
+      try {
+        const data = subject.getRollData({ deterministic: true });
+        const formula = uses.max.replace(/@scale\.([a-z0-9_.-]+)/gi, (token, path) => {
+          let scale = foundry.utils.getProperty(data.scale ?? {}, path)
+            ?? foundry.utils.getProperty(this.system.scale ?? {}, path);
+          if ( scale == null ) {
+            scales ??= new Map(Array.from(this.items, item => [item.identifier, item.scaleValues]));
+            const [id, ...keys] = path.split(".");
+            scale = foundry.utils.getProperty(scales.get(id) ?? {}, keys.join("."));
+          }
+          const value = scale?.value ?? scale?.formula ?? scale;
+          if ( value == null || typeof value === "object" ) return token;
+          return String(value);
+        });
+        // Never substitute a guessed limit for a missing advancement or roll random dice.
+        if ( /@scale\./i.test(formula) ) return;
+        const expression = replaceFormulaData(formula, data, { missing: null });
+        if ( expression.includes("@") ) return;
+        const roll = new Roll(expression);
+        if ( !roll.isDeterministic ) return;
+        const max = roll.evaluateSync().total;
+        if ( !Number.isFinite(max) || max < 0 ) return;
+        uses.max = max;
+        uses.value = Math.clamp(max - (uses.spent ?? 0), 0, max);
+      } catch (err) {
+        // Preserve invalid formulas for the existing formula editor and preparation warnings.
+        console.debug("n5eb | Could not resolve scaled uses", subject.uuid, err);
+      }
+    };
+    for ( const item of this.items ) {
+      resolve(item.system.uses, item);
+      for ( const activity of item.system.activities?.values?.() ?? [] ) resolve(activity.uses, activity);
+    }
   }
 
   /* --------------------------------------------- */
