@@ -10277,7 +10277,6 @@ body.detached .activity.sheet {
   flex-direction: column;
   position: relative;
   /* Level */
-  /* Will of Fire */
   /* Epic Boons */
   /* XP & Buttons */
 }
@@ -10285,70 +10284,6 @@ body.detached .activity.sheet {
   width: var(--level-size);
   height: var(--level-size);
   margin-left: auto;
-}
-.dnd5e2.sheet.actor.character .sheet-header > .right .will-of-fire {
-  --pip-size: 24px;
-  --pool-width: calc(var(--pip-size) * 3 + 12px);
-  gap: 6px;
-  padding: 0;
-  position: absolute;
-  left: 0;
-  top: -0.125rem;
-  width: var(--pool-width);
-  filter: drop-shadow(0 3px 4px var(--dnd5e-shadow-45));
-}
-.dnd5e2.sheet.actor.character .sheet-header > .right .will-of-fire:hover {
-  box-shadow: none;
-  filter: drop-shadow(0 3px 4px var(--dnd5e-shadow-45));
-}
-.dnd5e2.sheet.actor.character .sheet-header > .right .will-of-fire .pip {
-  --pip-size: 24px;
-  padding: 0;
-  position: relative;
-  isolation: isolate;
-  overflow: visible;
-  border: 2px solid #9f7d3b;
-  background: radial-gradient(circle at 50% 35%, #2a1b10, #080605 72%);
-  color: #8e7238;
-  font-size: var(--font-size-13);
-  box-shadow: 0 0 5px var(--dnd5e-shadow-45), inset 0 0 0 1px rgba(255, 232, 155, 0.1);
-  text-shadow: 0 1px 1px black;
-  transition: border-color 150ms ease, box-shadow 150ms ease, color 150ms ease, transform 150ms ease;
-}
-.dnd5e2.sheet.actor.character .sheet-header > .right .will-of-fire .pip::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  z-index: -1;
-  border: 1px solid rgba(255, 220, 128, 0.35);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.dnd5e2.sheet.actor.character .sheet-header > .right .will-of-fire .pip::before {
-  content: "\f06d";
-  font-family: var(--font-awesome);
-  font-weight: 900;
-  line-height: 1;
-  position: relative;
-  z-index: 1;
-}
-.dnd5e2.sheet.actor.character .sheet-header > .right .will-of-fire .pip.filled {
-  border-color: #f0c86a;
-  background: radial-gradient(circle at 50% 28%, #fff0a6 0 12%, #f7a33b 30%, #9c2d19 64%, #170605 100%);
-  color: #fff2ad;
-  box-shadow: 0 0 9px rgba(242, 115, 35, 0.6), 0 0 5px var(--dnd5e-shadow-45), inset 0 0 0 1px rgba(255, 245, 180, 0.28);
-  text-shadow: 0 0 4px rgba(48, 10, 4, 0.95);
-}
-.dnd5e2.sheet.actor.character .sheet-header > .right .will-of-fire .pip:not(:disabled):is(:hover, :focus) {
-  border-color: #ffd978;
-  background: radial-gradient(circle at 50% 35%, #342013, #080605 72%);
-  color: #ffdf86;
-  box-shadow: 0 0 8px rgba(255, 199, 86, 0.6), inset 0 0 0 1px rgba(255, 238, 164, 0.18);
-  transform: translateY(-1px);
-}
-.dnd5e2.sheet.actor.character .sheet-header > .right .will-of-fire .pip:not(:disabled):is(:hover, :focus).filled {
-  background: radial-gradient(circle at 50% 28%, #fff3b3 0 12%, #ffb24a 30%, #ad351d 64%, #170605 100%);
-  box-shadow: 0 0 11px rgba(242, 115, 35, 0.75), inset 0 0 0 1px rgba(255, 245, 180, 0.32);
 }
 .dnd5e2.sheet.actor.character .sheet-header > .right .boon-badge {
   --size: 36px;
@@ -10370,12 +10305,24 @@ body.detached .activity.sheet {
   flex-direction: column;
   gap: 0.25rem;
   margin-top: -0.5rem;
-  /* Resting & Special Traits */
+  /* Both rows share the same gold buttons, left edge and column spacing. */
   /* XP */
 }
-.dnd5e2.sheet.actor.character .sheet-header > .right > div:last-child .sheet-header-buttons {
+.dnd5e2.sheet.actor.character .sheet-header > .right > div:last-child .character-header-actions {
+  --row-gap: 4px;
   position: absolute;
-  top: 1.5625rem;
+  left: 0;
+  top: calc(1.5625rem - 30px - var(--row-gap));
+  display: grid;
+  row-gap: var(--row-gap);
+}
+.dnd5e2.sheet.actor.character .sheet-header > .right > div:last-child .character-header-actions .will-of-fire .gold-button[aria-pressed="true"] {
+  background: #351508;
+  color: #ffad42;
+  text-shadow: 0 0 5px #e94c0c;
+}
+.dnd5e2.sheet.actor.character .sheet-header > .right > div:last-child .character-header-actions .will-of-fire .gold-button[aria-pressed="true"]::after {
+  border-color: #ffb550;
 }
 .dnd5e2.sheet.actor.character .sheet-header > .right > div:last-child .xp-label {
   color: var(--dnd5e-color-gold);

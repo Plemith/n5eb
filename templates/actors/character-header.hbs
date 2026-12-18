@@ -22,15 +22,6 @@
             {{ system.details.level }}
         </div>
 
-        {{!-- Will of Fire --}}
-        <div class="will-of-fire pips" data-prop="system.attributes.inspiration" role="group"
-             aria-label="{{ localize 'N5EB.WillOfFire.Label' }}">
-            {{#each willOfFire}}
-            <button type="button" class="{{ classes }}" data-action="togglePip" data-n="{{ n }}"
-                    data-tooltip="{{ tooltip }}" aria-label="{{ label }}" aria-pressed="{{ filled }}"></button>
-            {{/each}}
-        </div>
-
         {{!-- Epic Boons --}}
         {{#if system.details.xp.boonsEarned}}
         <div class="boon-badge badge" data-tooltip="{{ epicBoonsEarned }}" aria-label="{{ epicBoonsEarned }}">
@@ -39,17 +30,30 @@
         {{/if}}
 
         <div>
-            {{!-- Resting & Special Traits --}}
-            {{#if showRests}}
-            <div class="sheet-header-buttons">
-                {{#each CONFIG.restTypes}}
-                <button type="button" class="{{ @key }}-rest gold-button" data-action="rest" data-type="{{ @key }}"
-                        data-tooltip aria-label="{{ localize label }}">
-                    <i class="{{ icon }}" inert></i>
-                </button>
-                {{/each}}
+            <div class="character-header-actions">
+                {{!-- Will of Fire --}}
+                <div class="will-of-fire sheet-header-buttons" data-prop="system.attributes.inspiration" role="group"
+                     aria-label="{{ localize 'N5EB.WillOfFire.Label' }}">
+                    {{#each willOfFire}}
+                    <button type="button" class="gold-button {{ classes }}" data-action="togglePip" data-n="{{ n }}"
+                            data-tooltip="{{ tooltip }}" aria-label="{{ label }}" aria-pressed="{{ filled }}">
+                        <i class="fa-solid fa-fire" aria-hidden="true" inert></i>
+                    </button>
+                    {{/each}}
+                </div>
+
+                {{!-- Resting & Special Traits --}}
+                {{#if showRests}}
+                <div class="sheet-header-buttons">
+                    {{#each CONFIG.restTypes}}
+                    <button type="button" class="{{ @key }}-rest gold-button" data-action="rest" data-type="{{ @key }}"
+                            data-tooltip aria-label="{{ localize label }}">
+                        <i class="{{ icon }}" inert></i>
+                    </button>
+                    {{/each}}
+                </div>
+                {{/if}}
             </div>
-            {{/if}}
 
             {{!-- XP --}}
             {{#if showExperience}}
