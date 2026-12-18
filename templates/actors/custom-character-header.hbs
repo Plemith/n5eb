@@ -28,6 +28,30 @@
                 {{/if}}
                 {{/with}}
             </div>
+            {{!-- Expandable portrait exhaustion --}}
+                {{#if exhaustion}}
+                <div class="portrait-exhaustion-mask">
+                <details class="portrait-exhaustion" {{#if exhaustionOpen}}open{{/if}}>
+                    <summary class="exhaustion-toggle always-interactive" data-tooltip="DND5E.Exhaustion"
+                             aria-label="{{ localize 'DND5E.Exhaustion' }}">
+                        <i class="fas fa-caret-up" inert></i>
+                    </summary>
+                    <div class="exhaustion-panel">
+                        <div class="pips" data-prop="system.attributes.exhaustion">
+                            {{#each exhaustion.left}}
+                            {{> ".exhaustionPip"}}
+                            {{/each}}
+                        </div>
+                        <i class="fa-solid fa-person-hiking condition-title" aria-hidden="true"></i>
+                        <div class="pips" data-prop="system.attributes.exhaustion">
+                            {{#each exhaustion.right}}
+                            {{> ".exhaustionPip"}}
+                            {{/each}}
+                        </div>
+                    </div>
+                </details>
+                </div>
+                {{/if}}
             {{!-- Will of Fire --}}
             <div class="will-of-fire portrait-flames" data-prop="system.attributes.inspiration" role="group"
                  aria-label="{{ localize 'N5EB.WillOfFire.Label' }}">
@@ -320,3 +344,8 @@
         </div>
     </div>
 </header>
+
+{{#*inline ".exhaustionPip"}}
+<button type="button" class="{{ classes }}" data-action="togglePip" data-n="{{ n }}" data-tooltip="{{ tooltip }}"
+        aria-label="{{ label }}" aria-pressed="{{ filled }}"></button>
+{{/inline}}
