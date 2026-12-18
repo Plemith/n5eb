@@ -69140,24 +69140,12 @@ class BaseActorSheet extends PrimarySheetMixin(
 /** Resolve formula text on a detached sheet context. Never prepare or modify the actor's items here. */
 function sheetUses(subject, uses, actor) {
   const view = { ...uses };
-  const aliases = { tai: "taijutsu", nin: "ninjutsu", gen: "genjutsu" };
-  const legacy = /@attributes\.(tai|nin|gen)\.mod\b/g;
-  let formula = view.max;
-  if ( formula === 0 ) {
-    // Earlier sheets used shortened casting paths which now resolve to a missing-data zero.
-    const source = (subject.system ?? subject)._source?.uses?.max;
-    if ( !source?.match?.(legacy) ) return view;
-    formula = source;
-  }
+  const formula = view.max;
   if ( typeof formula !== "string" || !formula.includes("@") ) return view;
 
   try {
     const data = subject.getRollData({ deterministic: true });
     const get = foundry.utils.getProperty;
-    formula = formula.replace(legacy, (token, key) => {
-      if ( get(data, token.slice(1)) != null ) return token;
-      return `@attributes.jutsu.${aliases[key]}.mod`;
-    });
     let missing = false;
     const expression = formula.replace(/@([a-z0-9_.-]+)/gi, (token, path) => {
       let value = get(data, path) ?? get(actor.system, path);
