@@ -27,138 +27,6 @@
             {{/if}}
             {{/with}}
         </div>
-        <div class="pools">
-            {{!-- Hit Points --}}
-            <div class="meter-group">
-                <div class="label roboto-condensed-upper">
-                    <span data-tooltip="DND5E.HitPoints">HP</span>
-                    {{#if editable}}
-                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
-                            data-config="hitPoints" data-tooltip="DND5E.HitPointsConfig"
-                            aria-label="{{ localize 'DND5E.HitPointsConfig' }}">
-                        <i class="fas fa-cog" inert></i>
-                    </button>
-                    {{/if}}
-                </div>
-                {{#with system.attributes.hp}}
-                <div class="meter sectioned hit-points">
-                    <div class="progress hit-points
-                         {{~#if (gt tempmax 0)}} temp-positive
-                         {{~else if (lt tempmax 0)}} temp-negative{{/if}}"
-                         role="meter" aria-valuemin="0" aria-valuenow="{{ value }}"
-                         aria-valuemax="{{ max }}" style="--bar-percentage: {{ pct }}%">
-                        <div class="label">
-                            <span class="value">{{ value }}</span>
-                            <span class="separator">&sol;</span>
-                            <span class="max">{{ effectiveMax }}</span>
-                            {{#if tempmax}}
-                            <span class="bonus">{{dnd5e-numberFormat tempmax signDisplay="always"}}</span>
-                            {{/if}}
-                        </div>
-                        <input type="text" name="system.attributes.hp.value" data-dtype="Number"
-                               data-max="{{ ifThen effectiveMax effectiveMax max }}"
-                               placeholder="0" value="{{ value }}" hidden>
-                    </div>
-                    <div class="tmp">
-                        <input type="text" name="system.attributes.hp.temp" data-dtype="Number"
-                               placeholder="{{ localize 'DND5E.TMP' }}"
-                               value="{{#if temp}}{{ temp }}{{/if}}">
-                    </div>
-                </div>
-                {{/with}}
-            </div>
-
-            {{!-- Chakra --}}
-            <div class="meter-group">
-                <div class="label roboto-condensed-upper">
-                    <span data-tooltip="N5EB.Chakra">Chakra</span>
-                    {{#if editable}}
-                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
-                            data-config="chakra" data-tooltip="N5EB.ChakraConfig"
-                            aria-label="{{ localize 'N5EB.ChakraConfig' }}">
-                        <i class="fas fa-cog" inert></i>
-                    </button>
-                    {{/if}}
-                </div>
-                {{#with system.attributes.chakra}}
-                <div class="meter sectioned chakra">
-                    <div class="progress chakra
-                         {{~#if (gt tempmax 0)}} temp-positive
-                         {{~else if (lt tempmax 0)}} temp-negative{{/if}}"
-                         role="meter" aria-valuemin="0"
-                         aria-valuenow="{{ value }}" aria-valuemax="{{ max }}"
-                         style="--bar-percentage: {{ pct }}%">
-                        <div class="label">
-                            <span class="value">{{ value }}</span>
-                            <span class="separator">&sol;</span>
-                            <span class="max">{{ effectiveMax }}</span>
-                            {{#if tempmax}}
-                            <span class="bonus">{{dnd5e-numberFormat tempmax signDisplay="always"}}</span>
-                            {{/if}}
-                        </div>
-                        <input type="text" name="system.attributes.chakra.value" data-dtype="Number"
-                               data-max="{{ ifThen effectiveMax effectiveMax max }}"
-                               placeholder="0" value="{{ value }}" hidden>
-                    </div>
-                    <div class="tmp">
-                        <input type="text" name="system.attributes.chakra.temp" data-dtype="Number"
-                               placeholder="{{ localize 'N5EB.ChakraTempShort' }}"
-                               value="{{#if temp}}{{ temp }}{{/if}}">
-                    </div>
-                </div>
-                {{/with}}
-            </div>
-
-            {{!-- Hit Dice --}}
-            {{#with system.attributes.hd}}
-            <div class="meter-group">
-                <div class="label roboto-condensed-upper">
-                    <span data-tooltip="DND5E.HitDice">HD</span>
-                    {{#if @root.editable}}
-                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
-                            data-config="hitDice" data-tooltip="DND5E.HitDiceConfig"
-                            aria-label="{{ localize 'DND5E.HitDiceConfig' }}">
-                        <i class="fas fa-cog" inert></i>
-                    </button>
-                    {{/if}}
-                </div>
-                <div class="meter hit-dice progress" role="meter" aria-valuemin="0"
-                     aria-valuenow="{{ value }}" aria-valuemax="{{ max }}"
-                     style="--bar-percentage: {{ pct }}%">
-                    <div class="label">
-                        <span class="value">{{ value }}</span>
-                        <span class="separator">&sol;</span>
-                        <span class="max">{{ max }}</span>
-                    </div>
-                </div>
-            </div>
-            {{/with}}
-
-            {{!-- Chakra Dice --}}
-            {{#with system.attributes.cd}}
-            <div class="meter-group">
-                <div class="label roboto-condensed-upper">
-                    <span data-tooltip="N5EB.ChakraDice">CD</span>
-                    {{#if @root.editable}}
-                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
-                            data-config="chakraDice" data-tooltip="N5EB.ChakraDiceConfig"
-                            aria-label="{{ localize 'N5EB.ChakraDiceConfig' }}">
-                        <i class="fas fa-cog" inert></i>
-                    </button>
-                    {{/if}}
-                </div>
-                <div class="meter chakra-dice progress" role="meter" aria-valuemin="0"
-                     aria-valuenow="{{ value }}" aria-valuemax="{{ max }}"
-                     style="--bar-percentage: {{ pct }}%">
-                    <div class="label">
-                        <span class="value">{{ value }}</span>
-                        <span class="separator">&sol;</span>
-                        <span class="max">{{ max }}</span>
-                    </div>
-                </div>
-            </div>
-            {{/with}}
-        </div>
     </div>
     <div class="summary">
         <div class="identity">
@@ -296,6 +164,138 @@
                 <span>{{ localize "DND5E.Concentration" }}</span>
                 <b>{{ dnd5e-formatModifier system.attributes.concentration.save }}</b>
             </a>
+        </div>
+        <div class="pools">
+            {{!-- Hit Points --}}
+            <div class="meter-group">
+                <div class="label roboto-condensed-upper">
+                    <span data-tooltip="DND5E.HitPoints">HP</span>
+                    {{#if editable}}
+                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                            data-config="hitPoints" data-tooltip="DND5E.HitPointsConfig"
+                            aria-label="{{ localize 'DND5E.HitPointsConfig' }}">
+                        <i class="fas fa-cog" inert></i>
+                    </button>
+                    {{/if}}
+                </div>
+                {{#with system.attributes.hp}}
+                <div class="meter sectioned hit-points">
+                    <div class="progress hit-points
+                         {{~#if (gt tempmax 0)}} temp-positive
+                         {{~else if (lt tempmax 0)}} temp-negative{{/if}}"
+                         role="meter" aria-valuemin="0" aria-valuenow="{{ value }}"
+                         aria-valuemax="{{ max }}" style="--bar-percentage: {{ pct }}%">
+                        <div class="label">
+                            <span class="value">{{ value }}</span>
+                            <span class="separator">&sol;</span>
+                            <span class="max">{{ effectiveMax }}</span>
+                            {{#if tempmax}}
+                            <span class="bonus">{{dnd5e-numberFormat tempmax signDisplay="always"}}</span>
+                            {{/if}}
+                        </div>
+                        <input type="text" name="system.attributes.hp.value" data-dtype="Number"
+                               data-max="{{ ifThen effectiveMax effectiveMax max }}"
+                               placeholder="0" value="{{ value }}" hidden>
+                    </div>
+                    <div class="tmp">
+                        <input type="text" name="system.attributes.hp.temp" aria-label="Temporary HP" data-dtype="Number"
+                               placeholder="{{ localize 'DND5E.TMP' }}"
+                               value="{{#if temp}}{{ temp }}{{/if}}">
+                    </div>
+                </div>
+                {{/with}}
+            </div>
+
+            {{!-- Chakra --}}
+            <div class="meter-group">
+                <div class="label roboto-condensed-upper">
+                    <span data-tooltip="N5EB.Chakra">Chakra</span>
+                    {{#if editable}}
+                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                            data-config="chakra" data-tooltip="N5EB.ChakraConfig"
+                            aria-label="{{ localize 'N5EB.ChakraConfig' }}">
+                        <i class="fas fa-cog" inert></i>
+                    </button>
+                    {{/if}}
+                </div>
+                {{#with system.attributes.chakra}}
+                <div class="meter sectioned chakra">
+                    <div class="progress chakra
+                         {{~#if (gt tempmax 0)}} temp-positive
+                         {{~else if (lt tempmax 0)}} temp-negative{{/if}}"
+                         role="meter" aria-valuemin="0"
+                         aria-valuenow="{{ value }}" aria-valuemax="{{ max }}"
+                         style="--bar-percentage: {{ pct }}%">
+                        <div class="label">
+                            <span class="value">{{ value }}</span>
+                            <span class="separator">&sol;</span>
+                            <span class="max">{{ effectiveMax }}</span>
+                            {{#if tempmax}}
+                            <span class="bonus">{{dnd5e-numberFormat tempmax signDisplay="always"}}</span>
+                            {{/if}}
+                        </div>
+                        <input type="text" name="system.attributes.chakra.value" data-dtype="Number"
+                               data-max="{{ ifThen effectiveMax effectiveMax max }}"
+                               placeholder="0" value="{{ value }}" hidden>
+                    </div>
+                    <div class="tmp">
+                        <input type="text" name="system.attributes.chakra.temp" aria-label="Temporary chakra" data-dtype="Number"
+                               placeholder="{{ localize 'DND5E.TMP' }}"
+                               value="{{#if temp}}{{ temp }}{{/if}}">
+                    </div>
+                </div>
+                {{/with}}
+            </div>
+
+            {{!-- Hit Dice --}}
+            {{#with system.attributes.hd}}
+            <div class="meter-group">
+                <div class="label roboto-condensed-upper">
+                    <span data-tooltip="DND5E.HitDice">Hit Dice</span>
+                    {{#if @root.editable}}
+                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                            data-config="hitDice" data-tooltip="DND5E.HitDiceConfig"
+                            aria-label="{{ localize 'DND5E.HitDiceConfig' }}">
+                        <i class="fas fa-cog" inert></i>
+                    </button>
+                    {{/if}}
+                </div>
+                <div class="meter hit-dice progress" role="meter" aria-valuemin="0"
+                     aria-valuenow="{{ value }}" aria-valuemax="{{ max }}"
+                     style="--bar-percentage: {{ pct }}%">
+                    <div class="label">
+                        <span class="value">{{ value }}</span>
+                        <span class="separator">&sol;</span>
+                        <span class="max">{{ max }}</span>
+                    </div>
+                </div>
+            </div>
+            {{/with}}
+
+            {{!-- Chakra Dice --}}
+            {{#with system.attributes.cd}}
+            <div class="meter-group">
+                <div class="label roboto-condensed-upper">
+                    <span data-tooltip="N5EB.ChakraDice">Chakra Dice</span>
+                    {{#if @root.editable}}
+                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                            data-config="chakraDice" data-tooltip="N5EB.ChakraDiceConfig"
+                            aria-label="{{ localize 'N5EB.ChakraDiceConfig' }}">
+                        <i class="fas fa-cog" inert></i>
+                    </button>
+                    {{/if}}
+                </div>
+                <div class="meter chakra-dice progress" role="meter" aria-valuemin="0"
+                     aria-valuenow="{{ value }}" aria-valuemax="{{ max }}"
+                     style="--bar-percentage: {{ pct }}%">
+                    <div class="label">
+                        <span class="value">{{ value }}</span>
+                        <span class="separator">&sol;</span>
+                        <span class="max">{{ max }}</span>
+                    </div>
+                </div>
+            </div>
+            {{/with}}
         </div>
         <div class="ability-strip">
             {{#each compactAbilities}}
