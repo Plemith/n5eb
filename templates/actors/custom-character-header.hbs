@@ -28,7 +28,40 @@
                 {{/if}}
                 {{/with}}
             </div>
-            {{!-- Expandable portrait exhaustion --}}
+            {{#if showDeathSaves}}
+            <div class="portrait-death-saves">
+
+                {{!-- Successes --}}
+                <div class="pips" data-prop="system.attributes.death.success">
+                    {{#each death.success}}
+                    {{> ".pip" }}
+                    {{/each}}
+                </div>
+
+                {{!-- The same skull configures saves in edit mode and rolls in play mode. --}}
+                {{#if editable}}
+                <button type="button" class="death-save unbutton" data-action="showConfiguration"
+                        data-config="death" data-tooltip="DND5E.DeathSaveConfigure"
+                        aria-label="{{ localize 'DND5E.DeathSaveConfigure' }}">
+                    <dnd5e-icon src="systems/n5eb/icons/svg/statuses/dead.svg"></dnd5e-icon>
+                </button>
+                {{else}}
+                <button type="button" class="{{ rollableClass }} death-save unbutton" data-action="roll"
+                        data-type="deathSave" data-tooltip="DND5E.DeathSaveRoll"
+                        aria-label="{{ localize 'DND5E.DeathSaveRoll' }}">
+                    <dnd5e-icon src="systems/n5eb/icons/svg/statuses/dead.svg"></dnd5e-icon>
+                </button>
+                {{/if}}
+
+                {{!-- Failures --}}
+                <div class="pips" data-prop="system.attributes.death.failure">
+                    {{#each death.failure}}
+                    {{> ".pip" }}
+                    {{/each}}
+                </div>
+
+            </div>
+            {{else}}
                 {{#if exhaustion}}
                 <div class="portrait-exhaustion-mask">
                 <details class="portrait-exhaustion" {{#if exhaustionOpen}}open{{/if}}>
@@ -39,19 +72,20 @@
                     <div class="exhaustion-panel">
                         <div class="pips" data-prop="system.attributes.exhaustion">
                             {{#each exhaustion.left}}
-                            {{> ".exhaustionPip"}}
+                            {{> ".pip"}}
                             {{/each}}
                         </div>
                         <i class="fa-solid fa-person-hiking condition-title" aria-hidden="true"></i>
                         <div class="pips" data-prop="system.attributes.exhaustion">
                             {{#each exhaustion.right}}
-                            {{> ".exhaustionPip"}}
+                            {{> ".pip"}}
                             {{/each}}
                         </div>
                     </div>
                 </details>
                 </div>
                 {{/if}}
+            {{/if}}
             {{!-- Will of Fire --}}
             <div class="will-of-fire portrait-flames" data-prop="system.attributes.inspiration" role="group"
                  aria-label="{{ localize 'N5EB.WillOfFire.Label' }}">
@@ -345,7 +379,7 @@
     </div>
 </header>
 
-{{#*inline ".exhaustionPip"}}
+{{#*inline ".pip"}}
 <button type="button" class="{{ classes }}" data-action="togglePip" data-n="{{ n }}" data-tooltip="{{ tooltip }}"
         aria-label="{{ label }}" aria-pressed="{{ filled }}"></button>
 {{/inline}}

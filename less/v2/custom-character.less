@@ -6,10 +6,7 @@
 
   &.tab-details .tab-body { padding-top: 0; }
   .sheet-body { border-radius: 0; }
-  .sheet-body .sidebar .card {
-    border-radius: 0;
-    box-shadow: none;
-  }
+  .sheet-body .main-content { grid-template-columns: minmax(0, 1fr); }
 
   .sheet-header.shinobi-header {
     display: grid;
@@ -95,6 +92,51 @@
         font-size: 11px;
       }
     }
+    .portrait-emblem .portrait-death-saves {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      box-sizing: border-box;
+      border: 2px solid #e5c68b;
+      background: radial-gradient(circle, #211d21, #080709 78%);
+
+      .death-save {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        dnd5e-icon {
+          --icon-size: 40px;
+          --icon-fill: var(--dnd5e-color-gold);
+        }
+        &:enabled:hover { filter: drop-shadow(0 0 4px var(--color-shadow-primary)); }
+      }
+      .pips {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .pip {
+        display: grid;
+        place-items: center;
+        width: 16px;
+        min-width: 0;
+        height: 16px;
+        padding: 0;
+        border-radius: 50%;
+        border: 2px solid #6f8469;
+        background: #111914;
+        color: #151515;
+        &.failure { background: #1a1212; border-color: #8b6862; }
+        &.filled.success { background: #7f9675; border-color: #b9c7a4; }
+        &.filled.failure { background: #9a736d; border-color: #c8a39c; }
+        &.filled::before { font: 900 12px var(--font-awesome); content: "\f00c"; }
+        &.filled.failure::before { content: "\f00d"; }
+      }
+    }
+
+    .portrait-death-saves,
     .portrait-exhaustion-mask {
       position: absolute;
       left: var(--portrait-left);
