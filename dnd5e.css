@@ -18913,24 +18913,25 @@ document-embed.spells ul li {
   border-radius: 50%;
   overflow: hidden;
   pointer-events: none;
-  z-index: 5;
+  z-index: 3;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-exhaustion {
   position: absolute;
   inset: auto 0 0;
   z-index: 2;
-  height: 32px;
+  height: 52px;
   transition: height 180ms ease;
   pointer-events: none;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-exhaustion[open] {
-  height: 108px;
+  height: calc(var(--portrait-size) / 2 + 23px);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-exhaustion .exhaustion-toggle {
   display: grid;
   place-items: center;
   width: 28px;
   height: 23px;
+  box-sizing: border-box;
   margin: 0 auto;
   border: 1px solid var(--trim);
   border-radius: 4px 4px 0 0;
@@ -18950,6 +18951,19 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-exhaustion .exhaustion-toggle i {
   font-size: 16px;
 }
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-exhaustion[open] .exhaustion-toggle {
+  position: relative;
+  z-index: 1;
+  background: var(--dnd5e-background-card, #25232b);
+  border-bottom: 0;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-exhaustion[open] .exhaustion-toggle::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--dnd5e-background-card, #25232b);
+}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-exhaustion[open] .exhaustion-toggle i {
   transform: rotate(180deg);
 }
@@ -18959,8 +18973,9 @@ document-embed.spells ul li {
   align-items: flex-start;
   gap: 5px;
   height: calc(100% - 23px);
+  box-sizing: border-box;
   padding: 8px 4px 0;
-  background: linear-gradient(180deg, #25232bf5 0%, #25232be8 65%, #25232bc9 100%);
+  background: var(--dnd5e-background-card, #25232b);
   border-top: 1px solid var(--trim);
   pointer-events: auto;
 }
@@ -18974,6 +18989,12 @@ document-embed.spells ul li {
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-exhaustion .exhaustion-panel .pips .pip {
   --pip-size: 15px;
+  border-radius: 50%;
+  width: var(--pip-size);
+  height: var(--pip-size);
+  flex: 0 0 var(--pip-size);
+  min-width: 0;
+  padding: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-exhaustion .exhaustion-panel .pips .pip.filled.death::before {
   content: "\\f54c";
