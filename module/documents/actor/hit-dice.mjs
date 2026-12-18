@@ -1,3 +1,5 @@
+import { classDiceCount } from "./class-dice.mjs";
+
 /**
  * @import { RestConfiguration, RestResult } from "../_types.mjs";
  */
@@ -34,12 +36,10 @@ export default class HitDice {
    * @type {number}
    */
   get value() {
-    if ( this.#value !== undefined ) return this.#value;
-    this.#value = this.classes.reduce((acc, cls) => acc + cls.system.hd.value, 0);
-    return this.#value;
+    let total = 0;
+    for ( const cls of this.classes ) total += classDiceCount(cls.system, "hd", "value");
+    return total;
   }
-
-  #value;
 
   /* -------------------------------------------- */
 
@@ -48,12 +48,10 @@ export default class HitDice {
    * @type {number}
    */
   get max() {
-    if ( this.#max !== undefined ) return this.#max;
-    this.#max = this.classes.reduce((acc, cls) => acc + cls.system.hd.max, 0);
-    return this.#max;
+    let total = 0;
+    for ( const cls of this.classes ) total += classDiceCount(cls.system, "hd", "max");
+    return total;
   }
-
-  #max;
 
   /* -------------------------------------------- */
 
@@ -159,7 +157,7 @@ export default class HitDice {
     const hd = {};
     this.classes.forEach(cls => {
       const d = cls.system.hd.denomination;
-      hd[d] = (hd[d] ?? 0) + cls.system.hd.value;
+      hd[d] = (hd[d] ?? 0) + classDiceCount(cls.system, "hd", "value");
     });
     return hd;
   }
