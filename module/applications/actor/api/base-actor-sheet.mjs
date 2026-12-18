@@ -890,10 +890,10 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     const toHit = parseInt(labels.modifier);
 
     // Limited Uses
-    uses = { ...(uses ?? {}) };
+    uses = sheetUses(activity, uses, this.actor);
     uses.hasRecharge = uses.max && (uses.recovery?.[0]?.period === "recharge");
     uses.isOnCooldown = uses.hasRecharge && (uses.value < 1);
-    uses.hasUses = uses.max;
+    uses.hasUses = uses.hasUses || uses.max;
     uses.prop = "uses.value";
 
     return {
@@ -947,11 +947,12 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     const cachedFor = fromUuidSync(item.flags.n5eb?.cachedFor, { relative: item.parent, strict: false });
     if ( cachedFor ) {
       const targetItemUses = cachedFor.consumption?.targets.find(t => t.type === "itemUses");
+      const linked = targetItemUses && (this.actor.items.get(targetItemUses.target) ?? cachedFor.item);
       ctx.linkedUses = cachedFor.consumption?.targets.find(t => t.type === "activityUses")
-        ? cachedFor.uses : targetItemUses
-          ? (this.actor.items.get(targetItemUses.target) ?? cachedFor.item).system.uses : null;
+        ? sheetUses(cachedFor, cachedFor.uses, this.actor)
+        : linked ? sheetUses(linked, linked.system.uses, this.actor) : null;
     }
-    ctx.uses = { ...(item.system.uses ?? {}) };
+    ctx.uses = sheetUses(item, item.system.uses, this.actor);
     ctx.uses.hasRecharge = item.hasRecharge;
     ctx.uses.hasUses = item.hasLimitedUses;
     ctx.uses.isOnCooldown = item.isOnCooldown;
@@ -2480,4 +2481,53 @@ export default class BaseActorSheet extends PrimarySheetMixin(
   static #canRestoreTransformation() {
     return this.isEditable && this.actor.isPolymorphed;
   }
+}
+
+/** Resolve formula text on a detached sheet context. Never prepare or modify the actor's items here. */
+function sheetUses(subject, uses, actor) {
+  const view = { ...uses };
+  const aliases = { tai: "taijutsu", nin: "ninjutsu", gen: "genjutsu" };
+  const legacy = /@attributes\.(tai|nin|gen)\.mod\b/g;
+  let formula = view.max;
+  if ( formula === 0 ) {
+    // Earlier sheets used shortened casting paths which now resolve to a missing-data zero.
+    const source = (subject.system ?? subject)._source?.uses?.max;
+    if ( !source?.match?.(legacy) ) return view;
+    formula = source;
+  }
+  if ( typeof formula !== "string" || !formula.includes("@") ) return view;
+
+  try {
+    const data = subject.getRollData({ deterministic: true });
+    const get = foundry.utils.getProperty;
+    formula = formula.replace(legacy, (token, key) => {
+      if ( get(data, token.slice(1)) != null ) return token;
+      return `@attributes.jutsu.${aliases[key]}.mod`;
+    });
+    let missing = false;
+    const expression = formula.replace(/@([a-z0-9_.-]+)/gi, (token, path) => {
+      let value = get(data, path) ?? get(actor.system, path);
+      if ( path.startsWith("scale.") ) {
+        if ( value == null ) {
+          const [, id, ...keys] = path.split(".");
+          const owner = actor.items.find(i => i.identifier === id);
+          value = get(owner?.scaleValues ?? {}, keys.join("."));
+        }
+        value = value?.value ?? value?.formula ?? value;
+      }
+      if ( value == null || value === "" ) missing = true;
+      return String(value);
+    });
+    if ( missing || expression.includes("@") ) return view;
+    const roll = new Roll(expression);
+    if ( !roll.isDeterministic ) return view;
+    const max = roll.evaluateSync().total;
+    if ( !Number.isFinite(max) || max < 0 ) return view;
+    view.max = max;
+    view.value = Math.clamp(max - (view.spent ?? 0), 0, max);
+    view.pct = max ? view.value / max * 100 : 0;
+  } catch {
+    // Keep the original display if a reference cannot be resolved on this actor.
+  }
+  return view;
 }
