@@ -42,7 +42,7 @@
         position: absolute;
         inset: 0;
         background: url("ui/n5eb-portrait-ornament.svg") center / contain no-repeat;
-        z-index: 1;
+        z-index: 4;
         pointer-events: none;
       }
     }
@@ -86,7 +86,7 @@
     .portrait-flames {
       position: absolute;
       inset: 0;
-      z-index: 2;
+      z-index: 5;
       pointer-events: none;
       .flame-pip {
         position: absolute;
@@ -253,91 +253,85 @@
       display: grid;
       grid-auto-flow: column;
       grid-auto-columns: minmax(0, 1fr);
-      gap: 3px;
+      gap: 4px;
       min-width: 0;
       text-align: center;
+
       .ability-cell {
-        --crest: polygon(50% 0, 100% 21%, 100% 78%, 50% 100%, 0 78%, 0 21%);
-        position: relative;
-        isolation: isolate;
         display: grid;
-        grid-template-rows: 18px 67px 18px;
-        padding-top: 6px;
+        grid-template-rows: 14px 27px 28px 18px;
         justify-items: center;
         align-items: center;
         min-width: 0;
-        &::before, &::after {
-          content: "";
-          position: absolute;
-          z-index: -1;
-          pointer-events: none;
-          top: 0;
-          width: 100%;
-          max-width: 64px;
-          height: 68px;
-          clip-path: var(--crest);
-          background: linear-gradient(#ecd4a9, #987654);
-        }
-        &::after {
-          top: 1.5px;
-          width: calc(100% - 3px);
-          max-width: 61px;
-          height: 65px;
-          background: linear-gradient(145deg, #332b35, #15151c 72%);
+        padding: 5px 1px 4px;
+        border: 1px solid rgb(231 204 157 / 13%);
+        border-radius: 3px;
+        background: linear-gradient(180deg, rgb(19 16 23 / 84%), rgb(19 16 23 / 36%));
+
+        &:has(> .config-button) {
+          grid-template-rows: 13px 23px 24px 16px 14px;
         }
         > .ability-check {
-          color: #f0d3a4;
+          color: #dfc59b;
           font-size: 11px;
           line-height: 14px;
           font-weight: 700;
           text-transform: uppercase;
         }
-      }
-      .ability-value {
-        display: grid;
-        justify-items: center;
-        align-items: start;
-        grid-template-rows: 35px 30px;
-        font-size: 24px;
-        font-weight: 700;
-        line-height: 29px;
-        .sign { color: inherit; }
-        .ability-score-chip {
-          position: relative;
-          isolation: isolate;
-          display: grid;
-          place-items: center;
-          width: 25px;
-          height: 30px;
+        .ability-mod {
           color: #fff7e8;
-          font-size: 13px;
-          line-height: 16px;
-          font-weight: 600;
-          &::before, &::after {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            inset: 0;
-            background: #a99476;
-            clip-path: var(--crest);
-          }
-          &::after { inset: 1px; background: #302c35; }
+          font-size: 24px;
+          line-height: 1;
+          font-weight: 700;
+          white-space: nowrap;
+          text-transform: none;
         }
-        > input {
-          width: 30px;
-          height: 26px;
-          text-align: center;
-          line-height: 20px;
-          padding: 0;
-          background: #302c35;
-          border: 1px solid #a99476;
-          font-size: 14px;
+        > .config-button {
+          width: 16px;
+          height: 14px;
+          font-size: 11px;
+          line-height: 14px;
         }
-        > .config-button { margin-top: 6px; }
+      }
+
+      .ability-score-chip {
+        --chip-shape: polygon(50% 0, 100% 23%, 100% 77%, 50% 100%, 0 77%, 0 23%);
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        place-items: center;
+        width: 25px;
+        height: 27px;
+        color: #fff7e8;
+        font-size: 13px;
+        line-height: 16px;
+        font-weight: 600;
+
+        &::before, &::after {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          inset: 0;
+          background: #a99476;
+          clip-path: var(--chip-shape);
+        }
+        &::after { inset: 1px; background: #302c35; }
+      }
+
+      input.ability-score-input {
+        width: 28px;
+        height: 23px;
+        text-align: center;
+        line-height: 20px;
+        padding: 0;
+        background: #302c35;
+        border: 1px solid #a99476;
+        font-size: 13px;
       }
       .saving-throw {
         font-size: 12px;
         line-height: 16px;
+        white-space: nowrap;
         i { font-size: 10px; margin-left: 3px; color: var(--trim); }
       }
     }
