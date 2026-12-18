@@ -8,6 +8,30 @@
   .sheet-body { border-radius: 0; }
   .sheet-body .main-content { grid-template-columns: minmax(0, 1fr); }
 
+  // Keep the entire native trait stack below the identity cards, including edit-only entries.
+  .sheet-body .tab-body .col-2[data-tab="details"] {
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    > .left, > .right { min-width: 0; }
+    > .right .top .saves { display: none; }
+    > .right .top .pills-lg { flex: 1 1 100%; min-width: 0; }
+
+    .skills, .tools {
+      width: 100%;
+      min-width: 0;
+      > ul {
+        columns: 212px 2;
+        column-gap: 16px;
+        padding-inline: 12px;
+        > li {
+          break-inside: avoid;
+          gap: 5px;
+          padding-inline: 2px;
+          .name { min-width: 0; overflow-wrap: anywhere; }
+        }
+      }
+    }
+  }
+
   .sheet-header.shinobi-header {
     display: grid;
     grid-template-columns: 232px minmax(0, 1fr);
@@ -97,7 +121,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 22px;
+      gap: 6px;
       box-sizing: border-box;
       border: 2px solid #e5c68b;
       background: radial-gradient(circle, #211d21, #080709 78%);
