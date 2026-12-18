@@ -18914,12 +18914,12 @@ document-embed.spells ul li {
   background: radial-gradient(circle, #211d21, #080709 78%);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem .portrait-death-saves .death-save {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   padding: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem .portrait-death-saves .death-save dnd5e-icon {
-  --icon-size: 40px;
+  --icon-size: 48px;
   --icon-fill: var(--dnd5e-color-gold);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem .portrait-death-saves .death-save:enabled:hover {
@@ -18930,12 +18930,18 @@ document-embed.spells ul li {
   flex-direction: column;
   gap: 8px;
 }
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem .portrait-death-saves .pip.success:nth-child(2) {
+  transform: translateX(-5px);
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem .portrait-death-saves .pip.failure:nth-child(2) {
+  transform: translateX(5px);
+}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem .portrait-death-saves .pip {
   display: grid;
   place-items: center;
-  width: 16px;
+  width: 19px;
   min-width: 0;
-  height: 16px;
+  height: 19px;
   padding: 0;
   border-radius: 50%;
   border: 2px solid #6f8469;
@@ -18955,7 +18961,7 @@ document-embed.spells ul li {
   border-color: #c8a39c;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem .portrait-death-saves .pip.filled::before {
-  font: 900 12px var(--font-awesome);
+  font: 900 14px var(--font-awesome);
   content: "\f00c";
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem .portrait-death-saves .pip.filled.failure::before {
