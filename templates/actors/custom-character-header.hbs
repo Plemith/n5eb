@@ -95,9 +95,8 @@
             {{/if}}
         </div>
         <div class="combat-line">
-            <div class="defense">
-                <span class="defense-label">AC</span>
-                <div class="defense-value" aria-label="{{ localize 'DND5E.ArmorClass' }}">
+            <div class="lozenge defense">
+                <div class="value defense-value" aria-label="{{ localize 'DND5E.ArmorClass' }}">
                     {{#if editable}}
                     <button type="button" class="config-button unbutton" data-action="showConfiguration"
                             data-config="armorClass" data-tooltip="DND5E.ArmorConfig"
@@ -111,6 +110,7 @@
                     </div>
                     {{/if}}
                 </div>
+                <div class="label roboto-condensed-upper defense-label">AC</div>
             </div>
             <div class="lozenges">
 
