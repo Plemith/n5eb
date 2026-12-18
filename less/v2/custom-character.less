@@ -1,5 +1,5 @@
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) {
-  --dnd5e-sheet-header-height: 282px;
+  --dnd5e-sheet-header-height: 368px;
   --ink: #17151b;
   --trim: #bfa27b;
   --rule: 1px solid rgb(231 204 157 / 32%);
@@ -16,8 +16,8 @@
 
   .sheet-header.shinobi-header {
     display: grid;
-    grid-template-columns: 222px minmax(0, 1fr);
-    align-items: stretch;
+    grid-template-columns: 246px minmax(0, 1fr);
+    align-items: start;
     gap: 16px;
     padding: 46px 16px 12px;
     border-radius: 0;
@@ -31,50 +31,134 @@
     .config-button { color: var(--trim); font-size: 12px; width: 16px; height: 16px; }
     .rollable:hover, .config-button:hover { color: #ffda94; text-shadow: none; }
 
-    .vitals { display: grid; grid-template-rows: 222px; }
-    .portrait {
+    .vitals {
+      display: grid;
+      grid-template-rows: 194px 52px 52px;
+      gap: 5px;
+      align-content: start;
+      min-width: 0;
+    }
+    .portrait-emblem {
       position: relative;
-      overflow: hidden;
-      width: 222px;
-      height: 222px;
-      box-sizing: border-box;
-      background: radial-gradient(circle, #482730 0%, #211922 68%, #121119);
-      border: 1px solid var(--trim);
+      isolation: isolate;
+      width: 246px;
+      height: 194px;
+
       &::after {
         content: "";
         position: absolute;
-        inset: 4px;
+        inset: 0;
+        background: url("ui/n5eb-portrait-ornament.svg") center / contain no-repeat;
+        z-index: 2;
         pointer-events: none;
-        border: 1px solid rgb(230 197 144 / 34%);
-        clip-path: polygon(0 0, 10% 0, 10% 10%, 90% 10%, 90% 0, 100% 0, 100% 100%, 90% 100%, 90% 90%, 10% 90%, 10% 100%, 0 100%);
       }
+    }
+    .portrait {
+      position: absolute;
+      left: 53px;
+      top: 0;
+      width: 188px;
+      height: 188px;
+      overflow: hidden;
+      box-sizing: border-box;
+      border: 2px solid #e5c68b;
+      border-radius: 50%;
+      background: radial-gradient(circle, #52313a 0%, #211922 72%);
+      box-shadow: 0 0 0 3px #251822, 0 0 0 5px #b69b69, 0 4px 13px #100b14;
       img, video {
+        display: block;
         width: 100%;
         height: 100%;
         margin: 0;
         border: 0;
-        border-radius: 0;
-        display: block;
-        object-fit: contain;
+        border-radius: 50%;
+        object-fit: cover;
         object-position: center;
         cursor: pointer;
       }
+      &.token :is(img, video) { object-fit: contain; }
       label {
         position: absolute;
         z-index: 1;
-        bottom: 0;
-        left: 0;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
         background: var(--ink);
-        padding: 3px 6px;
+        white-space: nowrap;
+        padding: 3px 7px;
         font-size: 11px;
+      }
+    }
+    .portrait-flames {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      .flame-pip {
+        position: absolute;
+        width: 35px;
+        height: 43px;
+        min-width: 0;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        pointer-events: auto;
+        cursor: pointer;
+        color: #916b38;
+        svg { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+        .flame-outline { fill: #34232e; stroke: #e4c48b; stroke-width: 1.8px; stroke-linejoin: round; }
+        .flame-core { fill: #8b5e37; opacity: .65; }
+        &[data-n="1"] { left: 5px; top: 116px; transform: rotate(-12deg); }
+        &[data-n="2"] { left: 14px; top: 73px; transform: rotate(-27deg); }
+        &[data-n="3"] { left: 35px; top: 31px; transform: rotate(-40deg); }
+        &[aria-pressed="true"] {
+          .flame-outline { fill: #e26c24; stroke: #ffe3a3; filter: drop-shadow(0 0 4px #ee8e48); }
+          .flame-core { fill: #fff0af; opacity: 1; }
+        }
+        &:not(:disabled):is(:hover, :focus-visible) {
+          background: transparent;
+          outline: none;
+          svg { filter: drop-shadow(0 0 4px #fbc77e); }
+          .flame-outline { stroke: white; }
+        }
+      }
+    }
+    .dice-and-defense {
+      display: grid;
+      align-items: center;
+      grid-template-columns: minmax(0, 1fr) 57px;
+      gap: 7px;
+      .defense {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        text-align: center;
+        .defense-label {
+          position: absolute;
+          top: 1px;
+          font-size: 9px;
+          color: #e8c99a;
+          z-index: 1;
+        }
+        .defense-value {
+          width: 57px;
+          min-width: 57px;
+          height: 57px;
+          line-height: 54px;
+          font-size: 20px;
+          background-image: url("ui/ac-badge.webp");
+          .config-button { width: 100%; height: 100%; font-size: 18px; }
+        }
       }
     }
     .pools {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 32%;
-      grid-template-rows: repeat(2, 23px);
-      grid-auto-flow: column;
-      gap: 4px 8px;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      min-width: 0;
       .meter-group {
         display: grid;
         margin: 0;
@@ -92,10 +176,11 @@
           font-size: 11px;
         }
         &:nth-child(-n+2) {
-          grid-template-columns: 62px minmax(0, 1fr);
+          grid-template-columns: 65px minmax(0, 1fr);
         }
       }
       .meter {
+        min-width: 0;
         height: 100%;
         border: var(--rule);
         border-radius: 0;
@@ -120,10 +205,17 @@
       }
     }
 
+    .dice-pools {
+      height: 48px;
+      .meter-group:nth-child(n) { grid-template-columns: 76px minmax(0, 1fr); }
+      .meter { font-size: 12px; }
+    }
+
     .summary {
       display: grid;
-      grid-template-rows: 62px 26px 50px 78px;
-      gap: 2px;
+      grid-template-rows: 78px 32px 92px;
+      gap: 20px;
+      padding-top: 7px;
       min-width: 0;
     }
     .identity {
@@ -149,34 +241,19 @@
         text-shadow: 0 2px 3px #160b12;
       }
       .class { color: #ebcfad; font-size: 12px; line-height: 16px; }
-      .experience { display: flex; gap: 8px; align-items: center; }
-      .xp-label {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 11px;
-        line-height: 16px;
-        input { width: 50px; height: 17px; }
-      }
-      .xp-bar {
-        height: 3px; flex: 1; background: #24131b;
-        &::after { content: ""; display: block; width: var(--bar-percentage); height: 100%; background: var(--trim); }
-      }
       .level-cell {
         display: grid;
         justify-items: center;
         align-content: center;
         position: relative;
-        width: 58px;
-        height: 58px;
-        border-radius: 50%;
-        border: 1px solid #d8bc89;
-        background: radial-gradient(circle, #201c24 58%, #c9ac7c 59% 61%, transparent 62%),
-          repeating-conic-gradient(#b99867 0deg 12deg, #382530 12deg 16deg);
-        box-shadow: 0 0 0 2px #21121a;
+        width: 78px;
+        height: 78px;
+        border-radius: 0;
+        background: transparent url("ui/level-badge.webp") center / contain no-repeat;
+        box-shadow: none;
         .boon-count { position: absolute; bottom: -1px; right: 0; background: var(--ink); padding: 1px 3px; }
         small, .boon-count { color: #e8c99a; font-size: 11px; letter-spacing: 1px; }
-        strong { font-size: 26px; line-height: 28px; }
+        strong { font-size: 28px; line-height: 28px; }
         .boon-count::before { content: "+"; }
       }
     }
@@ -184,14 +261,7 @@
       display: grid;
       gap: 4px;
       .sheet-header-buttons { gap: 4px; }
-      .gold-button {
-        width: 28px; height: 28px; padding: 0;
-        background: var(--ink); border: var(--rule);
-        box-shadow: none; color: #e2c8a0;
-        &::after { display: none; }
-        &[aria-pressed="true"] { color: #ffb74b; border-color: #e18a37; background: #492417; }
-        &:is(:hover, :focus-visible) { border-color: #ffe4ab; color: white; }
-      }
+      .gold-button { width: 30px; height: 30px; }
     }
 
     .combat-line {
@@ -230,14 +300,16 @@
           z-index: -1;
           pointer-events: none;
           top: 0;
-          width: min(94%, 64px);
+          width: 94%;
+          max-width: 64px;
           height: 56px;
           clip-path: var(--crest);
           background: linear-gradient(#ecd4a9, #987654);
         }
         &::after {
           top: 1.5px;
-          width: min(calc(94% - 3px), 61px);
+          width: calc(94% - 3px);
+          max-width: 61px;
           height: 53px;
           background: linear-gradient(145deg, #332b35, #15151c 72%);
         }
