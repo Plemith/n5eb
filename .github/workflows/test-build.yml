@@ -1,0 +1,83 @@
+name: Foundry test build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: foundry-test-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'OriginalPlemith/n5eb' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Compile system and compendiums
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          node --check dnd5e-compiled.mjs
+      - name: Stage only installable files
+        run: |
+          set -euo pipefail
+          mkdir out
+          cp -R assets fonts icons json lang templates tokens ui LICENSE.txt dnd5e.css dnd5e.css.map dnd5e-compiled.mjs.map out/
+          cp dnd5e-compiled.mjs out/dnd5e.mjs
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { ClassicLevel } = require('classic-level');
+          const manifest = require('./system.json');
+          const repo = process.env.GITHUB_REPOSITORY;
+          manifest.version = '3.1.' + (2 + Number(process.env.GITHUB_RUN_NUMBER));
+          manifest.manifest = 'https://raw.githubusercontent.com/' + repo + '/foundry-test/system.json';
+          manifest.download = 'https://github.com/' + repo + '/archive/refs/heads/foundry-test.zip';
+          manifest.flags.hotReload = false;
+          async function stage() {
+            for (const {name, path} of manifest.packs) {
+              if (!/^[a-z0-9_-]+$/i.test(name) || path !== 'packs/' + name) throw Error(path);
+              if (!fs.existsSync(path + '/CURRENT')) {
+                if (fs.existsSync('packs/_source/' + name)) throw Error('Build missing ' + name);
+                console.warn('Empty pack without source: ' + name);
+                const db = new ClassicLevel(path);
+                await db.open();
+                await db.close();
+              }
+              fs.cpSync(path, 'out/' + path, {recursive:true, filter: p => !/\/(LOCK|LOG|LOG\.old)$/.test(p)});
+            }
+            for (const p of [...manifest.esmodules, ...manifest.styles, ...manifest.languages.map(l=>l.path)]) {
+              fs.accessSync('out/' + p);
+            }
+            fs.writeFileSync('out/system.json', JSON.stringify(manifest,null,2) + '\n');
+          }
+          stage().catch(error => {console.error(error); process.exitCode=1});
+          NODE
+      - name: Publish compiled branch without a GitHub release
+        run: |
+          set -euo pipefail
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo "Skipping superseded source revision"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/foundry-test >/dev/null; then
+            git fetch --depth=1 origin refs/heads/foundry-test
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/package-index"
+          git --work-tree="$PWD/out" add -f --all -- .
+          tree=$(git write-tree)
+          git cat-file -e "$tree:system.json"
+          git cat-file -e "$tree:dnd5e.mjs"
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Foundry test build from $GITHUB_SHA")
+          git push origin "$commit:refs/heads/foundry-test"
