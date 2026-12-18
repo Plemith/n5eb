@@ -2,7 +2,7 @@
   "id": "n5eb",
   "title": "N5eB - Naruto 5e Benni (Plemith)",
   "description": "Naruto 5e Benni, a Naruto 5e system based on the D&D Fifth Edition system for Foundry Virtual Tabletop. Custom portrait cloud artwork by Dropoo 83 via <a href=\"https://www.vecteezy.com/vector-art/71173517-handpainted-collection-of-auspicious-clouds-and-moire-patterns-in-chinese-style\">Vecteezy</a>.",
-  "version": "3.1.16",
+  "version": "3.1.17",
   "compatibility": {
     "minimum": "13.347",
     "verified": "14"
@@ -1220,7 +1220,7 @@
       }
     }
   },
-  "readme": "https://github.com/OriginalPlemith/n5eb/blob/main/README.md",
-  "bugs": "https://github.com/OriginalPlemith/n5eb/issues",
-  "changelog": "https://github.com/OriginalPlemith/n5eb/commits/main/"
+  "readme": "https://github.com/Plemith/n5eb/blob/main/README.md",
+  "bugs": "https://github.com/Plemith/n5eb/issues",
+  "changelog": "https://github.com/Plemith/n5eb/commits/main/"
 }
