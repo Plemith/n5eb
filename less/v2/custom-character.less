@@ -103,11 +103,11 @@
       background: radial-gradient(circle, #211d21, #080709 78%);
 
       .death-save {
-        width: 40px;
-        height: 40px;
+        width: 48px;
+        height: 48px;
         padding: 0;
         dnd5e-icon {
-          --icon-size: 40px;
+          --icon-size: 48px;
           --icon-fill: var(--dnd5e-color-gold);
         }
         &:enabled:hover { filter: drop-shadow(0 0 4px var(--color-shadow-primary)); }
@@ -117,12 +117,14 @@
         flex-direction: column;
         gap: 8px;
       }
+      .pip.success:nth-child(2) { transform: translateX(-5px); }
+      .pip.failure:nth-child(2) { transform: translateX(5px); }
       .pip {
         display: grid;
         place-items: center;
-        width: 16px;
+        width: 19px;
         min-width: 0;
-        height: 16px;
+        height: 19px;
         padding: 0;
         border-radius: 50%;
         border: 2px solid #6f8469;
@@ -131,7 +133,7 @@
         &.failure { background: #1a1212; border-color: #8b6862; }
         &.filled.success { background: #7f9675; border-color: #b9c7a4; }
         &.filled.failure { background: #9a736d; border-color: #c8a39c; }
-        &.filled::before { font: 900 12px var(--font-awesome); content: "\f00c"; }
+        &.filled::before { font: 900 14px var(--font-awesome); content: "\f00c"; }
         &.filled.failure::before { content: "\f00d"; }
       }
     }

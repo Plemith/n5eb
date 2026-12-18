@@ -35,8 +35,28 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     await super._onRender(context, options);
     if ( this.actor.limited ) return;
     this.element.classList.remove("sidebar-collapsed");
+    this._syncDeathOverlay();
     const exhaustion = this.element.querySelector(".portrait-exhaustion");
     if ( exhaustion ) exhaustion.ontoggle = () => { this._portraitExhaustionOpen = exhaustion.open; };
+  }
+
+  // Foundry replaces the header on render. Keep the outgoing overlay only for its fade.
+  _syncDeathOverlay() {
+    const emblem = this.element.querySelector(".portrait-emblem");
+    if ( !emblem ) return;
+    const previous = this._deathOverlay;
+    const current = emblem.querySelector(".portrait-death-saves:not([inert])");
+    this._deathOverlay = current;
+    if ( !!previous === !!current || matchMedia("(prefers-reduced-motion: reduce)").matches ) return;
+
+    const timing = { duration: 180, easing: "ease-in-out" };
+    if ( current ) current.animate({ opacity: [0, 1] }, timing);
+    else {
+      previous.inert = true;
+      emblem.append(previous);
+      const fade = previous.animate({ opacity: [1, 0] }, timing);
+      fade.onfinish = fade.oncancel = () => previous.remove();
+    }
   }
 
   // The full sheet derives visibility from HP and has no manual sidebar tray.
