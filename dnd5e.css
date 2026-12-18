@@ -18780,7 +18780,7 @@ document-embed.spells ul li {
   color: var(--color-text-light-6);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) {
-  --dnd5e-sheet-header-height: 368px;
+  --dnd5e-sheet-header-height: 250px;
   --ink: #17151b;
   --trim: #bfa27b;
   --rule: 1px solid rgba(231, 204, 157, 0.32);
@@ -18808,10 +18808,10 @@ document-embed.spells ul li {
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header {
   display: grid;
-  grid-template-columns: 246px minmax(0, 1fr);
+  grid-template-columns: 228px minmax(0, 1fr);
   align-items: start;
-  gap: 16px;
-  padding: 46px 16px 12px;
+  gap: 12px;
+  padding: 32px 14px 10px;
   border-radius: 0;
   border-bottom: 2px solid var(--trim);
   background: #39141f url("ui/n5eb-shinobi-banner.svg") center / cover;
@@ -18839,30 +18839,28 @@ document-embed.spells ul li {
   text-shadow: none;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .vitals {
-  display: grid;
-  grid-template-rows: 194px 52px 52px;
-  gap: 5px;
-  align-content: start;
   min-width: 0;
+  align-self: center;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem {
   position: relative;
   isolation: isolate;
-  width: 246px;
+  width: 228px;
   height: 194px;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem::after {
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-emblem::before {
   content: "";
   position: absolute;
   inset: 0;
   background: url("ui/n5eb-portrait-ornament.svg") center / contain no-repeat;
-  z-index: 2;
+  z-index: 1;
   pointer-events: none;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait {
   position: absolute;
-  left: 53px;
-  top: 0;
+  left: 36px;
+  top: 2px;
+  z-index: 3;
   width: 188px;
   height: 188px;
   overflow: hidden;
@@ -18870,7 +18868,7 @@ document-embed.spells ul li {
   border: 2px solid #e5c68b;
   border-radius: 50%;
   background: radial-gradient(circle, #52313a 0%, #211922 72%);
-  box-shadow: 0 0 0 3px #251822, 0 0 0 5px #b69b69, 0 4px 13px #100b14;
+  box-shadow: 0 0 0 3px #251822, 0 0 0 4px #b69b69, 0 4px 13px #100b14;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait img,
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait video {
@@ -18901,7 +18899,7 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 2;
   pointer-events: none;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip {
@@ -18935,19 +18933,19 @@ document-embed.spells ul li {
   opacity: 0.65;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip[data-n="1"] {
-  left: 5px;
-  top: 116px;
-  transform: rotate(-12deg);
+  left: 16px;
+  top: 126px;
+  transform: rotate(-29deg);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip[data-n="2"] {
-  left: 14px;
-  top: 73px;
-  transform: rotate(-27deg);
+  left: 4px;
+  top: 74px;
+  transform: rotate(4deg);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip[data-n="3"] {
-  left: 35px;
-  top: 31px;
-  transform: rotate(-40deg);
+  left: 19px;
+  top: 25px;
+  transform: rotate(37deg);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip[aria-pressed="true"] .flame-outline {
   fill: #e26c24;
@@ -18968,43 +18966,11 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .portrait-flames .flame-pip:not(:disabled):is(:hover, :focus-visible) .flame-outline {
   stroke: white;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .dice-and-defense {
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr) 57px;
-  gap: 7px;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .dice-and-defense .defense {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .dice-and-defense .defense .defense-label {
-  position: absolute;
-  top: 1px;
-  font-size: 9px;
-  color: #e8c99a;
-  z-index: 1;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .dice-and-defense .defense .defense-value {
-  width: 57px;
-  min-width: 57px;
-  height: 57px;
-  line-height: 54px;
-  font-size: 20px;
-  background-image: url("ui/ac-badge.webp");
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .dice-and-defense .defense .defense-value .config-button {
-  width: 100%;
-  height: 100%;
-  font-size: 18px;
-}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 4px;
+  grid-template-rows: repeat(4, 25px);
+  gap: 3px;
   min-width: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter-group {
@@ -19012,7 +18978,7 @@ document-embed.spells ul li {
   margin: 0;
   gap: 0;
   min-width: 0;
-  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-columns: 65px minmax(0, 1fr);
   align-items: center;
   background: var(--ink);
 }
@@ -19024,16 +18990,13 @@ document-embed.spells ul li {
   text-transform: uppercase;
   font-size: 11px;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter-group:nth-child(-n+2) {
-  grid-template-columns: 65px minmax(0, 1fr);
-}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter {
   min-width: 0;
   height: 100%;
   border: var(--rule);
   border-radius: 0;
   background: #101419;
-  font-size: 13px;
+  font-size: 12px;
   color: white;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter .label {
@@ -19042,8 +19005,8 @@ document-embed.spells ul li {
   white-space: nowrap;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter .tmp {
-  flex: 0 0 46px;
-  width: 46px;
+  flex: 0 0 34px;
+  width: 34px;
   border-left: var(--rule);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter .tmp input {
@@ -19074,27 +19037,27 @@ document-embed.spells ul li {
   inset: 0 auto 0 0;
   inline-size: var(--bar-percentage);
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .dice-pools {
-  height: 48px;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .dice-pools .meter-group:nth-child(n) {
-  grid-template-columns: 76px minmax(0, 1fr);
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .dice-pools .meter {
-  font-size: 12px;
-}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .summary {
   display: grid;
-  grid-template-rows: 78px 32px 92px;
-  gap: 20px;
-  padding-top: 7px;
+  grid-template: 48px 29px 111px / minmax(0, 1fr) 72px;
+  gap: 5px 8px;
+  min-width: 0;
+  align-content: start;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .readout-row {
+  grid-area: 3 / 1 / 4 / 3;
+  display: grid;
+  grid-template-columns: minmax(178px, 40%) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
   min-width: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity .identity-text {
   min-width: 0;
@@ -19108,8 +19071,8 @@ document-embed.spells ul li {
   margin: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity .document-name {
-  font: 700 27px/30px var(--dnd5e-font-roboto-condensed), sans-serif;
-  height: 30px;
+  font: 700 25px/29px var(--dnd5e-font-roboto-condensed), sans-serif;
+  height: 29px;
   width: 100%;
   color: #fff9ed;
   font-variant: small-caps;
@@ -19121,35 +19084,37 @@ document-embed.spells ul li {
   font-size: 12px;
   line-height: 16px;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity .level-cell {
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .level-cell {
   display: grid;
   justify-items: center;
   align-content: center;
   position: relative;
-  width: 78px;
-  height: 78px;
+  grid-area: 1 / 2 / 3 / 3;
+  width: 72px;
+  height: 72px;
+  align-self: center;
   border-radius: 0;
   background: transparent url("ui/level-badge.webp") center / contain no-repeat;
   box-shadow: none;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity .level-cell .boon-count {
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .level-cell .boon-count {
   position: absolute;
   bottom: -1px;
   right: 0;
   background: var(--ink);
   padding: 1px 3px;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity .level-cell small,
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity .level-cell .boon-count {
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .level-cell small,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .level-cell .boon-count {
   color: #e8c99a;
   font-size: 11px;
   letter-spacing: 1px;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity .level-cell strong {
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .level-cell strong {
   font-size: 28px;
   line-height: 28px;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity .level-cell .boon-count::before {
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .level-cell .boon-count::before {
   content: "+";
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .character-header-actions {
@@ -19164,13 +19129,15 @@ document-embed.spells ul li {
   height: 30px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .combat-line {
+  grid-area: 2 / 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-block: var(--rule);
   background: #160e1880;
-  padding: 0 7px;
-  font-size: 11px;
+  padding: 0 5px;
+  gap: 3px;
+  font-size: 10px;
   text-transform: uppercase;
   color: #e6cfad;
 }
@@ -19182,7 +19149,8 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .combat-line .focus {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
+  white-space: nowrap;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .combat-line .lozenge {
   flex-direction: row-reverse;
@@ -19191,25 +19159,27 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .combat-line b,
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .combat-line .defense-value {
   color: white;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 4px;
+  gap: 3px;
+  min-width: 0;
   text-align: center;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-cell {
-  --crest: polygon(50% 0, 100% 21%, 100% 76%, 50% 100%, 0 76%, 0 21%);
+  --crest: polygon(50% 0, 100% 21%, 100% 78%, 50% 100%, 0 78%, 0 21%);
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: 14px 42px 16px;
+  grid-template-rows: 18px 67px 18px;
   padding-top: 6px;
   justify-items: center;
   align-items: center;
+  min-width: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-cell::before,
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-cell::after {
@@ -19218,61 +19188,83 @@ document-embed.spells ul li {
   z-index: -1;
   pointer-events: none;
   top: 0;
-  width: 94%;
+  width: 100%;
   max-width: 64px;
-  height: 56px;
+  height: 68px;
   clip-path: var(--crest);
   background: linear-gradient(#ecd4a9, #987654);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-cell::after {
   top: 1.5px;
-  width: calc(94% - 3px);
+  width: calc(100% - 3px);
   max-width: 61px;
-  height: 53px;
+  height: 65px;
   background: linear-gradient(145deg, #332b35, #15151c 72%);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-cell > .ability-check {
   color: #f0d3a4;
   font-size: 11px;
+  line-height: 14px;
   font-weight: 700;
   text-transform: uppercase;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value {
   display: grid;
   justify-items: center;
-  align-items: center;
-  grid-template-rows: 21px 21px;
-  font-size: 21px;
+  align-items: start;
+  grid-template-rows: 35px 30px;
+  font-size: 24px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 29px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value .sign {
   color: inherit;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value > span,
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value > input {
-  box-sizing: border-box;
-  text-align: center;
-  width: 31px;
-  height: 19px;
-  padding: 0;
-  line-height: 17px;
-  background: #302c35;
-  border: 1px solid #a99476;
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value .ability-score-chip {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 30px;
   color: #fff7e8;
   font-size: 13px;
+  line-height: 16px;
   font-weight: 600;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value > span {
-  clip-path: polygon(14% 0, 86% 0, 100% 50%, 86% 100%, 14% 100%, 0 50%);
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value .ability-score-chip::before,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value .ability-score-chip::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #a99476;
+  clip-path: var(--crest);
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value .ability-score-chip::after {
+  inset: 1px;
+  background: #302c35;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value > input {
+  width: 30px;
+  height: 26px;
+  text-align: center;
+  line-height: 20px;
+  padding: 0;
+  background: #302c35;
+  border: 1px solid #a99476;
+  font-size: 14px;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .ability-value > .config-button {
+  margin-top: 6px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .saving-throw {
   font-size: 12px;
   line-height: 16px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip .saving-throw i {
-  font-size: 9px;
-  margin-right: 4px;
+  font-size: 10px;
+  margin-left: 3px;
   color: var(--trim);
 }
 /*# sourceMappingURL=dnd5e.css.map */
