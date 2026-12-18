@@ -24161,6 +24161,41 @@ class EquipmentData extends ItemDataModel$1.mixin(
   }
 }
 
+/** Migrations also run on partial updates. Leave absent fields to the schema. */
+function migrateJutsuRank(source, SpellData) {
+  if ( isClassmodArtItem(source) ) {
+    source.rank = CLASSMOD_ARTS_MECHANICAL_RANK;
+    source.level = SpellData.levelForRank(source.rank);
+    return;
+  }
+  if ( !Object.hasOwn(source, "rank") && !Object.hasOwn(source, "level") ) return;
+  source.rank = SpellData.resolveRank(source.rank, source.level) ?? "d";
+}
+
+/** Read the original item before converting it into an embedded document. */
+function droppedRank(item, SpellData) {
+  if ( isClassmodArtItem(item) ) return CLASSMOD_ARTS_MECHANICAL_RANK;
+  return SpellData.resolveRank(item.system?.rank, item.system?.level);
+}
+
+/** Match only new copies by their assigned IDs, even when a creation is skipped. */
+function snapshotJutsuDrops(items, SpellData) {
+  const copies = new Map();
+  for ( const item of items ) {
+    if ( (item.type !== "spell") || !item._id ) continue;
+    copies.set(item._id, { rank: droppedRank(item, SpellData), jutsu: item.system.jutsu });
+  }
+  return copies;
+}
+
+/** Repair the pair together if creation changed the rank or compatibility level. */
+function droppedRankChanges(item, rank, SpellData) {
+  if ( !rank ) return {};
+  const level = SpellData.levelForRank(rank);
+  if ( (item.system.rank === rank) && (item.system.level === level) ) return {};
+  return { "system.rank": rank, "system.level": level };
+}
+
 /**
  * @import { AwardOptions } from "./_types.mjs";
  */
@@ -27515,7 +27550,7 @@ class SpellData extends ItemDataModel$1.mixin(ActivitiesTemplate, ItemDescriptio
     ActivitiesTemplate.migrateActivities(source);
     SpellData.#migrateJutsuConsumption(source);
     SpellData.#migrateActivation(source);
-    SpellData.#migrateJutsuData(source);
+    migrateJutsuRank(source, SpellData);
     SpellData.#migrateTarget(source);
     SpellData.#migratePreparation(source);
     SpellData.#migrateSourceItem(source);
@@ -27736,24 +27771,6 @@ class SpellData extends ItemDataModel$1.mixin(ActivitiesTemplate, ItemDescriptio
     if ( !value ) return false;
     const trimmed = `${value}`.trim();
     return Number.isNumeric(trimmed) || /^\{.*"mode".*"value".*\}$/.test(trimmed);
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Derive jutsu compatibility data from legacy spell level data.
-   * @param {object} source  The candidate source data from which the model will be constructed.
-   */
-  static #migrateJutsuData(source) {
-    if ( isClassmodArtItem(source) ) {
-      source.rank = CLASSMOD_ARTS_MECHANICAL_RANK;
-      source.level = SpellData.levelForRank(CLASSMOD_ARTS_MECHANICAL_RANK);
-      return;
-    }
-
-    const rank = SpellData.resolveRank(source.rank, source.level);
-    if ( rank ) source.rank = rank;
-    else source.rank = "d";
   }
 
   /* -------------------------------------------- */
@@ -66700,6 +66717,7 @@ function serializeSetField(value) {
  */
 function prepareActorDropItemData(item) {
   const isDocument = item instanceof foundry.abstract.Document;
+  const rank = droppedRank(item, CONFIG.Item.dataModels.spell);
   const itemData = isDocument
     ? (item.pack
       ? game.items.fromCompendium(item, { clearSort: false, keepId: true, clearOwnership: false })
@@ -66707,6 +66725,10 @@ function prepareActorDropItemData(item) {
     : foundry.utils.deepClone(item);
   if ( itemData.type !== "spell" ) return itemData;
 
+  if ( rank ) {
+    itemData.system.rank = rank;
+    itemData.system.level = CONFIG.Item.dataModels.spell.levelForRank(rank);
+  }
   const jutsu = isDocument ? item.system?.jutsu : itemData.system?.jutsu;
   if ( !jutsu ) return itemData;
   itemData.system.jutsu ??= {};
@@ -66715,31 +66737,27 @@ function prepareActorDropItemData(item) {
   return itemData;
 }
 
-/**
- * Reconcile Jutsu SetField values on newly-created actor copies.
- * @param {Item5e[]} items    Created embedded Items.
- * @param {object[]} sources  Serialized creation data in matching order.
- * @returns {Promise<void>}
- */
-async function reconcileDroppedJutsuMetadata(items, sources) {
-  await Promise.all(items.map((item, index) => {
-    if ( item.type !== "spell" ) return null;
-    const jutsu = sources[index]?.system?.jutsu;
-    if ( !jutsu ) return null;
-
-    const components = serializeSetField(jutsu.components);
-    const keywords = serializeSetField(jutsu.keywords);
-    const hasComponents = (item.system.jutsu.components.size === components.length)
-      && components.every(component => item.system.jutsu.components.has(component));
-    const hasKeywords = (item.system.jutsu.keywords.size === keywords.length)
-      && keywords.every(keyword => item.system.jutsu.keywords.has(keyword));
-    if ( hasComponents && hasKeywords ) return null;
-
-    return item.update({
-      "system.jutsu.components": components,
-      "system.jutsu.keywords": keywords
-    }, { render: false });
+/** Preserve the source fields across Foundry creation and repair only new copies. */
+async function createDroppedItems(toCreate, parent) {
+  const SpellData = CONFIG.Item.dataModels.spell;
+  const sources = snapshotJutsuDrops(toCreate, SpellData);
+  const created = await Item5e.createDocuments(toCreate, { parent, keepId: true });
+  await Promise.all(created.map(item => {
+    const source = sources.get(item.id);
+    if ( !source || (item.type !== "spell") ) return;
+    const changes = droppedRankChanges(item, source.rank, SpellData);
+    if ( source.jutsu ) {
+      for ( const key of ["components", "keywords"] ) {
+        const values = serializeSetField(source.jutsu[key]);
+        const current = item.system.jutsu[key];
+        if ( (current.size !== values.length) || !values.every(value => current.has(value)) ) {
+          changes[`system.jutsu.${key}`] = values;
+        }
+      }
+    }
+    if ( Object.keys(changes).length ) return item.update(changes);
   }));
+  return created;
 }
 
 /**
@@ -68750,8 +68768,7 @@ class BaseActorSheet extends PrimarySheetMixin(
         return this._onDropSingleItem(event, itemData, { container: container.id });
       }
     });
-    const created = await Item5e.createDocuments(toCreate, { parent: this.inventorySource, keepId: true });
-    await reconcileDroppedJutsuMetadata(created, toCreate);
+    const created = await createDroppedItems(toCreate, this.inventorySource);
     if ( event._behavior === "move" ) item.delete({ deleteContents: true });
     return created;
   }
@@ -68808,33 +68825,9 @@ class BaseActorSheet extends PrimarySheetMixin(
         return this._onDropSingleItem(event, item);
       }
     });
-    const created = await Item5e.createDocuments(toCreate, { parent: this.inventorySource, keepId: true });
-    await reconcileDroppedJutsuMetadata(created, toCreate);
-    await this._onDropNormalizeJutsuRanks(created);
+    const created = await createDroppedItems(toCreate, this.inventorySource);
     if ( behavior === "move" ) items.forEach(i => i.delete({ deleteContents: true }));
     return created;
-  }
-
-  /* -------------------------------------------- */
-
-  /**
-   * Normalize dropped jutsu ranks after document creation.
-   * @param {Item5e[]} items  Created items.
-   * @returns {Promise<void>}
-   * @protected
-   */
-  async _onDropNormalizeJutsuRanks(items) {
-    const SpellData = CONFIG.Item.dataModels.spell;
-    if ( !SpellData?.resolveRank ) return;
-    await Promise.all(items.map(item => {
-      if ( item.type !== "spell" ) return null;
-      const rank = SpellData.resolveRank(item.system.rank, item.system.level);
-      if ( !rank || (rank === item.system.rank) ) return null;
-      return item.update({
-        "system.rank": rank,
-        "system.level": SpellData.levelForRank(rank)
-      }, { render: false });
-    }));
   }
 
   /* -------------------------------------------- */
