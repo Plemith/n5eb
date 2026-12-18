@@ -179,7 +179,8 @@ export default class CharacterData extends CreatureTemplate {
    * @param {object} source  Source system data being migrated.
    */
   static #migrateWillOfFire(source) {
-    source.attributes ??= {};
+    // Partial actor updates must not reset points. New characters get the schema default.
+    if ( source.attributes?.inspiration === undefined ) return;
     const value = source.attributes.inspiration;
     if ( value === true ) {
       source.attributes.inspiration = 1;
@@ -187,7 +188,7 @@ export default class CharacterData extends CreatureTemplate {
     }
 
     const number = Number(value);
-    if ( (value === false) || (value === undefined) || (value === null) || !Number.isFinite(number) ) {
+    if ( (value === false) || (value === null) || !Number.isFinite(number) ) {
       source.attributes.inspiration = 0;
       return;
     }

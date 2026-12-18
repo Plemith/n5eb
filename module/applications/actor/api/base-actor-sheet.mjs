@@ -1910,11 +1910,9 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     this._preserveExpertiseMasteryRanks(submitData, event);
     this._setManualMasteryOverrides(submitData);
 
-    // Will of Fire is updated directly by its pips. Never allow an unrelated, stale form submission to overwrite it.
-    const willOfFire = foundry.utils.getProperty(this.actor._source, "system.attributes.inspiration");
-    if ( Number.isFinite(willOfFire) ) {
-      foundry.utils.setProperty(submitData, "system.attributes.inspiration", willOfFire);
-    }
+    // Pips update the actor directly. A form submitted during a click may contain an older count.
+    delete submitData.system?.attributes?.inspiration;
+    delete submitData["system.attributes.inspiration"];
 
     // Remove any flags that are false-ish
     for ( const [key, value] of Object.entries(submitData.flags?.n5eb ?? {}) ) {
