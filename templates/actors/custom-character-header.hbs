@@ -1,171 +1,49 @@
 <header class="sheet-header shinobi-header">
     <div class="vitals">
-        {{!-- Portrait --}}
-        <div class="portrait {{#if portrait.token}}token{{/if}}">
-            {{#if editable}}
-            <label class="slide-toggle roboto-upper">
-                <input type="checkbox" name="flags.n5eb.showTokenPortrait" {{ checked portrait.token }}>
-                {{#if portrait.token}}
-                <i class="fas fa-toggle-on" inert></i>
-                {{ localize "DOCUMENT.Token" }}
-                {{else}}
-                <i class="fas fa-toggle-off" inert></i>
-                {{ localize "DND5E.Portrait" }}
-                {{/if}}
-            </label>
-            {{/if}}
-
-            {{#with portrait}}
-            {{#if isVideo}}
-            <video src="{{ src }}" autoplay muted disablepictureinpicture loop playsinline
-                   {{#if @root.editable}}data-action="{{ action }}"{{else}}data-action="showArtwork"{{/if}}
-                   {{#if (and @root.editable path)}}data-edit="{{ path }}" data-type="{{ type }}"{{/if}}></video>
-            {{else}}
-            <img src="{{ src }}" alt="{{ @root.actor.name }}"
-                 {{#if @root.editable}}data-action="{{ action }}"{{else}}data-action="showArtwork"{{/if}}
-                 {{#if (and @root.editable path)}}data-edit="{{ path }}" data-type="{{ type }}"{{/if}}>
-            {{/if}}
-            {{/with}}
-        </div>
-    </div>
-    <div class="summary">
-        <div class="identity">
-            <div class="identity-text">
-                {{!-- Name --}}
+        <div class="portrait-emblem">
+            {{!-- Portrait --}}
+            <div class="portrait {{#if portrait.token}}token{{/if}}">
                 {{#if editable}}
-                <input type="text" name="name" class="document-name uninput" value="{{ actor._source.name }}">
-                {{else}}
-                <div class="document-name">{{ actor.name }}</div>
-                {{/if}}
-
-                {{!-- Class --}}
-                <div class="class roboto-upper">{{ labels.class }}</div>
-                <div class="experience">
-                    {{!-- XP --}}
-                    {{#if showExperience}}
-                    {{#with system.details.xp}}
-                    <div class="xp-label roboto-upper">XP
-                        {{#if @root.editable}}
-                        <input type="text" name="system.details.xp.value" class="value uninput" data-dtype="Number"
-                               value="{{ value }}">
-                        {{else}}
-                        <span class="value">{{ dnd5e-numberFormat value }}</span>
-                        {{/if}}
-                        {{#unless @root.epicBoonsEarned}}
-                        <span class="separator">&sol;</span>
-                        <span class="max">{{ dnd5e-numberFormat max }}</span>
-                        {{/unless}}
-                    </div>
-                    <div class="xp-bar" role="meter" aria-label="{{ localize 'DND5E.ExperiencePoints.Progress' }}"
-                         aria-valuemin="{{ min }}" aria-valuenow="{{ value }}" aria-valuemax="{{ max }}"
-                         aria-valuetext="{{ pct }}%" style="--bar-percentage: {{ pct }}%;"></div>
-                    {{/with}}
-                    {{/if}}
-                </div>
-            </div>
-            <div class="character-header-actions">
-                {{!-- Will of Fire --}}
-                <div class="will-of-fire sheet-header-buttons" data-prop="system.attributes.inspiration" role="group"
-                     aria-label="{{ localize 'N5EB.WillOfFire.Label' }}">
-                    {{#each willOfFire}}
-                    <button type="button" class="gold-button {{ classes }}" data-action="togglePip" data-n="{{ n }}"
-                            data-tooltip="{{ tooltip }}" aria-label="{{ label }}" aria-pressed="{{ filled }}">
-                        <i class="fa-solid fa-fire" aria-hidden="true" inert></i>
-                    </button>
-                    {{/each}}
-                </div>
-
-                {{!-- Resting & Special Traits --}}
-                {{#if showRests}}
-                <div class="sheet-header-buttons">
-                    {{#each CONFIG.restTypes}}
-                    <button type="button" class="{{ @key }}-rest gold-button" data-action="rest" data-type="{{ @key }}"
-                            data-tooltip aria-label="{{ localize label }}">
-                        <i class="{{ icon }}" inert></i>
-                    </button>
-                    {{/each}}
-                </div>
-                {{/if}}
-            </div>
-            <div class="level-cell">
-                <small>LVL</small>
-                <strong>{{ system.details.level }}</strong>
-        {{#if system.details.xp.boonsEarned}}
-        <div class="boon-count" data-tooltip="{{ epicBoonsEarned }}" aria-label="{{ epicBoonsEarned }}">
-            {{ dnd5e-numberFormat system.details.xp.boonsEarned numerals=true }}
-        </div>
-        {{/if}}
-            </div>
-        </div>
-        <div class="combat-line">
-            <div class="defense">
-                <span>AC</span>
-                <div class="defense-value" aria-label="{{ localize 'DND5E.ArmorClass' }}">
-                    {{#if editable}}
-                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
-                            data-config="armorClass" data-tooltip="DND5E.ArmorConfig"
-                            aria-label="{{ localize 'DND5E.ArmorConfig' }}">
-                        <i class="fas fa-cog" inert></i>
-                    </button>
+                <label class="slide-toggle roboto-upper">
+                    <input type="checkbox" name="flags.n5eb.showTokenPortrait" {{ checked portrait.token }}>
+                    {{#if portrait.token}}
+                    <i class="fas fa-toggle-on" inert></i>
+                    {{ localize "DOCUMENT.Token" }}
                     {{else}}
-                    <div data-attribution="attributes.ac" data-attribution-caption="DND5E.ArmorClass"
-                         data-tooltip-direction="DOWN">
-                        {{ system.attributes.ac.value }}
-                    </div>
+                    <i class="fas fa-toggle-off" inert></i>
+                    {{ localize "DND5E.Portrait" }}
                     {{/if}}
-                </div>
+                </label>
+                {{/if}}
+
+                {{#with portrait}}
+                {{#if isVideo}}
+                <video src="{{ src }}" autoplay muted disablepictureinpicture loop playsinline
+                       {{#if @root.editable}}data-action="{{ action }}"{{else}}data-action="showArtwork"{{/if}}
+                       {{#if (and @root.editable path)}}data-edit="{{ path }}" data-type="{{ type }}"{{/if}}></video>
+                {{else}}
+                <img src="{{ src }}" alt="{{ @root.actor.name }}"
+                     {{#if @root.editable}}data-action="{{ action }}"{{else}}data-action="showArtwork"{{/if}}
+                     {{#if (and @root.editable path)}}data-edit="{{ path }}" data-type="{{ type }}"{{/if}}>
+                {{/if}}
+                {{/with}}
             </div>
-            <div class="lozenges">
-
-                {{!-- Initiative --}}
-                <div class="lozenge {{#unless editable}}{{ rollableClass }}{{/unless}}"
-                     data-action="roll" data-type="initiative">
-                    <div class="value">
-                        {{#if editable}}
-                        <button type="button" class="config-button unbutton" data-action="showConfiguration"
-                                data-config="initiative" data-tooltip="DND5E.InitiativeConfig"
-                                aria-label="{{ localize 'DND5E.InitiativeConfig' }}">
-                            <i class="fas fa-cog" inert></i>
-                        </button>
-                        {{else}}
-                        <span>
-                            {{ dnd5e-numberFormat system.attributes.init.total signDisplay="always" }}
-                        </span>
-                        {{/if}}
-                    </div>
-                    <div class="label roboto-condensed-upper">{{ localize "DND5E.Initiative" }}</div>
-                </div>
-
-                {{!-- Speed --}}
-                <div class="lozenge" data-attribution="attributes.movement">
-                    <div class="value">
-                        {{#if editable}}
-                        <button type="button" class="config-button unbutton" data-action="showConfiguration"
-                                data-config="movement" data-tooltip="DND5E.MOVEMENT.Action.Configure">
-                            <i class="fas fa-cog" inert></i>
-                        </button>
-                        {{else}}
-                        {{ speed.value }}
-                        {{/if}}
-                    </div>
-                    <div class="label roboto-condensed-upper">{{ speed.label }}</div>
-                </div>
-
-                {{!-- Proficiency --}}
-                <div class="lozenge">
-                    <div class="value">
-                        {{ dnd5e-numberFormat system.attributes.prof signDisplay="always" }}
-                    </div>
-                    <div class="label roboto-condensed-upper">{{ localize "DND5E.Proficiency" }}</div>
-                </div>
+            {{!-- Will of Fire --}}
+            <div class="will-of-fire portrait-flames" data-prop="system.attributes.inspiration" role="group"
+                 aria-label="{{ localize 'N5EB.WillOfFire.Label' }}">
+                {{#each willOfFire}}
+                <button type="button" class="flame-pip {{#if filled}}filled{{/if}}" data-action="togglePip" data-n="{{ n }}"
+                        data-tooltip="{{ tooltip }}" aria-label="{{ label }}" aria-pressed="{{ filled }}">
+                    <svg viewBox="0 0 36 46" aria-hidden="true" focusable="false">
+                        <path class="flame-outline" d="M20 2 C23 13 9 13 8 26 C4 24 4 18 4 18 C-5 37 5 45 18 44 C33 44 39 31 29 20 C30 29 24 30 24 24 C30 13 25 6 20 2 Z"/>
+                        <path class="flame-core" d="M19 22 C19 30 10 31 10 36 C10 41 16 43 21 40 C27 36 24 28 19 22 Z"/>
+                    </svg>
+                </button>
+                {{/each}}
             </div>
-            <a class="focus saving-throw {{ rollableClass }}" data-ability="concentration"
-               data-action="roll" data-type="ability">
-                <span>{{ localize "DND5E.Concentration" }}</span>
-                <b>{{ dnd5e-formatModifier system.attributes.concentration.save }}</b>
-            </a>
+
         </div>
-        <div class="pools">
+        <div class="pools main-pools">
             {{!-- Hit Points --}}
             <div class="meter-group">
                 <div class="label roboto-condensed-upper">
@@ -247,6 +125,9 @@
                 {{/with}}
             </div>
 
+        </div>
+        <div class="dice-and-defense">
+            <div class="pools dice-pools">
             {{!-- Hit Dice --}}
             {{#with system.attributes.hd}}
             <div class="meter-group">
@@ -296,6 +177,112 @@
                 </div>
             </div>
             {{/with}}
+            </div>
+            <div class="defense">
+                <span class="defense-label">AC</span>
+                <div class="defense-value ac-badge badge" aria-label="{{ localize 'DND5E.ArmorClass' }}">
+                    {{#if editable}}
+                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                            data-config="armorClass" data-tooltip="DND5E.ArmorConfig"
+                            aria-label="{{ localize 'DND5E.ArmorConfig' }}">
+                        <i class="fas fa-cog" inert></i>
+                    </button>
+                    {{else}}
+                    <div data-attribution="attributes.ac" data-attribution-caption="DND5E.ArmorClass"
+                         data-tooltip-direction="DOWN">
+                        {{ system.attributes.ac.value }}
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="summary">
+        <div class="identity">
+            <div class="identity-text">
+                {{!-- Name --}}
+                {{#if editable}}
+                <input type="text" name="name" class="document-name uninput" value="{{ actor._source.name }}">
+                {{else}}
+                <div class="document-name">{{ actor.name }}</div>
+                {{/if}}
+
+                {{!-- Class --}}
+                <div class="class roboto-upper">{{ labels.class }}</div>
+            </div>
+            <div class="character-header-actions">
+                {{!-- Resting & Special Traits --}}
+                {{#if showRests}}
+                <div class="sheet-header-buttons">
+                    {{#each CONFIG.restTypes}}
+                    <button type="button" class="{{ @key }}-rest gold-button" data-action="rest" data-type="{{ @key }}"
+                            data-tooltip aria-label="{{ localize label }}">
+                        <i class="{{ icon }}" inert></i>
+                    </button>
+                    {{/each}}
+                </div>
+                {{/if}}
+            </div>
+            <div class="level-cell level-badge badge">
+                <small>LVL</small>
+                <strong>{{ system.details.level }}</strong>
+                {{#if system.details.xp.boonsEarned}}
+                <div class="boon-count" data-tooltip="{{ epicBoonsEarned }}" aria-label="{{ epicBoonsEarned }}">
+                    {{ dnd5e-numberFormat system.details.xp.boonsEarned numerals=true }}
+                </div>
+                {{/if}}
+            </div>
+        </div>
+        <div class="combat-line">
+            <div class="lozenges">
+
+                {{!-- Initiative --}}
+                <div class="lozenge {{#unless editable}}{{ rollableClass }}{{/unless}}"
+                     data-action="roll" data-type="initiative">
+                    <div class="value">
+                        {{#if editable}}
+                        <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                                data-config="initiative" data-tooltip="DND5E.InitiativeConfig"
+                                aria-label="{{ localize 'DND5E.InitiativeConfig' }}">
+                            <i class="fas fa-cog" inert></i>
+                        </button>
+                        {{else}}
+                        <span>
+                            {{ dnd5e-numberFormat system.attributes.init.total signDisplay="always" }}
+                        </span>
+                        {{/if}}
+                    </div>
+                    <div class="label roboto-condensed-upper">{{ localize "DND5E.Initiative" }}</div>
+                </div>
+
+                {{!-- Speed --}}
+                <div class="lozenge" data-attribution="attributes.movement">
+                    <div class="value">
+                        {{#if editable}}
+                        <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                                data-config="movement" data-tooltip="DND5E.MOVEMENT.Action.Configure">
+                            <i class="fas fa-cog" inert></i>
+                        </button>
+                        {{else}}
+                        {{ speed.value }}
+                        {{/if}}
+                    </div>
+                    <div class="label roboto-condensed-upper">{{ speed.label }}</div>
+                </div>
+
+                {{!-- Proficiency --}}
+                <div class="lozenge">
+                    <div class="value">
+                        {{ dnd5e-numberFormat system.attributes.prof signDisplay="always" }}
+                    </div>
+                    <div class="label roboto-condensed-upper">{{ localize "DND5E.Proficiency" }}</div>
+                </div>
+            </div>
+            <a class="focus saving-throw {{ rollableClass }}" data-ability="concentration"
+               data-action="roll" data-type="ability">
+                <span>{{ localize "DND5E.Concentration" }}</span>
+                <b>{{ dnd5e-formatModifier system.attributes.concentration.save }}</b>
+            </a>
         </div>
         <div class="ability-strip">
             {{#each compactAbilities}}
