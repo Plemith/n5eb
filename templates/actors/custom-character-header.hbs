@@ -35,8 +35,22 @@
                 <button type="button" class="flame-pip {{#if filled}}filled{{/if}}" data-action="togglePip" data-n="{{ n }}"
                         data-tooltip="{{ tooltip }}" aria-label="{{ label }}" aria-pressed="{{ filled }}">
                     <svg viewBox="0 0 26 42" aria-hidden="true" focusable="false">
-                        <path class="flame-outline" d="M14 2 C10 10 13 17 19 23 C25 30 21 40 13 40 C4 40 1 33 4 27 C5 29 7 31 9 32 C3 21 6 11 14 2 Z"/>
-                        <path class="flame-core" d="M14 21 C12 27 8 29 9 33 C10 37 16 38 18 33 C19 29 16 25 14 21 Z"/>
+                        <defs>
+                            <linearGradient id="n5eb-flame-outer-{{ @root.actor.id }}-{{ n }}" x1="0" y1="0" x2=".12" y2="1">
+                                <stop offset="0" stop-color="{{#if filled}}#a44120{{else}}#30222a{{/if}}"/>
+                                <stop offset=".48" stop-color="{{#if filled}}#c46d2d{{else}}#3f2b2d{{/if}}"/>
+                                <stop offset="1" stop-color="{{#if filled}}#eca94c{{else}}#63412e{{/if}}"/>
+                            </linearGradient>
+                            <linearGradient id="n5eb-flame-inner-{{ @root.actor.id }}-{{ n }}" x1="0" y1="0" x2=".12" y2="1">
+                                <stop offset="0" stop-color="{{#if filled}}#d47c2c{{else}}#59412c{{/if}}"/>
+                                <stop offset=".48" stop-color="{{#if filled}}#f0bc63{{else}}#79502d{{/if}}"/>
+                                <stop offset="1" stop-color="{{#if filled}}#ffe49c{{else}}#a47944{{/if}}"/>
+                            </linearGradient>
+                        </defs>
+                        <path class="flame-outline" fill="url(#n5eb-flame-outer-{{ @root.actor.id }}-{{ n }})"
+                              d="M14 2 C10 10 13 17 19 23 C25 30 21 40 13 40 C4 40 1 33 4 27 C5 29 7 31 9 32 C3 21 6 11 14 2 Z"/>
+                        <path class="flame-core" fill="url(#n5eb-flame-inner-{{ @root.actor.id }}-{{ n }})"
+                              d="M10.1 12.8 C10 18.9 12.9 22.5 16.2 26.4 C19.8 30.6 18.3 35.7 13.8 36.4 C11.4 36.9 9.6 35.2 10.9 33.3 C11.5 34.2 12.7 34.1 13.1 33.1 C9.4 27.8 8.6 19.6 10.1 12.8 Z"/>
                     </svg>
                 </button>
                 {{/each}}
