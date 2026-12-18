@@ -140,18 +140,23 @@
       }
     }
     .pools {
+      --pool-height: 25px;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: repeat(4, 25px);
+      grid-template-rows: repeat(4, var(--pool-height));
       gap: 3px;
       min-width: 0;
       .meter-group {
         display: grid;
+        height: var(--pool-height);
+        min-height: 0;
+        box-sizing: border-box;
         margin: 0;
+        padding: 0;
         gap: 0;
         min-width: 0;
-        grid-template-columns: 65px minmax(0, 1fr);
-        align-items: center;
+        grid-template-columns: 42px minmax(0, 1fr);
+        align-items: stretch;
         background: var(--ink);
         > .label {
           display: flex;
@@ -163,8 +168,12 @@
         }
       }
       .meter {
+        box-sizing: border-box;
         min-width: 0;
-        height: 100%;
+        min-height: 0;
+        height: var(--pool-height);
+        margin: 0;
+        padding: 0;
         border: var(--rule);
         border-radius: 0;
         background: #101419;
@@ -172,7 +181,7 @@
         color: white;
         .label { justify-content: center; padding: 0 3px; white-space: nowrap; }
         .tmp { flex: 0 0 34px; width: 34px; border-left: var(--rule); }
-        .tmp input { padding: 0; color: #c0e2ff; font-size: 11px; }
+        .tmp input { min-height: 0; padding: 0; color: #c0e2ff; font-size: 11px; }
         .tmp input::placeholder { color: #aaadb5; }
         &.hit-points { --fill: linear-gradient(90deg, #16553d, #35985c); }
         &.chakra { --fill: linear-gradient(90deg, #144b78, #258eba); }
