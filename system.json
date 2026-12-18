@@ -2,7 +2,7 @@
   "id": "n5eb",
   "title": "N5eB - Naruto 5e Benni (OriginalPlemith)",
   "description": "Naruto 5e Benni, a Naruto 5e system based on the D&D Fifth Edition system for Foundry Virtual Tabletop.",
-  "version": "3.1.3",
+  "version": "3.1.4",
   "compatibility": {
     "minimum": "13.347",
     "verified": "14"
@@ -1222,5 +1222,5 @@
   },
   "readme": "https://github.com/OriginalPlemith/n5eb/blob/main/README.md",
   "bugs": "https://github.com/OriginalPlemith/n5eb/issues",
-  "changelog": "https://github.com/OriginalPlemith/n5eb/releases"
+  "changelog": "https://github.com/OriginalPlemith/n5eb/commits/main/"
 }
