@@ -286,19 +286,20 @@
                 <div class="ability-cell" data-ability="{{ key }}">
                     <a class="ability-check {{ @root.rollableClass }}" data-action="roll" data-type="ability"
                        aria-label="{{ label }}" data-tooltip="{{ label }}">{{ abbr }}</a>
-                    <div class="ability-value">
-                        {{#if @root.editable}}
-                        <button type="button" class="config-button unbutton" data-action="showConfiguration"
-                                data-config="ability" aria-label="{{ label }}"><i class="fas fa-cog" inert></i></button>
-                        <input type="text" name="system.abilities.{{ key }}.value" value="{{ source.value }}"
-                               data-dtype="Number" class="uninput" aria-label="{{ label }}">
-                        {{else}}
-                        <a class="ability-check {{ @root.rollableClass }}" data-action="roll" data-type="ability">{{ dnd5e-formatModifier mod }}</a>
-                        <span class="ability-score-chip">{{ value }}</span>
-                        {{/if}}
-                    </div>
+                    <a class="ability-check ability-mod {{ @root.rollableClass }}" data-action="roll" data-type="ability"
+                       aria-label="{{ label }}">{{ dnd5e-formatModifier mod }}</a>
+                    {{#if @root.editable}}
+                    <input type="text" name="system.abilities.{{ key }}.value" value="{{ source.value }}"
+                           data-dtype="Number" class="uninput ability-score-input" aria-label="{{ label }}">
+                    {{else}}
+                    <span class="ability-score-chip">{{ value }}</span>
+                    {{/if}}
                     <a class="saving-throw {{ @root.rollableClass }}" data-action="roll" data-type="ability"
                        aria-label="{{ label }} save">{{ dnd5e-formatModifier save.value }}<i class="fas fa-shield" inert></i></a>
+                    {{#if @root.editable}}
+                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                            data-config="ability" aria-label="{{ label }}"><i class="fas fa-cog" inert></i></button>
+                    {{/if}}
                 </div>
                 {{/each}}
             </div>
