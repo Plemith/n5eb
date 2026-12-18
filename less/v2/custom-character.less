@@ -45,8 +45,9 @@
       &::before {
         content: "";
         position: absolute;
-        inset: 0;
-        background: url("ui/n5eb-portrait-ornament.svg") center / contain no-repeat;
+        // Match the ornament viewBox (-5 -2 244 210) to the portrait coordinates.
+        inset: -2px -11px -14px -5px;
+        background: url("ui/n5eb-portrait-ornament.svg") center / 100% 100% no-repeat;
         z-index: 4;
         pointer-events: none;
       }
