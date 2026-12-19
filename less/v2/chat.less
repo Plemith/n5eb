@@ -1079,6 +1079,17 @@ enchantment-application {
       clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
       pointer-events: none;
     }
+    .dice-total > .n5eb-natural-d20 {
+      display: grid;
+      inset: 50% auto auto 7px;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      background: url("../../icons/svg/d20-grey.svg") center / contain no-repeat;
+      color: #171717;
+      clip-path: none;
+    }
   }
 
   :is(.card-tray, .effects-tray, .targets-tray) {
@@ -1145,6 +1156,7 @@ enchantment-application {
   .n5eb-combat-roll-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: 2px 0;
     padding-block: 1px;
     background: var(--compact-rule) center bottom / 100% 1px no-repeat;
@@ -1156,6 +1168,8 @@ enchantment-application {
 
   .n5eb-combat-roll-cell > .message-content > .dice-roll {
     grid-row: 1;
+    display: block;
+    align-self: start;
     min-width: 0;
     margin: 0;
   }
@@ -1171,16 +1185,29 @@ enchantment-application {
     min-width: 0;
   }
 
-  .n5eb-combat-roll-cell .dice-result {
+  .n5eb-combat-roll-cell .dice-roll .dice-result {
+    align-content: start;
+    align-items: start;
     background: rgba(16, 16, 20, .42);
-    padding-block: 1px;
+    padding-block: 0;
+    .dice-total, .dice-formula {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      outline: 0;
+    }
     .dice-total {
       font-size: 18px;
-      padding: 2px 22px;
+      min-height: 26px;
+      padding: 3px 27px;
+      background-image: var(--compact-rule), var(--compact-rule);
+      background-position: center top, center bottom;
+      background-size: 100% 1px;
+      background-repeat: no-repeat;
       &::before { content: none; }
       &::after { font-size: 10px; }
     }
-    .dice-formula, .n5eb-natural-d20 { display: none; }
+    .dice-formula { display: none; }
     .dice-tooltip-collapser { grid-area: 3 / 1 / 4 / 4; }
   }
 
@@ -1194,8 +1221,11 @@ enchantment-application {
       grid-area: 2 / 1 / 3 / 4;
       text-align: center;
       padding: 3px 4px;
+      background-image: var(--compact-rule);
+      background-position: center bottom;
+      background-size: 100% 1px;
+      background-repeat: no-repeat;
     }
-    .n5eb-natural-d20 { display: grid; right: 22px; top: 3px; }
   }
 
   .n5eb-combat-roll-cell .dice-tooltip .dice {

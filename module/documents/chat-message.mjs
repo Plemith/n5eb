@@ -161,7 +161,9 @@ export default class ChatMessage5e extends ChatMessage {
               const badge = document.createElement("span");
               badge.classList.add("n5eb-natural-d20");
               badge.textContent = die.values[0];
-              result.append(badge);
+              const total = result.querySelector(".dice-total");
+              if ( rollType === "attack" && total ) total.append(badge);
+              else result.append(badge);
             }
           }
         }
@@ -435,6 +437,8 @@ export default class ChatMessage5e extends ChatMessage {
    * @param {HTMLDivElement} html  The roll tooltip markup.
    */
   _enrichRollTooltip(roll, html) {
+    // Attack cards already display their modifier in the full formula.
+    if ( this.getFlag("n5eb", "roll.type") === "attack" ) return;
     const constant = Number(simplifyRollFormula(roll._formula, { deterministic: true }));
     if ( !constant ) return;
     const sign = constant < 0 ? "-" : "+";
