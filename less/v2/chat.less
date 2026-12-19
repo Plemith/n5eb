@@ -966,7 +966,16 @@ enchantment-application {
       background: var(--compact-rule) center bottom / 100% 1px no-repeat;
       .summary {
         gap: 6px;
-        > img { width: 28px; height: 28px; border-color: var(--compact-gold); }
+        > img {
+          --gold-icon-size: 32px;
+          width: 32px;
+          height: 32px;
+          min-width: 32px;
+          min-height: 32px;
+          flex: 0 0 32px;
+          object-fit: cover;
+          border-color: var(--compact-gold);
+        }
         .name-stacked {
           border: 0;
           padding-right: 2px;
@@ -986,7 +995,7 @@ enchantment-application {
                   var(--compact-rule) center bottom / 100% 1px no-repeat,
                   rgba(15, 15, 18, .35);
       > button {
-        flex: 1 1 auto;
+        flex: 1 1 72px;
         min-width: 0;
         width: auto;
         min-height: 24px;
@@ -1002,6 +1011,7 @@ enchantment-application {
         font-size: 11px;
         font-weight: bold;
         > i, > dnd5e-icon { color: var(--compact-gold); }
+        > span { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
         &:last-child { border-right: 0; }
         &:hover, &:focus-visible { background: rgba(197, 167, 122, .17); }
         &[hidden] { display: none; }
@@ -1236,7 +1246,38 @@ enchantment-application {
 }
 
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat {
-  .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]) {
-    > button:is([data-action="rollAttack"], [data-action="rollDamage"]) { flex: 1 1 0; }
+  .activation-card > .card-buttons:has(> button[data-action="rollAttack"]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    > button { width: 100%; }
+    > button[data-action="rollAttack"] { grid-column: 1; order: -1; }
+
+    // A paired combat card keeps the main attack and damage buttons together
+    // beneath resource controls. Other activity actions remain available above.
+    &:has(> button[data-action="rollDamage"]) {
+      > button:is([data-action="consumeResource"], [data-action="refundResource"]) {
+        order: -2;
+        grid-column: 1 / -1;
+        background-image: var(--compact-rule);
+        background-position: center bottom;
+        background-size: 100% 1px;
+        background-repeat: no-repeat;
+      }
+      > button[data-action="rollAttack"] { order: 1; }
+      > button[data-action="rollDamage"]:not([data-damage-variant]) { grid-column: 2; order: 1; }
+      &:not(:has(> button[data-action="rollDamage"]:not([data-damage-variant]))) {
+        > button[data-action="rollDamage"] { grid-column: 2; order: 1; }
+      }
+    }
+
+    // Keep a lone attack button and its result full width.
+    &:not(:has(> button:not([data-action="rollAttack"]):not([hidden]))) {
+      > button[data-action="rollAttack"] { grid-column: 1 / -1; }
+    }
+  }
+
+  .activation-card:has(> .card-buttons > button[data-action="rollAttack"]):not(:has(> .card-buttons > button:not([data-action="rollAttack"]):not([hidden]))):not(:has(> .card-buttons > button[data-action="rollDamage"])) {
+    > .n5eb-combat-rolls .n5eb-combat-roll-row { grid-template-columns: minmax(0, 1fr); }
+    > .n5eb-combat-rolls .n5eb-combat-roll-cell.attack .dice-result { border-inline-end: 0; }
   }
 }

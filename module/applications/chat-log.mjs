@@ -128,8 +128,8 @@ export default class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog
       if ( message.blind !== original.blind
         || [...message.whisper].sort().join() !== [...original.whisper].sort().join() ) continue;
       const buttons = parent.querySelector(".activation-card > .card-buttons");
-      if ( !buttons?.querySelector('[data-action="rollAttack"]')
-        || !buttons.querySelector('[data-action="rollDamage"]') ) continue;
+      if ( !buttons?.querySelector('[data-action="rollAttack"]') ) continue;
+      if ( type === "damage" && !buttons.querySelector('[data-action="rollDamage"]') ) continue;
       if ( !source.querySelector(":scope > .message-content") && !this.#linkedRolls.has(source) ) continue;
 
       if ( !groups.has(parent) ) groups.set(parent, { buttons, attack: [], damage: [] });
