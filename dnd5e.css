@@ -18834,6 +18834,124 @@ document-embed.spells ul li {
   grid-column: 1 / -1;
   min-width: 0;
 }
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .items-header > .item-header {
+  display: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 69px);
+  gap: 7px;
+  padding: 6px 3px;
+  align-items: start;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item:not(.collapsed) {
+  grid-column: 1 / -1;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed {
+  position: relative;
+  box-sizing: border-box;
+  width: 69px;
+  height: 92px;
+  border: 1px solid color-mix(in srgb, var(--dnd5e-color-gold) 60%, transparent);
+  border-radius: 2px;
+  background: var(--dnd5e-background-card);
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed:hover,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed:focus-within {
+  border-color: var(--dnd5e-color-gold);
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row {
+  height: 100%;
+  position: relative;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-name {
+  display: grid;
+  grid-template-rows: 46px minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 2px 2px;
+  min-width: 0;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-name > .item-image {
+  --gold-icon-size: 44px;
+  --icon-size: 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 2px;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-name > .name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.15);
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-name > .name > .title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  text-align: center;
+  white-space: normal;
+  width: 100%;
+  font-family: var(--dnd5e-font-roboto-condensed);
+  font-size: 11px;
+  font-weight: normal;
+  line-height: 12px;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-name > .name > .subtitle {
+  display: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-name > .tags {
+  display: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-name > .concentration {
+  inset: 4px auto auto 12px;
+  width: 44px;
+  height: 44px;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-detail:not(.item-controls) {
+  display: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-controls {
+  position: absolute;
+  inset: 2px 2px auto auto;
+  z-index: 1;
+  width: auto;
+  height: 19px;
+  padding: 0 2px;
+  gap: 3px;
+  border-radius: 2px;
+  background: var(--dnd5e-background-card);
+  opacity: 0;
+  pointer-events: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-controls > .item-control:not([data-toggle-description], [data-context-menu]) {
+  display: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-controls > :is([data-toggle-description], [data-context-menu]) {
+  position: static;
+  padding: 0 3px;
+  justify-content: center;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed:hover > .item-row > .item-controls,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed:focus-within > .item-row > .item-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: none) {
+  .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list > .item.collapsed > .item-row > .item-controls {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-body .tab-body .col-2[data-tab="details"] {
   grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
 }
