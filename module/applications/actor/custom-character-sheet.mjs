@@ -34,7 +34,10 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options);
-    if ( this.actor.limited ) return;
+    if ( this.actor.limited ) {
+      this._disconnectHeaderTabArtwork();
+      return;
+    }
     this.element.classList.remove("sidebar-collapsed");
     this._layoutHeaderTabs();
     this._layoutInventory();
@@ -49,7 +52,83 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   _layoutHeaderTabs() {
     const tabs = this.element.querySelector("nav.n5eb-header-tabs");
     const body = this.element.querySelector(".sheet-body");
-    if ( tabs && body && body.previousElementSibling !== tabs ) body.before(tabs);
+    if ( !tabs || !body ) {
+      this._disconnectHeaderTabArtwork();
+      return;
+    }
+    if ( body.previousElementSibling !== tabs ) body.before(tabs);
+    if ( this._headerTabArtworkNav !== tabs ) {
+      this._disconnectHeaderTabArtwork();
+      this._headerTabArtworkNav = tabs;
+      const update = () => this._drawHeaderTabArtwork(tabs);
+      this._headerTabResize = new ResizeObserver(update);
+      this._headerTabResize.observe(tabs);
+      for ( const tab of tabs.querySelectorAll(":scope > .item") ) this._headerTabResize.observe(tab);
+      this._headerTabChanges = new MutationObserver(update);
+      this._headerTabChanges.observe(tabs, {
+        subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"]
+      });
+    }
+    this._drawHeaderTabArtwork(tabs);
+  }
+
+  _disconnectHeaderTabArtwork() {
+    this._headerTabResize?.disconnect();
+    this._headerTabChanges?.disconnect();
+    this._headerTabArtworkNav = null;
+  }
+
+  /** Render the smoke gradient only once in each visible area, including where the curves overlap. */
+  _drawHeaderTabArtwork(nav) {
+    if ( nav !== this._headerTabArtworkNav || !nav.isConnected ) return;
+    const width = nav.clientWidth;
+    const height = nav.clientHeight;
+    const tabs = Array.from(nav.querySelectorAll(":scope > .item:not([hidden])"))
+      .filter(tab => tab.offsetWidth > 0);
+    let artwork = nav.querySelector(":scope > .header-tab-artwork");
+    if ( !tabs.length || !width || !height ) {
+      artwork?.replaceChildren();
+      return;
+    }
+    if ( !artwork ) {
+      artwork = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      artwork.classList.add("header-tab-artwork");
+      artwork.setAttribute("aria-hidden", "true");
+      nav.prepend(artwork);
+    }
+
+    const prefix = "n5eb-tab-" + String(this.id).replace(/[^a-z0-9_-]/gi, "");
+    const bottom = height - 1;
+    const curve = (left, right) => `M ${left - 34} ${bottom} C ${left - 10} ${bottom} ${left - 18} .5 ${left} .5 H ${right} C ${right + 18} .5 ${right + 10} ${bottom} ${right + 34} ${bottom}`;
+    const shapes = tabs.map((tab, index) => ({
+      index, active: tab.classList.contains("active"),
+      left: tab.offsetLeft, right: tab.offsetLeft + tab.offsetWidth
+    }));
+    const outer = curve(shapes[0].left, shapes.at(-1).right);
+    const activeIndex = shapes.findIndex(tab => tab.active);
+    const layers = shapes.slice().sort((a, b) => Math.abs(b.index - activeIndex) - Math.abs(a.index - activeIndex));
+
+    let defs = `<linearGradient id="${prefix}-smoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211c24" stop-opacity=".30"/><stop offset="1" stop-color="#120f15" stop-opacity=".58"/></linearGradient>`;
+    let paths = `<path d="${outer} Z" fill="#17151b" fill-opacity=".18"/>`;
+    for ( const [index, layer] of layers.entries() ) {
+      const mask = `${prefix}-${index}`;
+      const occluded = layers.slice(index + 1).map(tab =>
+        `<path d="${curve(tab.left, tab.right)} Z" fill="black" stroke="black" stroke-width=".5"/>`
+      ).join("");
+      defs += `<mask id="${mask}" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect width="${width}" height="${height}" fill="white"/>${occluded}</mask>`;
+      const fill = layer.active ? "#bfa27b" : `url(#${prefix}-smoke)`;
+      const stroke = layer.active ? "#e3ca9c" : "#bfa27b";
+      paths += `<path d="${curve(layer.left, layer.right)} Z" mask="url(#${mask})" fill="${fill}" stroke="${stroke}" stroke-width="1" stroke-opacity="${layer.active ? 1 : .72}"/>`;
+    }
+    paths += `<path d="${outer}" fill="none" stroke="#bfa27b" stroke-width="1" stroke-linecap="round"/><rect x="0" y="${height - 2}" width="${width}" height="2" fill="#bfa27b"/>`;
+    artwork.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    artwork.innerHTML = `<defs>${defs}</defs>${paths}`;
+  }
+
+  /** @override */
+  async _onClose(options) {
+    this._disconnectHeaderTabArtwork();
+    await super._onClose(options);
   }
 
   _layoutInventory() {
