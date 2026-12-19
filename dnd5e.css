@@ -17087,6 +17087,46 @@ enchantment-application .count-area {
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card:has( > .card-buttons > button.n5eb-wide-action:is([data-action="rollAttack"], [data-action="rollSave"])):not(:has(> .card-buttons > button[data-action="rollDamage"])) > .n5eb-combat-rolls .n5eb-combat-roll-cell:is(.attack, .save) .dice-result {
   border-inline-end: 0;
 }
+/* Saves stack independently from damage, and all native damage controls follow both columns. */
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls.n5eb-save-rolls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 3px 0;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls.n5eb-save-rolls .n5eb-save-column,
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls.n5eb-save-rolls .n5eb-save-damage-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls.n5eb-save-rolls .n5eb-combat-roll-cell,
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls.n5eb-save-rolls .n5eb-combat-roll-cell > .message-content {
+  display: block;
+  min-width: 0;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls.n5eb-save-rolls .n5eb-save-roll-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls.n5eb-save-rolls .n5eb-save-roll-footer:empty {
+  display: none;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls.n5eb-save-rolls .n5eb-save-roll-footer .chat-card > .description {
+  display: none;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls.n5eb-save-rolls .n5eb-save-roll-footer .chat-card:not(:has( > :not(.description))) {
+  display: none;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card:has(> .card-buttons > button.n5eb-wide-action[data-action="rollSave"]):not(:has(> .card-buttons > button[data-action="rollDamage"])) > .n5eb-combat-rolls.n5eb-save-rolls {
+  grid-template-columns: minmax(0, 1fr);
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card:has(> .card-buttons > button.n5eb-wide-action[data-action="rollSave"]):not(:has(> .card-buttons > button[data-action="rollDamage"])) > .n5eb-combat-rolls.n5eb-save-rolls .n5eb-save-damage-column:empty {
+  display: none;
+}
 :is(#tooltip, .locked-tooltip) {
   /* ---------------------------------- */
   /*  Item Tooltips                     */
