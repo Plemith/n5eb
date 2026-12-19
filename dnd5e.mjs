@@ -32725,6 +32725,40 @@ class AttributesFields {
   /* -------------------------------------------- */
 
   /**
+   * Snapshot current and temporary Chakra before the native actor update is committed.
+   * @this {CharacterData|NPCData}
+   * @param {object} changes  Candidate actor changes.
+   * @param {object} options  Transient update options.
+   */
+  static preUpdateChakra(changes, options) {
+    if ( !foundry.utils.hasProperty(changes, "system.attributes.chakra") ) return;
+    const chakra = this.attributes.chakra;
+    if ( !chakra ) return;
+    foundry.utils.setProperty(options, "n5eb.chakra", { value: chakra.value, temp: chakra.temp });
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Reveal the actual Chakra delta on each client's visible tokens after the update.
+   * @this {CharacterData|NPCData}
+   * @param {object} changed  Committed actor changes.
+   * @param {object} options  Transient update options.
+   */
+  static onUpdateChakra(changed, options) {
+    if ( !changed.system?.attributes?.chakra ) return;
+    const previous = options.n5eb?.chakra;
+    const current = this.attributes.chakra;
+    if ( !previous || !current ) return;
+    const value = (current.value ?? 0) - (previous.value ?? 0)
+      + (current.temp ?? 0) - (previous.temp ?? 0);
+    if ( !Number.isInteger(value) || value === 0 ) return;
+    this.parent._displayChakraEffect(value);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Track changes to HP when updated and set death save status.
    * @this {CharacterData|NPCData|VehicleData}
    * @param {object} changes  The candidate changes to the Document.
@@ -47343,21 +47377,45 @@ class Actor5e extends SystemDocumentMixin(Actor) {
     }
     if ( !key || !value ) return;
 
+    this._displayResourceScrollingText(value, this.system.attributes.hp.max, CONFIG.DND5E.tokenHPColors[key], key);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Display the signed Chakra change using the same scrolling combat text as hit points.
+   * @param {number} value  Actual change to current and temporary Chakra.
+   * @protected
+   */
+  _displayChakraEffect(value) {
+    // Match the bright blue endpoint of the standard Chakra resource bar.
+    this._displayResourceScrollingText(value, this.system.attributes.chakra.max, 0x39A9DB);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Display resource changes on visible tokens with an optional dynamic ring flash.
+   * @param {number} value              Signed resource change.
+   * @param {number} maximum            Maximum resource for scaling the text.
+   * @param {number} fill               Text color.
+   * @param {string} [ringEffect]        Optional native HP ring effect.
+   * @protected
+   */
+  _displayResourceScrollingText(value, maximum, fill, ringEffect) {
     const tokens = this.isToken ? [this.token] : this.getActiveTokens(true, true);
     if ( !tokens.length ) return;
 
-    const pct = Math.clamp(Math.abs(value) / this.system.attributes.hp.max, 0, 1);
-    const fill = CONFIG.DND5E.tokenHPColors[key];
-
+    const pct = Math.clamp(Math.abs(value) / maximum, 0, 1);
     for ( const token of tokens ) {
-      if ( !token.object?.visible || token.isSecret ) continue;
-      if ( token.hasDynamicRing ) token.flashRing(key);
+      if ( !token?.object?.visible || token.isSecret ) continue;
+      if ( ringEffect && token.hasDynamicRing ) token.flashRing(ringEffect);
       const t = token.object;
       canvas.interface.createScrollingText(t.center, value.signedString(), {
         anchor: CONST.TEXT_ANCHOR_POINTS.TOP,
-        // Adapt the font size relative to the Actor's HP total to emphasize more significant blows
-        fontSize: 16 + (32 * pct), // Range between [16, 48]
-        fill: fill,
+        // Adapt text size to the resource's maximum, retaining the native HP size range.
+        fontSize: 16 + (32 * pct),
+        fill,
         stroke: 0x000000,
         strokeThickness: 4,
         jitter: 0.25
@@ -91034,6 +91092,7 @@ class CharacterData extends CreatureTemplate {
   async _preUpdate(changes, options, user) {
     if ( (await super._preUpdate(changes, options, user)) === false ) return false;
     await AttributesFields.preUpdateHP.call(this, changes, options, user);
+    AttributesFields.preUpdateChakra.call(this, changes, options);
     await TraitsField.preUpdateSize.call(this, changes, options, user);
   }
 
@@ -91043,6 +91102,7 @@ class CharacterData extends CreatureTemplate {
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
     AttributesFields.onUpdateHP.call(this, changed, options, userId);
+    AttributesFields.onUpdateChakra.call(this, changed, options);
   }
 
   /* -------------------------------------------- */
@@ -93013,6 +93073,7 @@ class NPCData extends CreatureTemplate {
   async _preUpdate(changes, options, user) {
     if ( (await super._preUpdate(changes, options, user)) === false ) return false;
     await AttributesFields.preUpdateHP.call(this, changes, options, user);
+    AttributesFields.preUpdateChakra.call(this, changes, options);
     await TraitsField.preUpdateSize.call(this, changes, options, user);
 
     for ( const k of ["legact", "legres", "tenacity", "eliteact"] ) {
@@ -93028,6 +93089,7 @@ class NPCData extends CreatureTemplate {
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
     AttributesFields.onUpdateHP.call(this, changed, options, userId);
+    AttributesFields.onUpdateChakra.call(this, changed, options);
   }
 
   /* -------------------------------------------- */
