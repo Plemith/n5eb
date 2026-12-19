@@ -72072,6 +72072,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     const parts = super._configureRenderParts(options);
     if ( this.actor.limited ) return parts;
     if ( parts.header ) parts.header = { ...parts.header, template: "systems/n5eb/templates/actors/custom-character-header.hbs" };
+    if ( parts.tabs ) parts.tabs = { ...parts.tabs, classes: [], template: "systems/n5eb/templates/shared/custom-header-tabs.hbs" };
     delete parts.sidebar;
     // Ability inputs live in the header. Never submit a second set of inputs.
     delete parts.abilityScores;
@@ -72096,6 +72097,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     await super._onRender(context, options);
     if ( this.actor.limited ) return;
     this.element.classList.remove("sidebar-collapsed");
+    this._layoutHeaderTabs();
     this._layoutInventory();
     this._syncDeathOverlay();
     const exhaustion = this.element.querySelector(".portrait-exhaustion");
@@ -72104,6 +72106,12 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
 
   /** The compact inventory omits the counter. Item attunement actions remain available. */
   _renderAttunement() {}
+
+  _layoutHeaderTabs() {
+    const tabs = this.element.querySelector("nav.n5eb-header-tabs");
+    const body = this.element.querySelector(".sheet-body");
+    if ( tabs && body && body.previousElementSibling !== tabs ) body.before(tabs);
+  }
 
   _layoutInventory() {
     const tab = this.element.querySelector('[data-application-part="inventory"]');
