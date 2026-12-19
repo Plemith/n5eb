@@ -175,6 +175,50 @@
     }
   }
 
+  // The navigation occupies the bottom 22px of the header, sharing its gold edge.
+  nav.tabs.n5eb-header-tabs {
+    position: relative;
+    inset: auto;
+    z-index: 5;
+    box-sizing: border-box;
+    flex: 0 0 22px;
+    height: 22px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    min-width: 0;
+    margin: -22px auto 0;
+    padding: 0 4px;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border: 2px solid var(--trim);
+    border-radius: 3px 3px 0 0;
+    background: var(--ink);
+
+    > .item {
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0 8px;
+      border-radius: 0;
+      font-family: var(--dnd5e-font-roboto-condensed), sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #e6cfad;
+
+      &.active, &:hover, &:focus-visible {
+        background: var(--trim);
+        color: var(--ink);
+        text-shadow: none;
+      }
+    }
+  }
+
   .sheet-header.shinobi-header {
     display: grid;
     grid-template-columns: 232px minmax(0, 1fr);
