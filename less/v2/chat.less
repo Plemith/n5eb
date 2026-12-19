@@ -919,6 +919,7 @@ enchantment-application {
 /* Compact N5e chat cards. Keep native rolls, trays, and action elements intact. */
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat {
   --compact-gold: #c5a77a;
+  --compact-thumbnail-size: 32px;
   --compact-rule: linear-gradient(90deg, transparent, #b99b70 16%, #b99b70 84%, transparent);
   --color-text-primary: #f4ede2;
   --color-text-secondary: #d0bea2;
@@ -948,12 +949,26 @@ enchantment-application {
     .message-sender {
       align-items: center;
       gap: 5px;
-      img, video { width: 24px; height: 24px; }
+      .avatar { flex: 0 0 var(--compact-thumbnail-size); }
     }
-    .name-stacked { min-height: 24px; }
+    .name-stacked { min-height: var(--compact-thumbnail-size); }
     .title { font-size: 13px; }
     .subtitle { font-size: 10px; }
     .message-metadata { transform: none; }
+  }
+
+  // Match the inventory item thumbnail for every actor, item and effect reference.
+  .message-sender :is(img, video),
+  .chat-card .summary > img,
+  :is(.card-tray, .effects-tray, .targets-tray) :is(.target, .effect) > img,
+  enchantment-application .preview > img {
+    --gold-icon-size: var(--compact-thumbnail-size);
+    width: var(--compact-thumbnail-size);
+    height: var(--compact-thumbnail-size);
+    min-width: var(--compact-thumbnail-size);
+    min-height: var(--compact-thumbnail-size);
+    flex: 0 0 var(--compact-thumbnail-size);
+    object-fit: cover;
   }
 
   .chat-card {
@@ -966,16 +981,7 @@ enchantment-application {
       background: var(--compact-rule) center bottom / 100% 1px no-repeat;
       .summary {
         gap: 6px;
-        > img {
-          --gold-icon-size: 32px;
-          width: 32px;
-          height: 32px;
-          min-width: 32px;
-          min-height: 32px;
-          flex: 0 0 32px;
-          object-fit: cover;
-          border-color: var(--compact-gold);
-        }
+        > img { border-color: var(--compact-gold); }
         .name-stacked {
           border: 0;
           padding-right: 2px;
@@ -1126,7 +1132,6 @@ enchantment-application {
       gap: 4px;
       padding-block: 2px;
       margin-block: 0;
-      > img { width: 24px; height: 24px; }
     }
     .damage-multipliers {
       gap: 0;
