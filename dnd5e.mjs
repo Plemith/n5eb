@@ -88204,6 +88204,9 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
 
   #rollGroups = new Map();
 
+  // Track animation readiness per rendered source element, including replacement renders.
+  #rollAnimationStates = new WeakMap();
+
   /* -------------------------------------------- */
 
   /** @inheritDoc */
@@ -88224,6 +88227,7 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
     const log = this.element.querySelector(".chat-log");
     const card = log?.querySelector(`:scope > .message[data-message-id="${message.id}"]`);
     const linked = this.#linkedRolls.get(card);
+    if ( card ) this.#rollAnimationStates.delete(card);
     const containers = linked ? [linked.content, linked.footer].filter(Boolean) : [card].filter(Boolean);
     const trays = selector => containers.flatMap(container => Array.from(container.querySelectorAll(selector)))
       .filter(t => !t.closest(".n5eb-combat-rolls") || linked);
@@ -88270,6 +88274,37 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
       }
     }
     this.#syncLinkedRolls(records[0].target);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Leave the normal message in place while Dice So Nice animates its roll.
+   * The module's public API also resolves immediately for non-animated messages.
+   * @param {HTMLElement} source  The native roll message.
+   * @param {HTMLElement} log     The chat log.
+   * @returns {boolean}
+   */
+  #isRollAnimationReady(source, log) {
+    const dice3d = game.dice3d;
+    if ( typeof dice3d?.waitFor3DAnimationByMessageID !== "function" ) return true;
+    const previous = this.#rollAnimationStates.get(source);
+    if ( previous ) return previous.ready;
+
+    const state = { ready: false };
+    this.#rollAnimationStates.set(source, state);
+    // Give the native create/render hooks a chance to register the animation before asking to wait.
+    setTimeout(async () => {
+      try {
+        await dice3d.waitFor3DAnimationByMessageID(source.dataset.messageId);
+      } catch ( error ) {
+        console.warn("N5e chat roll animation wait failed", error);
+      }
+      if ( this.#rollAnimationStates.get(source) !== state ) return;
+      state.ready = true;
+      if ( log.isConnected && source.isConnected ) this.#syncLinkedRolls(log);
+    }, 0);
+    return false;
   }
 
   /* -------------------------------------------- */
@@ -88322,6 +88357,7 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
       const action = { attack: "rollAttack", save: "rollSave", damage: "rollDamage" }[type];
       if ( !buttons.querySelector(`[data-action="${action}"]`) ) continue;
       if ( !source.querySelector(":scope > .message-content") && !this.#linkedRolls.has(source) ) continue;
+      if ( !this.#linkedRolls.has(source) && !this.#isRollAnimationReady(source, log) ) continue;
 
       if ( !groups.has(parent) ) groups.set(parent, { buttons, primary: [], damage: [] });
       const column = type === "damage" ? "damage" : "primary";
