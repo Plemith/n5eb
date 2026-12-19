@@ -16728,8 +16728,13 @@ enchantment-application .count-area {
   gap: 6px;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .description .summary > img {
-  width: 28px;
-  height: 28px;
+  --gold-icon-size: 32px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  flex: 0 0 32px;
+  object-fit: cover;
   border-color: var(--compact-gold);
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .description .summary .name-stacked {
@@ -16760,7 +16765,7 @@ enchantment-application .count-area {
   background: var(--compact-rule) center top / 100% 1px no-repeat, var(--compact-rule) center bottom / 100% 1px no-repeat, rgba(15, 15, 18, 0.35);
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button {
-  flex: 1 1 auto;
+  flex: 1 1 72px;
   min-width: 0;
   width: auto;
   min-height: 24px;
@@ -16779,6 +16784,11 @@ enchantment-application .count-area {
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button > i,
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button > dnd5e-icon {
   color: var(--compact-gold);
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button > span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button:last-child {
   border-right: 0;
@@ -17047,8 +17057,44 @@ enchantment-application .count-area {
   flex-basis: auto;
   padding-inline: 3px;
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]) > button:is([data-action="rollAttack"], [data-action="rollDamage"]) {
-  flex: 1 1 0;
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]) > button {
+  width: 100%;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]) > button[data-action="rollAttack"] {
+  grid-column: 1;
+  order: -1;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]) > button:is([data-action="consumeResource"], [data-action="refundResource"]) {
+  order: -2;
+  grid-column: 1 / -1;
+  background-image: var(--compact-rule);
+  background-position: center bottom;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]) > button[data-action="rollAttack"] {
+  order: 1;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]) > button[data-action="rollDamage"]:not([data-damage-variant]) {
+  grid-column: 2;
+  order: 1;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]):not(:has( > button[data-action="rollDamage"]:not([data-damage-variant]))) > button[data-action="rollDamage"] {
+  grid-column: 2;
+  order: 1;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):not(:has( > button:not([data-action="rollAttack"]):not([hidden]))) > button[data-action="rollAttack"] {
+  grid-column: 1 / -1;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card:has(> .card-buttons > button[data-action="rollAttack"]):not(:has( > .card-buttons > button:not([data-action="rollAttack"]):not([hidden]))):not(:has(> .card-buttons > button[data-action="rollDamage"])) > .n5eb-combat-rolls .n5eb-combat-roll-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card:has(> .card-buttons > button[data-action="rollAttack"]):not(:has( > .card-buttons > button:not([data-action="rollAttack"]):not([hidden]))):not(:has(> .card-buttons > button[data-action="rollDamage"])) > .n5eb-combat-rolls .n5eb-combat-roll-cell.attack .dice-result {
+  border-inline-end: 0;
 }
 :is(#tooltip, .locked-tooltip) {
   /* ---------------------------------- */
