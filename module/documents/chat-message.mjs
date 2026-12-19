@@ -152,22 +152,7 @@ export default class ChatMessage5e extends ChatMessage {
       if ( combatRoll || itemCard ) {
         html.classList.add("n5eb-compact-chat");
         this._layoutCompactChatButtons(html);
-        if ( combatRoll ) {
-          html.dataset.n5ebRollType = rollType;
-          if ( ["attack", "save", "death"].includes(rollType) ) {
-            const results = html.querySelectorAll(".dice-result");
-            for ( const [index, result] of results.entries() ) {
-              const die = this.rolls[index]?.dice[0];
-              if ( die?.faces !== 20 || die.values.length !== 1 ) continue;
-              const badge = document.createElement("span");
-              badge.classList.add("n5eb-natural-d20");
-              badge.textContent = die.values[0];
-              const total = result.querySelector(".dice-total");
-              if ( ["attack", "save"].includes(rollType) && total ) total.append(badge);
-              else result.append(badge);
-            }
-          }
-        }
+        if ( combatRoll ) html.dataset.n5ebRollType = rollType;
       }
     }
 

@@ -1087,32 +1087,18 @@ enchantment-application {
       border-bottom-color: rgba(197, 167, 122, .3);
       .dice .total .value { font-size: 15px; }
     }
-    .n5eb-natural-d20 {
-      position: absolute;
-      right: 32px;
-      top: 5px;
-      min-width: 17px;
-      height: 17px;
-      display: grid;
-      place-content: center;
-      padding-inline: 2px;
-      background: rgba(197, 167, 122, .19);
-      color: var(--color-text-secondary);
-      font-size: 10px;
-      font-weight: 700;
-      clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-      pointer-events: none;
+  }
+
+  // Standalone compact d20 rolls use the same collapsed total as linked rolls.
+  &:is([data-n5eb-roll-type="attack"], [data-n5eb-roll-type="save"], [data-n5eb-roll-type="death"]) {
+    .dice-result {
+      .dice-formula { display: none; }
+      .dice-tooltip-collapser { grid-area: 3 / 1 / 4 / 4; }
     }
-    .dice-total > .n5eb-natural-d20 {
-      display: grid;
-      inset: 50% auto auto 7px;
-      transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
-      padding: 0;
-      background: url("../../icons/svg/d20-grey.svg") center / contain no-repeat;
-      color: #171717;
-      clip-path: none;
+    .dice-roll.expanded .dice-formula {
+      display: block;
+      grid-area: 2 / 1 / 3 / 4;
+      text-align: center;
     }
   }
 
@@ -1267,7 +1253,6 @@ enchantment-application {
     grid-area: 3 / 1 / 4 / 4;
     background-position: center bottom;
   }
-  .n5eb-combat-roll-cell.save.n5eb-save-single-d20 .dice-tooltip-collapser { display: none; }
 
   .n5eb-combat-roll-cell .dice-tooltip .dice {
     flex-wrap: wrap;
