@@ -87180,6 +87180,30 @@ class ChatMessage5e extends ChatMessage {
       dnd5e.enrichers.activateChatListeners(this, html);
     }
 
+    // Style visible item, activity and combat roll cards after the native render completes.
+    if ( this.isContentVisible ) {
+      const rollType = this.getFlag("n5eb", "roll.type");
+      const combatRoll = ["attack", "save", "death", "damage", "healing"].includes(rollType);
+      const itemCard = html.querySelector(".chat-card.item-card, .chat-card.activation-card");
+      if ( combatRoll || itemCard ) {
+        html.classList.add("n5eb-compact-chat");
+        if ( combatRoll ) {
+          html.dataset.n5ebRollType = rollType;
+          if ( ["attack", "save", "death"].includes(rollType) ) {
+            const results = html.querySelectorAll(".dice-result");
+            for ( const [index, result] of results.entries() ) {
+              const die = this.rolls[index]?.dice[0];
+              if ( die?.faces !== 20 || die.values.length !== 1 ) continue;
+              const badge = document.createElement("span");
+              badge.classList.add("n5eb-natural-d20");
+              badge.textContent = die.values[0];
+              result.append(badge);
+            }
+          }
+        }
+      }
+    }
+
     /**
      * A hook event that fires after dnd5e-specific chat message modifications have completed.
      * @function dnd5e.renderChatMessage
