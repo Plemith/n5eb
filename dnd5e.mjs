@@ -72172,6 +72172,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     this.element.classList.remove("sidebar-collapsed");
     this._layoutHeaderTabs();
     this._layoutInventory();
+    this._layoutJutsuRanks();
     this._syncDeathOverlay();
     const exhaustion = this.element.querySelector(".portrait-exhaustion");
     if ( exhaustion ) exhaustion.ontoggle = () => { this._portraitExhaustionOpen = exhaustion.open; };
@@ -72270,6 +72271,42 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     // Leave list controls in their native component so filtering and width detection still work.
     const top = tab.querySelector(":scope > .top");
     if ( top ) inventory.prepend(top);
+  }
+
+  /** Keep each rank's expansion state when the sheet re-renders. */
+  _layoutJutsuRanks() {
+    this._collapsedJutsuRanks ??= new Set();
+    const sections = this.element.querySelectorAll('.tab[data-tab="spells"] .items-section[data-rank]');
+    for ( const section of sections ) {
+      const heading = section.querySelector(":scope > .items-header > h3.item-name");
+      const list = section.querySelector(":scope > .item-list");
+      if ( !heading || !list || heading.querySelector(".jutsu-rank-toggle") ) continue;
+
+      const key = section.dataset.jutsuCategory ?? section.dataset.rank;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "unbutton jutsu-rank-toggle always-interactive";
+      const icon = document.createElement("i");
+      icon.className = "fa-solid";
+      icon.setAttribute("aria-hidden", "true");
+      button.append(icon, ...heading.childNodes);
+      heading.append(button);
+
+      const update = () => {
+        const collapsed = this._collapsedJutsuRanks.has(key);
+        list.hidden = collapsed;
+        button.setAttribute("aria-expanded", String(!collapsed));
+        icon.classList.toggle("fa-caret-right", collapsed);
+        icon.classList.toggle("fa-caret-down", !collapsed);
+      };
+      button.addEventListener("click", event => {
+        event.stopPropagation();
+        if ( this._collapsedJutsuRanks.has(key) ) this._collapsedJutsuRanks.delete(key);
+        else this._collapsedJutsuRanks.add(key);
+        update();
+      });
+      update();
+    }
   }
 
   // Foundry replaces the header on render. Keep the outgoing overlay only for its fade.
