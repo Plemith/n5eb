@@ -329,6 +329,7 @@ export default class CharacterData extends CreatureTemplate {
   async _preUpdate(changes, options, user) {
     if ( (await super._preUpdate(changes, options, user)) === false ) return false;
     await AttributesFields.preUpdateHP.call(this, changes, options, user);
+    AttributesFields.preUpdateChakra.call(this, changes, options);
     await TraitsFields.preUpdateSize.call(this, changes, options, user);
   }
 
@@ -338,6 +339,7 @@ export default class CharacterData extends CreatureTemplate {
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
     AttributesFields.onUpdateHP.call(this, changed, options, userId);
+    AttributesFields.onUpdateChakra.call(this, changed, options);
   }
 
   /* -------------------------------------------- */

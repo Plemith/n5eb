@@ -4533,21 +4533,45 @@ export default class Actor5e extends SystemDocumentMixin(Actor) {
     }
     if ( !key || !value ) return;
 
+    this._displayResourceScrollingText(value, this.system.attributes.hp.max, CONFIG.DND5E.tokenHPColors[key], key);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Display the signed Chakra change using the same scrolling combat text as hit points.
+   * @param {number} value  Actual change to current and temporary Chakra.
+   * @protected
+   */
+  _displayChakraEffect(value) {
+    // Match the bright blue endpoint of the standard Chakra resource bar.
+    this._displayResourceScrollingText(value, this.system.attributes.chakra.max, 0x39A9DB);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Display resource changes on visible tokens with an optional dynamic ring flash.
+   * @param {number} value              Signed resource change.
+   * @param {number} maximum            Maximum resource for scaling the text.
+   * @param {number} fill               Text color.
+   * @param {string} [ringEffect]        Optional native HP ring effect.
+   * @protected
+   */
+  _displayResourceScrollingText(value, maximum, fill, ringEffect) {
     const tokens = this.isToken ? [this.token] : this.getActiveTokens(true, true);
     if ( !tokens.length ) return;
 
-    const pct = Math.clamp(Math.abs(value) / this.system.attributes.hp.max, 0, 1);
-    const fill = CONFIG.DND5E.tokenHPColors[key];
-
+    const pct = Math.clamp(Math.abs(value) / maximum, 0, 1);
     for ( const token of tokens ) {
-      if ( !token.object?.visible || token.isSecret ) continue;
-      if ( token.hasDynamicRing ) token.flashRing(key);
+      if ( !token?.object?.visible || token.isSecret ) continue;
+      if ( ringEffect && token.hasDynamicRing ) token.flashRing(ringEffect);
       const t = token.object;
       canvas.interface.createScrollingText(t.center, value.signedString(), {
         anchor: CONST.TEXT_ANCHOR_POINTS.TOP,
-        // Adapt the font size relative to the Actor's HP total to emphasize more significant blows
-        fontSize: 16 + (32 * pct), // Range between [16, 48]
-        fill: fill,
+        // Adapt text size to the resource's maximum, retaining the native HP size range.
+        fontSize: 16 + (32 * pct),
+        fill,
         stroke: 0x000000,
         strokeThickness: 4,
         jitter: 0.25

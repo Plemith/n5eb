@@ -701,6 +701,40 @@ export default class AttributesFields {
   /* -------------------------------------------- */
 
   /**
+   * Snapshot current and temporary Chakra before the native actor update is committed.
+   * @this {CharacterData|NPCData}
+   * @param {object} changes  Candidate actor changes.
+   * @param {object} options  Transient update options.
+   */
+  static preUpdateChakra(changes, options) {
+    if ( !foundry.utils.hasProperty(changes, "system.attributes.chakra") ) return;
+    const chakra = this.attributes.chakra;
+    if ( !chakra ) return;
+    foundry.utils.setProperty(options, "n5eb.chakra", { value: chakra.value, temp: chakra.temp });
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Reveal the actual Chakra delta on each client's visible tokens after the update.
+   * @this {CharacterData|NPCData}
+   * @param {object} changed  Committed actor changes.
+   * @param {object} options  Transient update options.
+   */
+  static onUpdateChakra(changed, options) {
+    if ( !changed.system?.attributes?.chakra ) return;
+    const previous = options.n5eb?.chakra;
+    const current = this.attributes.chakra;
+    if ( !previous || !current ) return;
+    const value = (current.value ?? 0) - (previous.value ?? 0)
+      + (current.temp ?? 0) - (previous.temp ?? 0);
+    if ( !Number.isInteger(value) || value === 0 ) return;
+    this.parent._displayChakraEffect(value);
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Track changes to HP when updated and set death save status.
    * @this {CharacterData|NPCData|VehicleData}
    * @param {object} changes  The candidate changes to the Document.

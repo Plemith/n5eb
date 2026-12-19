@@ -964,6 +964,7 @@ export default class NPCData extends CreatureTemplate {
   async _preUpdate(changes, options, user) {
     if ( (await super._preUpdate(changes, options, user)) === false ) return false;
     await AttributesFields.preUpdateHP.call(this, changes, options, user);
+    AttributesFields.preUpdateChakra.call(this, changes, options);
     await TraitsFields.preUpdateSize.call(this, changes, options, user);
 
     for ( const k of ["legact", "legres", "tenacity", "eliteact"] ) {
@@ -979,6 +980,7 @@ export default class NPCData extends CreatureTemplate {
   _onUpdate(changed, options, userId) {
     super._onUpdate(changed, options, userId);
     AttributesFields.onUpdateHP.call(this, changed, options, userId);
+    AttributesFields.onUpdateChakra.call(this, changed, options);
   }
 
   /* -------------------------------------------- */
