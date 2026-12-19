@@ -16898,16 +16898,49 @@ enchantment-application .count-area {
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .dice-tooltip .tooltip-part .dice .total .value {
   font-size: 15px;
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat:is([data-n5eb-roll-type="attack"], [data-n5eb-roll-type="save"], [data-n5eb-roll-type="death"]) .dice-result .dice-formula {
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat.n5eb-compact-roll .message-header .flavor-text {
+  margin-block: 4px 0;
+  color: var(--color-text-primary);
+  font-family: var(--dnd5e-font-roboto-condensed);
+  font-size: 12px;
+  font-weight: 700;
+  font-style: normal;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat.n5eb-compact-roll .dice-result {
+  align-content: start;
+  align-items: start;
+  background: rgba(16, 16, 20, 0.42);
+  padding-block: 0;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat.n5eb-compact-roll .dice-result .dice-total,
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat.n5eb-compact-roll .dice-result .dice-formula {
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat.n5eb-compact-roll .dice-result .dice-total {
+  min-height: 28px;
+  background-image: var(--compact-rule), var(--compact-rule);
+  background-position: center top, center bottom;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat.n5eb-compact-roll .dice-result .dice-formula {
   display: none;
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat:is([data-n5eb-roll-type="attack"], [data-n5eb-roll-type="save"], [data-n5eb-roll-type="death"]) .dice-result .dice-tooltip-collapser {
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat.n5eb-compact-roll .dice-result .dice-tooltip-collapser {
   grid-area: 3 / 1 / 4 / 4;
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat:is([data-n5eb-roll-type="attack"], [data-n5eb-roll-type="save"], [data-n5eb-roll-type="death"]) .dice-roll.expanded .dice-formula {
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat.n5eb-compact-roll .dice-roll.expanded .dice-formula {
   display: block;
   grid-area: 2 / 1 / 3 / 4;
   text-align: center;
+  padding: 3px 4px;
+  background-image: var(--compact-rule);
+  background-position: center bottom;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat :is(.card-tray, .effects-tray, .targets-tray) {
   margin-top: 4px;

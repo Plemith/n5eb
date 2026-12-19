@@ -87193,15 +87193,16 @@ class ChatMessage5e extends ChatMessage {
       dnd5e.enrichers.activateChatListeners(this, html);
     }
 
-    // Style visible item, activity and combat roll cards after the native render completes.
-    if ( this.isContentVisible ) {
-      const rollType = this.getFlag("n5eb", "roll.type");
-      const combatRoll = ["attack", "save", "death", "damage", "healing"].includes(rollType);
-      const itemCard = html.querySelector(".chat-card.item-card, .chat-card.activation-card");
-      if ( combatRoll || itemCard ) {
-        html.classList.add("n5eb-compact-chat");
+    // Apply the compact presentation to every native roll card and visible item/activity card.
+    const rollCard = this.isRoll || this.rolls.length > 0 || !!html.querySelector(".dice-roll");
+    const itemCard = this.isContentVisible && html.querySelector(".chat-card.item-card, .chat-card.activation-card");
+    if ( rollCard || itemCard ) {
+      html.classList.add("n5eb-compact-chat");
+      if ( rollCard ) html.classList.add("n5eb-compact-roll");
+      if ( this.isContentVisible ) {
         this._layoutCompactChatButtons(html);
-        if ( combatRoll ) html.dataset.n5ebRollType = rollType;
+        const rollType = this.getFlag("n5eb", "roll.type");
+        if ( rollType ) html.dataset.n5ebRollType = rollType;
       }
     }
 
