@@ -16758,16 +16758,16 @@ enchantment-application .count-area {
   font-size: 12px;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons {
-  flex-flow: row wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 0;
   padding-block: 1px;
   background: var(--compact-rule) center top / 100% 1px no-repeat, var(--compact-rule) center bottom / 100% 1px no-repeat, rgba(15, 15, 18, 0.35);
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button {
-  flex: 1 1 72px;
   min-width: 0;
-  width: auto;
+  width: 100%;
   min-height: 24px;
   height: auto;
   line-height: 1.15;
@@ -16790,8 +16790,16 @@ enchantment-application .count-area {
   white-space: normal;
   overflow-wrap: anywhere;
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button:last-child {
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button:nth-child(even of button:not([hidden]):not(.n5eb-wide-action)) {
   border-right: 0;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button.n5eb-wide-action {
+  grid-column: 1 / -1;
+  border-right: 0;
+  background-image: var(--compact-rule);
+  background-position: center bottom;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button:hover,
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button:focus-visible {
@@ -16955,7 +16963,7 @@ enchantment-application .count-area {
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .evaluation .target .name {
   font-size: 12px;
 }
-/* Paired attack and damage results linked to the original activity card. */
+/* Paired attack, save and damage results linked to the original activity card. */
 :is(.chat-popout, #chat-log, .chat-log) > .message.n5eb-linked-roll-source {
   display: none;
 }
@@ -16984,7 +16992,7 @@ enchantment-application .count-area {
   min-width: 0;
   margin: 0;
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell.attack > .message-content > .dice-roll {
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell:is(.attack, .save) > .message-content > .dice-roll {
   grid-column: 1;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell.damage > .message-content > .dice-roll {
@@ -17034,7 +17042,7 @@ enchantment-application .count-area {
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell .dice-roll .dice-result .dice-tooltip-collapser {
   grid-area: 3 / 1 / 4 / 4;
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell.attack .dice-result {
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell:is(.attack, .save) .dice-result {
   border-inline-end: 1px solid rgba(197, 167, 122, 0.25);
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell .dice-roll.expanded .dice-result .dice-formula {
@@ -17047,6 +17055,22 @@ enchantment-application .count-area {
   background-size: 100% 1px;
   background-repeat: no-repeat;
 }
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell.save .dice-result .n5eb-save-target {
+  grid-area: 2 / 1 / 3 / 4;
+  color: var(--color-text-secondary);
+  font-family: var(--dnd5e-font-roboto-condensed);
+  font-size: 11px;
+  text-align: center;
+  padding: 2px 4px;
+  overflow-wrap: anywhere;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell.save .dice-result .dice-tooltip-collapser {
+  grid-area: 4 / 1 / 5 / 4;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell.save .dice-roll.expanded .dice-result .dice-formula {
+  grid-area: 3 / 1 / 4 / 4;
+  background-position: center bottom;
+}
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell .dice-tooltip .dice {
   flex-wrap: wrap;
 }
@@ -17057,43 +17081,10 @@ enchantment-application .count-area {
   flex-basis: auto;
   padding-inline: 3px;
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]) > button {
-  width: 100%;
-}
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]) > button[data-action="rollAttack"] {
-  grid-column: 1;
-  order: -1;
-}
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]) > button:is([data-action="consumeResource"], [data-action="refundResource"]) {
-  order: -2;
-  grid-column: 1 / -1;
-  background-image: var(--compact-rule);
-  background-position: center bottom;
-  background-size: 100% 1px;
-  background-repeat: no-repeat;
-}
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]) > button[data-action="rollAttack"] {
-  order: 1;
-}
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]) > button[data-action="rollDamage"]:not([data-damage-variant]) {
-  grid-column: 2;
-  order: 1;
-}
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]):not(:has( > button[data-action="rollDamage"]:not([data-damage-variant]))) > button[data-action="rollDamage"] {
-  grid-column: 2;
-  order: 1;
-}
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):not(:has( > button:not([data-action="rollAttack"]):not([hidden]))) > button[data-action="rollAttack"] {
-  grid-column: 1 / -1;
-}
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card:has(> .card-buttons > button[data-action="rollAttack"]):not(:has( > .card-buttons > button:not([data-action="rollAttack"]):not([hidden]))):not(:has(> .card-buttons > button[data-action="rollDamage"])) > .n5eb-combat-rolls .n5eb-combat-roll-row {
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card:has( > .card-buttons > button.n5eb-wide-action:is([data-action="rollAttack"], [data-action="rollSave"])):not(:has(> .card-buttons > button[data-action="rollDamage"])) > .n5eb-combat-rolls .n5eb-combat-roll-row {
   grid-template-columns: minmax(0, 1fr);
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card:has(> .card-buttons > button[data-action="rollAttack"]):not(:has( > .card-buttons > button:not([data-action="rollAttack"]):not([hidden]))):not(:has(> .card-buttons > button[data-action="rollDamage"])) > .n5eb-combat-rolls .n5eb-combat-roll-cell.attack .dice-result {
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .activation-card:has( > .card-buttons > button.n5eb-wide-action:is([data-action="rollAttack"], [data-action="rollSave"])):not(:has(> .card-buttons > button[data-action="rollDamage"])) > .n5eb-combat-rolls .n5eb-combat-roll-cell:is(.attack, .save) .dice-result {
   border-inline-end: 0;
 }
 :is(#tooltip, .locked-tooltip) {

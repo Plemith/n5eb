@@ -38333,7 +38333,7 @@ class SaveActivity extends ActivityMixin(BaseSaveActivityData) {
         event,
         ability: target.dataset.ability ?? this.save.ability.first(),
         target: Number.isFinite(dc) ? dc : this.save.dc.value
-      }, {}, { data: { speaker } });
+      }, {}, { data: { speaker, flags: { n5eb: { originatingMessage: message.id } } } });
     }
   }
 
@@ -87191,6 +87191,7 @@ class ChatMessage5e extends ChatMessage {
       const itemCard = html.querySelector(".chat-card.item-card, .chat-card.activation-card");
       if ( combatRoll || itemCard ) {
         html.classList.add("n5eb-compact-chat");
+        this._layoutCompactChatButtons(html);
         if ( combatRoll ) {
           html.dataset.n5ebRollType = rollType;
           if ( ["attack", "save", "death"].includes(rollType) ) {
@@ -87202,7 +87203,7 @@ class ChatMessage5e extends ChatMessage {
               badge.classList.add("n5eb-natural-d20");
               badge.textContent = die.values[0];
               const total = result.querySelector(".dice-total");
-              if ( rollType === "attack" && total ) total.append(badge);
+              if ( ["attack", "save"].includes(rollType) && total ) total.append(badge);
               else result.append(badge);
             }
           }
@@ -87472,13 +87473,37 @@ class ChatMessage5e extends ChatMessage {
   /* -------------------------------------------- */
 
   /**
+   * Give compact chat actions two equal columns and place an odd resource action above the pair.
+   * Move the original buttons so their event listeners and keyboard order remain intact.
+   * @param {HTMLElement} html  The rendered chat message.
+   */
+  _layoutCompactChatButtons(html) {
+    for ( const buttons of html.querySelectorAll(".chat-card .card-buttons") ) {
+      const visible = Array.from(buttons.querySelectorAll(":scope > button")).filter(button => !button.hidden);
+      const primary = visible.find(button => ["rollAttack", "rollSave"].includes(button.dataset.action));
+      const damage = visible.find(button => button.dataset.action === "rollDamage");
+      if ( visible.length % 2 ) {
+        const resource = visible.find(button => ["consumeResource", "refundResource"].includes(button.dataset.action));
+        const wide = resource ?? visible.find(button => button !== primary && button !== damage) ?? visible[0];
+        wide.classList.add("n5eb-wide-action");
+        buttons.prepend(wide);
+      }
+      if ( !primary || primary.classList.contains("n5eb-wide-action") ) continue;
+      const partner = damage ?? visible.findLast(button => button !== primary && !button.classList.contains("n5eb-wide-action"));
+      if ( partner ) buttons.append(primary, partner);
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Augment roll tooltips with some additional information and styling.
    * @param {Roll} roll            The roll instance.
    * @param {HTMLDivElement} html  The roll tooltip markup.
    */
   _enrichRollTooltip(roll, html) {
-    // Attack cards already display their modifier in the full formula.
-    if ( this.getFlag("n5eb", "roll.type") === "attack" ) return;
+    // Combat challenge cards already display their modifier in the full formula.
+    if ( ["attack", "save"].includes(this.getFlag("n5eb", "roll.type")) ) return;
     const constant = Number(simplifyRollFormula(roll._formula, { deterministic: true }));
     if ( !constant ) return;
     const sign = constant < 0 ? "-" : "+";
@@ -88235,6 +88260,7 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
   #restoreRoll(source) {
     const linked = this.#linkedRolls.get(source);
     if ( !linked ) return;
+    linked.label?.remove();
     if ( !source.querySelector(":scope > .message-content") ) source.append(linked.content);
     source.classList.remove("n5eb-linked-roll-source");
     linked.cell.remove();
@@ -88244,7 +88270,7 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
   /* -------------------------------------------- */
 
   /**
-   * Group visible native attack and damage results by the activity message that originated them.
+   * Group visible native attack, save and damage results by the activity message that originated them.
    * Each column is filled in chronological log order. Native documents and roll handlers are retained.
    * @param {HTMLElement} log  The chat log.
    */
@@ -88257,7 +88283,7 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
     for ( const source of cards ) {
       const message = game.messages.get(source.dataset.messageId);
       const type = message?.getFlag("n5eb", "roll.type");
-      if ( !["attack", "damage"].includes(type) || !message.isContentVisible ) continue;
+      if ( !["attack", "save", "damage"].includes(type) || !message.isContentVisible ) continue;
       const origin = message.getFlag("n5eb", "originatingMessage");
       if ( !origin ) continue;
       const parent = byId.get(origin);
@@ -88267,12 +88293,14 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
       if ( message.blind !== original.blind
         || [...message.whisper].sort().join() !== [...original.whisper].sort().join() ) continue;
       const buttons = parent.querySelector(".activation-card > .card-buttons");
-      if ( !buttons?.querySelector('[data-action="rollAttack"]') ) continue;
-      if ( type === "damage" && !buttons.querySelector('[data-action="rollDamage"]') ) continue;
+      if ( !buttons?.querySelector('[data-action="rollAttack"], [data-action="rollSave"]') ) continue;
+      const action = { attack: "rollAttack", save: "rollSave", damage: "rollDamage" }[type];
+      if ( !buttons.querySelector(`[data-action="${action}"]`) ) continue;
       if ( !source.querySelector(":scope > .message-content") && !this.#linkedRolls.has(source) ) continue;
 
-      if ( !groups.has(parent) ) groups.set(parent, { buttons, attack: [], damage: [] });
-      groups.get(parent)[type].push(source);
+      if ( !groups.has(parent) ) groups.set(parent, { buttons, primary: [], damage: [] });
+      const column = type === "damage" ? "damage" : "primary";
+      groups.get(parent)[column].push({ type, source });
       eligible.set(source, parent);
     }
 
@@ -88289,7 +88317,7 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
       }
     }
 
-    for ( const [parent, { buttons, attack, damage }] of groups ) {
+    for ( const [parent, { buttons, primary, damage }] of groups ) {
       let group = this.#rollGroups.get(parent);
       if ( !group ) {
         group = document.createElement("div");
@@ -88298,7 +88326,7 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
         this.#rollGroups.set(parent, group);
       }
 
-      const count = Math.max(attack.length, damage.length);
+      const count = Math.max(primary.length, damage.length);
       for ( let index = 0; index < count; index++ ) {
         let row = group.children[index];
         if ( !row ) {
@@ -88306,8 +88334,9 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
           row.className = "n5eb-combat-roll-row";
           group.append(row);
         }
-        for ( const [type, source] of [["attack", attack[index]], ["damage", damage[index]]] ) {
-          if ( !source ) continue;
+        for ( const result of [primary[index], damage[index]] ) {
+          if ( !result ) continue;
+          const { type, source } = result;
           let linked = this.#linkedRolls.get(source);
           if ( !linked ) {
             const content = source.querySelector(":scope > .message-content");
@@ -88328,10 +88357,21 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
               });
               if ( !source.dispatchEvent(forwarded) ) event.preventDefault();
             });
+            let label;
+            if ( type === "save" ) {
+              const message = game.messages.get(source.dataset.messageId);
+              const name = source.querySelector(".message-header .title")?.textContent ?? message.alias;
+              const ability = message.getFlag("n5eb", "roll.ability");
+              const abbreviation = CONFIG.DND5E.abilities[ability]?.abbreviation;
+              label = document.createElement("div");
+              label.className = "n5eb-save-target";
+              label.textContent = [name, abbreviation && game.i18n.localize(abbreviation)].filter(Boolean).join(" · ");
+              content.querySelector(".dice-result")?.append(label);
+            }
             row.append(cell);
             cell.append(content);
             source.classList.add("n5eb-linked-roll-source");
-            linked = { cell, content, parent };
+            linked = { cell, content, parent, label };
             this.#linkedRolls.set(source, linked);
             cell.querySelectorAll(ChatMessage5e.TRAY_TYPES.join(", "))
               .forEach(t => t.visible = this.#visibleCards.has(parent));
