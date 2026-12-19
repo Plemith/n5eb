@@ -506,7 +506,7 @@ export default class ChatMessage5e extends ChatMessage {
               lastEntry = { sign, parts: ["0"] };
               normalDice.push(lastEntry);
             }
-            lastEntry.parts.push(" (", ...join(discarded.map(r => dieIcon(term, r)), ", "), ")");
+            lastEntry.parts.push(" (", ...join(discarded.map(r => dieIcon(term, r)), " "), ")");
           }
         } else {
           modifiers.push({ sign: sign * (term.total < 0 ? -1 : 1), parts: [String(Math.abs(term.total))] });
@@ -514,16 +514,27 @@ export default class ChatMessage5e extends ChatMessage {
         sign = 1;
       }
 
-      return [...normalDice, ...criticalDice, ...modifiers].flatMap(({ sign, parts }, index) => [
-        ...(index ? [sign < 0 ? " - " : " + "] : sign < 0 ? ["-"] : []), ...parts
-      ]);
+      const calculation = [];
+      for ( const [groupIndex, group] of [normalDice, criticalDice, modifiers].entries() ) {
+        let previousSign;
+        for ( const { sign, parts } of group ) {
+          // Dice within one signed group share an implicit sum; modifiers keep their arithmetic operators.
+          if ( groupIndex === 2 || previousSign !== sign ) {
+            if ( calculation.length ) calculation.push(sign < 0 ? " - " : " + ");
+            else if ( sign < 0 ) calculation.push("-");
+          } else calculation.push(" ");
+          calculation.push(...parts);
+          previousSign = sign;
+        }
+      }
+      return calculation;
     }
 
     if ( !simple ) {
       // Preserve the evaluated expression for pools, functions and other compound terms.
       const evaluated = String(roll.result ?? roll.total);
       const dice = (roll.dice ?? []).flatMap(term => (term.results ?? []).map(r => dieIcon(term, r)));
-      return dice.length ? [evaluated, " · ", ...join(dice, ", ")] : [evaluated];
+      return dice.length ? [evaluated, " · ", ...join(dice, " ")] : [evaluated];
     }
 
     return terms.flatMap((term, index) => {
@@ -532,7 +543,7 @@ export default class ChatMessage5e extends ChatMessage {
 
       const kept = term.results.filter(r => !isInactive(r));
       const discarded = term.results.filter(isInactive);
-      const dice = join(kept.map(r => dieIcon(term, r)), " + ");
+      const dice = join(kept.map(r => dieIcon(term, r)), " ");
       let parts;
       if ( kept.length && kept.reduce((sum, value) => sum + value.result, 0) === term.total ) {
         parts = dice;
@@ -546,7 +557,7 @@ export default class ChatMessage5e extends ChatMessage {
         parts = [String(term.total)];
         if ( kept.length ) parts.push(" [", ...dice, "]");
       }
-      if ( discarded.length ) parts.push(" (", ...join(discarded.map(r => dieIcon(term, r)), ", "), ")");
+      if ( discarded.length ) parts.push(" (", ...join(discarded.map(r => dieIcon(term, r)), " "), ")");
       return parts;
     });
   }
@@ -722,9 +733,9 @@ export default class ChatMessage5e extends ChatMessage {
       return { parts, text, label };
     });
     formulaElement.replaceChildren(...descriptions.flatMap(({ parts, label }, index) => [
-      ...(index ? [" | "] : []), ...(descriptions.length > 1 && label ? [`${label}: `] : []), ...parts
+      ...(index ? [" + "] : []), ...(descriptions.length > 1 && label ? [`${label}: `] : []), ...parts
     ]));
-    formulaElement.title = descriptions.map(({ text, label }) => label ? `${label}: ${text}` : text).join(" | ");
+    formulaElement.title = descriptions.map(({ text, label }) => label ? `${label}: ${text}` : text).join(" + ");
     html.querySelector(".message-content").appendChild(roll);
 
     const damageOnSave = this.getFlag("n5eb", "roll.damageOnSave");

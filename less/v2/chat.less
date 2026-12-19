@@ -1097,14 +1097,15 @@ enchantment-application {
     > .dice-tooltip-collapser { display: none; }
     .dice-formula {
       align-items: center;
-      justify-content: safe center;
-      column-gap: 2px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      min-width: 0;
       min-height: 21px;
       line-height: 15px;
       box-sizing: border-box;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     .n5eb-rolled-die {
       display: inline-flex;
