@@ -460,6 +460,10 @@
         align-items: stretch;
         background: var(--ink);
         > .label {
+          box-sizing: border-box;
+          border: var(--rule);
+          // The adjoining meter border forms the shared edge.
+          border-inline-end: 0;
           display: flex;
           justify-content: space-evenly;
           align-items: center;
