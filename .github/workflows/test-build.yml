@@ -38,8 +38,13 @@ jobs:
           const fs = require('node:fs');
           const { ClassicLevel } = require('classic-level');
           const manifest = require('./system.json');
+          const semver = require('semver');
           const repo = process.env.GITHUB_REPOSITORY;
-          manifest.version = '3.1.' + (2 + Number(process.env.GITHUB_RUN_NUMBER));
+          const version = manifest.version;
+          if (typeof version !== 'string' || version.trim() !== version
+            || !/^\d+\.\d+\.\d+(?:[-+]|$)/.test(version) || !semver.valid(version)) {
+            throw new Error('Invalid package version in system.json: ' + version);
+          }
           manifest.manifest = 'https://raw.githubusercontent.com/' + repo + '/foundry-test/system.json';
           manifest.download = 'https://github.com/' + repo + '/archive/refs/heads/foundry-test.zip';
           manifest.flags.hotReload = false;
@@ -63,18 +68,42 @@ jobs:
           stage().catch(error => {console.error(error); process.exitCode=1});
           NODE
       - name: Publish compiled branch without a GitHub release
+        id: publish
         run: |
           set -euo pipefail
           if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]]; then
             echo "Skipping superseded source revision"
+            echo "published=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           parent=()
-          if git ls-remote --exit-code origin refs/heads/foundry-test >/dev/null; then
+          existing=$(git ls-remote origin refs/heads/foundry-test)
+          if [[ -n "$existing" ]]; then
             git fetch --depth=1 origin refs/heads/foundry-test
             parent=(-p "$(git rev-parse FETCH_HEAD)")
+            git show FETCH_HEAD:system.json > "$RUNNER_TEMP/published-system.json"
+            decision=$(node <<'NODE'
+          const fs = require('node:fs');
+          const semver = require('semver');
+          const source = require('./system.json').version;
+          const staged = require('./out/system.json').version;
+          const published = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + '/published-system.json', 'utf8')).version;
+          if (source !== staged) throw new Error('Source and staged package versions differ.');
+          if (!semver.valid(published)) throw new Error('Invalid published package version: ' + published);
+          const comparison = semver.compare(staged, published);
+          if (comparison < 0) {
+            throw new Error('Package version ' + staged + ' is older than published ' + published);
+          }
+          console.log(comparison === 0 ? 'unchanged' : 'publish');
+          NODE
+            )
+            if [[ "$decision" == "unchanged" ]]; then
+              echo "Package version is already published. Choose a higher semantic version to distribute changed content."
+              echo "published=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
           export GIT_INDEX_FILE="$RUNNER_TEMP/package-index"
           git --work-tree="$PWD/out" add -f --all -- .
@@ -83,7 +112,9 @@ jobs:
           git cat-file -e "$tree:dnd5e.mjs"
           commit=$(git commit-tree "$tree" "${parent[@]}" -m "Foundry test build from $GITHUB_SHA")
           git push origin "$commit:refs/heads/foundry-test"
+          echo "published=true" >> "$GITHUB_OUTPUT"
       - name: Verify public Foundry downloads
+        if: steps.publish.outputs.published == 'true'
         run: |
           set -euo pipefail
           url=$(node -p "require('./out/system.json').manifest")
