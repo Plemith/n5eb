@@ -37,14 +37,12 @@ export default class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog
     const log = this.element.querySelector(".chat-log");
     const card = log?.querySelector(`:scope > .message[data-message-id="${message.id}"]`);
     const linked = this.#linkedRolls.get(card);
-    const content = linked?.content ?? card;
-    if ( content ) message._trayStates = new Map([
-      ...Array.from(content.querySelectorAll(".card-tray"))
-        .filter(t => !t.closest(".n5eb-combat-rolls") || linked)
-        .map(t => [t.className.replace(" collapsed", ""), t.classList.contains("collapsed")]),
-      ...Array.from(content.querySelectorAll(ChatMessage5e.TRAY_TYPES.join(", ")))
-        .filter(t => !t.closest(".n5eb-combat-rolls") || linked)
-        .map(t => [t.tagName, t.open])
+    const containers = linked ? [linked.content, linked.footer].filter(Boolean) : [card].filter(Boolean);
+    const trays = selector => containers.flatMap(container => Array.from(container.querySelectorAll(selector)))
+      .filter(t => !t.closest(".n5eb-combat-rolls") || linked);
+    if ( containers.length ) message._trayStates = new Map([
+      ...trays(".card-tray").map(t => [t.className.replace(" collapsed", ""), t.classList.contains("collapsed")]),
+      ...trays(ChatMessage5e.TRAY_TYPES.join(", ")).map(t => [t.tagName, t.open])
     ]);
     if ( linked ) this.#restoreRoll(card);
     try {
@@ -97,6 +95,10 @@ export default class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog
     const linked = this.#linkedRolls.get(source);
     if ( !linked ) return;
     linked.label?.remove();
+    for ( const { element, index } of linked.details ?? [] ) {
+      linked.content.insertBefore(element, linked.content.children[index] ?? null);
+    }
+    linked.footer?.remove();
     if ( !source.querySelector(":scope > .message-content") ) source.append(linked.content);
     source.classList.remove("n5eb-linked-roll-source");
     linked.cell.remove();
@@ -154,69 +156,128 @@ export default class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog
     }
 
     for ( const [parent, { buttons, primary, damage }] of groups ) {
+      const stacked = buttons.querySelector('[data-action="rollSave"]')
+        && !buttons.querySelector('[data-action="rollAttack"]');
       let group = this.#rollGroups.get(parent);
       if ( !group ) {
         group = document.createElement("div");
         group.className = "n5eb-combat-rolls";
+        if ( stacked ) {
+          group.classList.add("n5eb-save-rolls");
+          for ( const name of ["n5eb-save-column", "n5eb-save-damage-column", "n5eb-save-roll-footer"] ) {
+            const column = document.createElement("div");
+            column.className = name;
+            group.append(column);
+          }
+        }
         buttons.after(group);
         this.#rollGroups.set(parent, group);
       }
 
       const count = Math.max(primary.length, damage.length);
       for ( let index = 0; index < count; index++ ) {
-        let row = group.children[index];
-        if ( !row ) {
-          row = document.createElement("div");
-          row.className = "n5eb-combat-roll-row";
-          group.append(row);
+        let row;
+        if ( !stacked ) {
+          row = group.children[index];
+          if ( !row ) {
+            row = document.createElement("div");
+            row.className = "n5eb-combat-roll-row";
+            group.append(row);
+          }
         }
         for ( const result of [primary[index], damage[index]] ) {
           if ( !result ) continue;
           const { type, source } = result;
+          const destination = stacked ? group.children[type === "damage" ? 1 : 0] : row;
+          const footer = stacked && type === "damage" ? group.children[2] : null;
           let linked = this.#linkedRolls.get(source);
           if ( !linked ) {
-            const content = source.querySelector(":scope > .message-content");
-            if ( !content ) continue;
-            const cell = document.createElement("div");
-            cell.className = `n5eb-combat-roll-cell ${type}`;
-            cell.dataset.n5ebLinkedMessageId = source.dataset.messageId;
-            // Native roll and tray handlers remain bound to their original message content.
-            cell.addEventListener("click", event => {
-              if ( event.target.closest("[data-action]") ) event.stopPropagation();
-            });
-            cell.addEventListener("contextmenu", event => {
-              // Forward the normal message menu to the actual roll, rather than the activity.
-              event.stopPropagation();
-              const forwarded = new MouseEvent("contextmenu", {
-                bubbles: true, cancelable: true, button: event.button,
-                clientX: event.clientX, clientY: event.clientY
-              });
-              if ( !source.dispatchEvent(forwarded) ) event.preventDefault();
-            });
-            let label;
-            if ( type === "save" ) {
-              const message = game.messages.get(source.dataset.messageId);
-              const name = source.querySelector(".message-header .title")?.textContent ?? message.alias;
-              const ability = message.getFlag("n5eb", "roll.ability");
-              const abbreviation = CONFIG.DND5E.abilities[ability]?.abbreviation;
-              label = document.createElement("div");
-              label.className = "n5eb-save-target";
-              label.textContent = [name, abbreviation && game.i18n.localize(abbreviation)].filter(Boolean).join(" · ");
-              content.querySelector(".dice-result")?.append(label);
-            }
-            row.append(cell);
-            cell.append(content);
-            source.classList.add("n5eb-linked-roll-source");
-            linked = { cell, content, parent, label };
-            this.#linkedRolls.set(source, linked);
-            cell.querySelectorAll(ChatMessage5e.TRAY_TYPES.join(", "))
-              .forEach(t => t.visible = this.#visibleCards.has(parent));
-          } else if ( linked.cell.parentElement !== row ) {
-            row.append(linked.cell);
+            linked = this.#createLinkedRoll(result, parent, destination, footer);
+            if ( !linked ) continue;
           }
+          if ( stacked ) {
+            if ( destination.children[index] !== linked.cell ) {
+              destination.insertBefore(linked.cell, destination.children[index] ?? null);
+            }
+            if ( linked.footer && footer.children[index] !== linked.footer ) {
+              footer.insertBefore(linked.footer, footer.children[index] ?? null);
+            }
+          } else if ( linked.cell.parentElement !== destination ) destination.append(linked.cell);
         }
       }
-      while ( group.children.length > count ) group.lastElementChild.remove();
+      if ( !stacked ) {
+        while ( group.children.length > count ) group.lastElementChild.remove();
+      }
     }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Move native roll content into its display cell. Save damage controls occupy the shared footer.
+   */
+  #createLinkedRoll({ type, source }, parent, destination, footerContainer) {
+    const content = source.querySelector(":scope > .message-content");
+    if ( !content ) return;
+    const cell = this.#createRollContainer(source, `n5eb-combat-roll-cell ${type}`);
+    let label;
+    if ( type === "save" ) {
+      const message = game.messages.get(source.dataset.messageId);
+      const name = source.querySelector(".message-header .title")?.textContent ?? message.alias;
+      const ability = message.getFlag("n5eb", "roll.ability");
+      const abbreviation = CONFIG.DND5E.abilities[ability]?.abbreviation;
+      label = document.createElement("div");
+      label.className = "n5eb-save-target";
+      label.textContent = [name, abbreviation && game.i18n.localize(abbreviation)].filter(Boolean).join(" · ");
+      content.querySelector(".dice-result")?.append(label);
+    }
+
+    destination.append(cell);
+    cell.append(content);
+
+    let footer;
+    const details = [];
+    if ( footerContainer ) {
+      for ( const [index, element] of Array.from(content.children).entries() ) {
+        if ( !element.matches(".dice-roll") ) details.push({ element, index });
+      }
+      if ( details.length ) {
+        footer = this.#createRollContainer(source, "n5eb-save-damage-details");
+        footerContainer.append(footer);
+        footer.append(...details.map(detail => detail.element));
+      }
+    }
+
+    source.classList.add("n5eb-linked-roll-source");
+    const linked = { cell, content, parent, label, details, footer };
+    this.#linkedRolls.set(source, linked);
+    for ( const container of [cell, footer].filter(Boolean) ) {
+      container.querySelectorAll(ChatMessage5e.TRAY_TYPES.join(", "))
+        .forEach(t => t.visible = this.#visibleCards.has(parent));
+    }
+    return linked;
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Keep actions and the native context menu associated with the actual roll message.
+   */
+  #createRollContainer(source, className) {
+    const container = document.createElement("div");
+    container.className = className;
+    container.dataset.n5ebLinkedMessageId = source.dataset.messageId;
+    container.addEventListener("click", event => {
+      if ( event.target.closest("[data-action]") ) event.stopPropagation();
+    });
+    container.addEventListener("contextmenu", event => {
+      event.stopPropagation();
+      const forwarded = new MouseEvent("contextmenu", {
+        bubbles: true, cancelable: true, button: event.button,
+        clientX: event.clientX, clientY: event.clientY
+      });
+      if ( !source.dispatchEvent(forwarded) ) event.preventDefault();
+    });
+    return container;
   }
 }
