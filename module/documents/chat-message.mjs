@@ -1052,6 +1052,29 @@ export default class ChatMessage5e extends ChatMessage {
   /* -------------------------------------------- */
 
   /** @inheritDoc */
+  static async _preDeleteOperation(documents, operation, user) {
+    if ( (await super._preDeleteOperation(documents, operation, user)) === false ) return false;
+    if ( operation.deleteAll || operation.pack ) return;
+
+    // A usage card and its linked rolls form one visual card. Delete them in the same database operation.
+    const ids = new Set(operation.ids);
+    const pending = documents.filter(message => message.type === "usage" && ids.has(message.id));
+    const visited = new Set();
+    for ( const message of pending ) {
+      if ( visited.has(message.id) ) continue;
+      visited.add(message.id);
+      for ( const roll of message.getAssociatedRolls() ) {
+        if ( !roll.canUserModify(user, "delete") ) continue;
+        ids.add(roll.id);
+        if ( !visited.has(roll.id) ) pending.push(roll);
+      }
+    }
+    operation.ids = Array.from(ids);
+  }
+
+  /* -------------------------------------------- */
+
+  /** @inheritDoc */
   _onDelete(options, userId) {
     super._onDelete(options, userId);
     dnd5e.registry.messages.untrack(this);
