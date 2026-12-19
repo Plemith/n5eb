@@ -19354,6 +19354,9 @@ document-embed.spells ul li {
   background: var(--ink);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter-group > .label {
+  box-sizing: border-box;
+  border: var(--rule);
+  border-inline-end: 0;
   display: flex;
   justify-content: space-evenly;
   align-items: center;
