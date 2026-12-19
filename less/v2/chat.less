@@ -979,6 +979,7 @@ enchantment-application {
       border-radius: 0;
       padding: 5px 2px;
       background: var(--compact-rule) center bottom / 100% 1px no-repeat;
+      &:has(+ .card-buttons > button:not([hidden])) { background-image: none; }
       .summary {
         gap: 6px;
         > img { border-color: var(--compact-gold); }
@@ -993,6 +994,7 @@ enchantment-application {
       .details { font-size: 12px; }
     }
     .card-buttons {
+      &:not(:has(> button:not([hidden]))) { display: none; }
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: stretch;
@@ -1012,6 +1014,8 @@ enchantment-application {
         border-right: 1px solid rgba(197, 167, 122, .24);
         border-radius: 0;
         background: transparent;
+        box-shadow: none;
+        transition: background-color 120ms ease;
         color: var(--color-text-primary);
         font-family: var(--dnd5e-font-roboto-condensed);
         font-size: 11px;
@@ -1022,12 +1026,19 @@ enchantment-application {
         &.n5eb-wide-action {
           grid-column: 1 / -1;
           border-right: 0;
-          background-image: var(--compact-rule);
-          background-position: center bottom;
-          background-size: 100% 1px;
-          background-repeat: no-repeat;
+          // The group already draws the bottom rule when this is the only visible action.
+          &:has(~ button:not([hidden])) {
+            background-image: var(--compact-rule);
+            background-position: center bottom;
+            background-size: 100% 1px;
+            background-repeat: no-repeat;
+          }
         }
-        &:hover, &:focus-visible { background: rgba(197, 167, 122, .17); }
+        &:hover:not(:disabled), &:focus-visible {
+          background-color: rgba(197, 167, 122, .17);
+          box-shadow: none;
+          text-shadow: none;
+        }
         &[hidden] { display: none; }
       }
     }
@@ -1142,6 +1153,12 @@ enchantment-application {
       min-height: 24px;
       font-family: var(--dnd5e-font-roboto-condensed);
       font-size: 11px;
+      transition: background-color 120ms ease;
+      &:hover:not(:disabled), &:focus-visible {
+        background-color: rgba(197, 167, 122, .22);
+        box-shadow: none;
+        text-shadow: none;
+      }
     }
   }
   .evaluation .target {
