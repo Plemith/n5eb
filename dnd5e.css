@@ -19593,7 +19593,7 @@ document-embed.spells ul li {
   background: #160e1880;
   padding: 0 3px;
   gap: 5px;
-  font-size: 12px;
+  font-size: 11px;
   text-transform: uppercase;
   color: #e6cfad;
 }
@@ -19611,11 +19611,14 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .combat-line .lozenge {
   flex-direction: row-reverse;
 }
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .combat-line .focus > span {
+  font-weight: 700;
+}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .combat-line .value,
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .combat-line b,
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .combat-line .defense-value {
   color: white;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .ability-strip {
