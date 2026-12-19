@@ -408,9 +408,8 @@ export default class ChatMessage5e extends ChatMessage {
         const formula = result.querySelector(".dice-formula");
         const roll = this.rolls[index];
         if ( formula && roll ) {
-          const text = this._formatCompactRoll(roll);
-          formula.textContent = text;
-          formula.title = text;
+          formula.replaceChildren(...this._formatCompactRoll(roll));
+          formula.title = formula.textContent;
         }
       });
       this._enrichDamageTooltip(this.rolls.filter(r => r instanceof DamageRoll), html);
@@ -452,53 +451,104 @@ export default class ChatMessage5e extends ChatMessage {
   /* -------------------------------------------- */
 
   /**
-   * Format an evaluated roll as a compact text calculation, retaining individual dice.
-   * @param {Roll} roll  The evaluated native roll.
-   * @returns {string}
+   * Build the compact calculation from evaluated roll terms. Dice are rendered as small native icons.
+   * @param {Roll} roll            The evaluated native roll.
+   * @param {object} [options]
+   * @param {boolean} [options.damage]  Group additive damage dice, critical dice and modifiers.
+   * @returns {Array<string|HTMLElement>}
    */
-  _formatCompactRoll(roll) {
+  _formatCompactRoll(roll, { damage=false }={}) {
     const { DiceTerm, NumericTerm, OperatorTerm } = foundry.dice.terms;
     const terms = roll.terms ?? [];
+    const isInactive = r => r.active === false || r.discarded || r.rerolled;
+    const dieIcon = (term, result, critical=false) => {
+      const icon = document.createElement("span");
+      icon.className = "n5eb-rolled-die";
+      icon.dataset.faces = String(term.faces);
+      icon.textContent = String(result.result);
+      if ( critical ) icon.classList.add("critical");
+      if ( isInactive(result) ) icon.classList.add("discarded");
+      return icon;
+    };
+    const join = (parts, separator) => parts.flatMap((part, i) => i ? [separator, part] : [part]);
     const simple = terms.length && terms.every(term => term instanceof DiceTerm
       || term instanceof NumericTerm || term instanceof OperatorTerm);
+    const additive = simple && terms.every(term => {
+      if ( term instanceof OperatorTerm ) return ["+", "-"].includes(term.operator);
+      if ( term instanceof NumericTerm ) return Number.isFinite(term.total);
+      return term.results.filter(r => !isInactive(r)).reduce((sum, r) => sum + r.result, 0) === term.total;
+    });
+
+    if ( damage && additive ) {
+      const normalDice = [];
+      const criticalDice = [];
+      const modifiers = [];
+      let sign = 1;
+      for ( const term of terms ) {
+        if ( term instanceof OperatorTerm ) {
+          if ( term.operator === "-" ) sign *= -1;
+          continue;
+        }
+
+        if ( term instanceof DiceTerm ) {
+          const kept = term.results.filter(r => !isInactive(r));
+          const discarded = term.results.filter(isInactive);
+          const baseNumber = term.options?.critical ? term.options.baseNumber ?? kept.length : kept.length;
+          let lastEntry;
+          for ( const [index, result] of kept.entries() ) {
+            const critical = !!term.options?.criticalBonusDamage || index >= baseNumber;
+            const parts = [dieIcon(term, result, critical)];
+            lastEntry = { sign, parts };
+            (critical ? criticalDice : normalDice).push(lastEntry);
+          }
+          if ( discarded.length ) {
+            if ( !lastEntry ) {
+              lastEntry = { sign, parts: ["0"] };
+              normalDice.push(lastEntry);
+            }
+            lastEntry.parts.push(" (", ...join(discarded.map(r => dieIcon(term, r)), ", "), ")");
+          }
+        } else {
+          modifiers.push({ sign: sign * (term.total < 0 ? -1 : 1), parts: [String(Math.abs(term.total))] });
+        }
+        sign = 1;
+      }
+
+      return [...normalDice, ...criticalDice, ...modifiers].flatMap(({ sign, parts }, index) => [
+        ...(index ? [sign < 0 ? " - " : " + "] : sign < 0 ? ["-"] : []), ...parts
+      ]);
+    }
+
     if ( !simple ) {
       // Preserve the evaluated expression for pools, functions and other compound terms.
       const evaluated = String(roll.result ?? roll.total);
-      const dice = (roll.dice ?? []).flatMap(term => term.results ?? []).map(result => {
-        const discarded = result.active === false || result.discarded || result.rerolled;
-        return discarded ? `${result.result} (discarded)` : String(result.result);
-      });
-      return dice.length ? `${evaluated} · ${dice.join(", ")}` : evaluated;
+      const dice = (roll.dice ?? []).flatMap(term => (term.results ?? []).map(r => dieIcon(term, r)));
+      return dice.length ? [evaluated, " · ", ...join(dice, ", ")] : [evaluated];
     }
 
-    return terms.map((term, index) => {
-      if ( term instanceof OperatorTerm ) return term.operator;
-      if ( !(term instanceof DiceTerm) ) return String(term.total ?? term.expression);
+    return terms.flatMap((term, index) => {
+      if ( term instanceof OperatorTerm ) return !index && term.operator === "+" ? [] : [` ${term.operator} `];
+      if ( !(term instanceof DiceTerm) ) return [String(term.total ?? term.expression)];
 
-      const kept = [];
-      const discarded = [];
-      for ( const result of term.results ) {
-        const inactive = result.active === false || result.discarded || result.rerolled;
-        (inactive ? discarded : kept).push(result.result);
-      }
-
-      let text;
-      if ( kept.length && kept.reduce((sum, value) => sum + value, 0) === term.total ) {
-        text = kept.join(" + ");
+      const kept = term.results.filter(r => !isInactive(r));
+      const discarded = term.results.filter(isInactive);
+      const dice = join(kept.map(r => dieIcon(term, r)), " + ");
+      let parts;
+      if ( kept.length && kept.reduce((sum, value) => sum + value.result, 0) === term.total ) {
+        parts = dice;
         const previous = terms[index - 1]?.operator;
         const next = terms[index + 1]?.operator;
         if ( kept.length > 1 && ((previous && previous !== "+") || (next && !["+", "-"].includes(next))) ) {
-          text = `(${text})`;
+          parts = ["(", ...parts, ")"];
         }
       } else {
         // Count, success and custom modifiers may make the die total differ from its face values.
-        text = String(term.total);
-        if ( kept.length ) text += ` [${kept.join(", ")}]`;
+        parts = [String(term.total)];
+        if ( kept.length ) parts.push(" [", ...dice, "]");
       }
-
-      if ( discarded.length ) text += ` (discarded: ${discarded.join(", ")})`;
-      return text;
-    }).join(" ");
+      if ( discarded.length ) parts.push(" (", ...join(discarded.map(r => dieIcon(term, r)), ", "), ")");
+      return parts;
+    });
   }
 
   /* -------------------------------------------- */
@@ -667,11 +717,13 @@ export default class ChatMessage5e extends ChatMessage {
     const descriptions = aggregatedRolls.map(r => {
       const config = CONFIG.DND5E.damageTypes[r.options.type] ?? CONFIG.DND5E.healingTypes[r.options.type];
       const label = config?.labelShort ?? config?.label;
-      return { text: this._formatCompactRoll(r), label };
+      const parts = this._formatCompactRoll(r, { damage: true });
+      const text = parts.map(part => typeof part === "string" ? part : part.textContent).join("");
+      return { parts, text, label };
     });
-    formulaElement.textContent = descriptions.map(({ text, label }) => {
-      return descriptions.length > 1 && label ? `${label}: ${text}` : text;
-    }).join(" | ");
+    formulaElement.replaceChildren(...descriptions.flatMap(({ parts, label }, index) => [
+      ...(index ? [" | "] : []), ...(descriptions.length > 1 && label ? [`${label}: `] : []), ...parts
+    ]));
     formulaElement.title = descriptions.map(({ text, label }) => label ? `${label}: ${text}` : text).join(" | ");
     html.querySelector(".message-content").appendChild(roll);
 
