@@ -879,7 +879,9 @@ export default class ChatMessage5e extends ChatMessage {
    */
   selectTargets(li, type) {
     if ( !canvas?.ready ) return;
-    const lis = li.closest("[data-message-id]").querySelectorAll(`.evaluation li.target.${type}`);
+    const card = li.closest("[data-message-id]");
+    const linked = card.closest(".chat-log")?.querySelector(`[data-n5eb-linked-message-id="${this.id}"]`);
+    const lis = (linked ?? card).querySelectorAll(`.evaluation li.target.${type}`);
     const uuids = new Set(Array.from(lis).map(n => n.dataset.uuid));
     canvas.tokens.releaseAll();
     uuids.forEach(uuid => {

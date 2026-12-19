@@ -341,20 +341,23 @@ export default class AttackActivity extends ActivityMixin(BaseAttackActivityData
    * @param {ChatMessage5e} message  Message associated with the activation.
    */
   static #rollDamage(event, target, message) {
-    const lastAttack = message.getAssociatedRolls("attack").pop();
-    const attackMode = lastAttack?.getFlag("n5eb", "roll.attackMode");
+    const attacks = message.getAssociatedRolls("attack");
+    const damageCount = message.getAssociatedRolls("damage").length;
+    // Match the next damage row to its attack, retaining the last attack for extra damage rolls.
+    const pairedAttack = attacks[damageCount] ?? attacks.at(-1);
+    const attackMode = pairedAttack?.getFlag("n5eb", "roll.attackMode");
 
-    // Fetch the ammunition used with the last attack roll
+    // Fetch the ammunition used with the paired attack roll
     let ammunition;
-    const actor = lastAttack?.getAssociatedActor();
+    const actor = pairedAttack?.getAssociatedActor();
     if ( actor ) {
-      const storedData = lastAttack.getFlag("n5eb", "roll.ammunitionData");
+      const storedData = pairedAttack.getFlag("n5eb", "roll.ammunitionData");
       ammunition = storedData
         ? new Item.implementation(storedData, { parent: actor })
-        : actor.items.get(lastAttack.getFlag("n5eb", "roll.ammunition"));
+        : actor.items.get(pairedAttack.getFlag("n5eb", "roll.ammunition"));
     }
 
-    const isCritical = lastAttack?.rolls[0]?.isCritical;
+    const isCritical = pairedAttack?.rolls[0]?.isCritical;
     const dialogConfig = {};
     if ( isCritical ) dialogConfig.options = { defaultButton: "critical" };
 

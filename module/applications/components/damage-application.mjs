@@ -90,7 +90,8 @@ export default class DamageApplicationElement extends TargetedApplicationMixin(C
 
   connectedCallback() {
     // Fetch the associated chat message
-    const messageId = this.closest("[data-message-id]")?.dataset.messageId;
+    const messageId = this.closest("[data-n5eb-linked-message-id]")?.dataset.n5ebLinkedMessageId
+      ?? this.closest("[data-message-id]")?.dataset.messageId;
     this.chatMessage = game.messages.get(messageId);
     if ( !this.chatMessage ) return;
 

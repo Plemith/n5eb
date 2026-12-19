@@ -1130,3 +1130,83 @@ enchantment-application {
     .name { font-size: 12px; }
   }
 }
+
+
+/* Paired attack and damage results linked to the original activity card. */
+:is(.chat-popout, #chat-log, .chat-log) > .message.n5eb-linked-roll-source {
+  display: none;
+}
+
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  .n5eb-combat-roll-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 0;
+    padding-block: 1px;
+    background: var(--compact-rule) center bottom / 100% 1px no-repeat;
+  }
+
+  .n5eb-combat-roll-cell, .n5eb-combat-roll-cell > .message-content {
+    display: contents;
+  }
+
+  .n5eb-combat-roll-cell > .message-content > .dice-roll {
+    grid-row: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .n5eb-combat-roll-cell.attack > .message-content > .dice-roll { grid-column: 1; }
+  .n5eb-combat-roll-cell.damage > .message-content > .dice-roll { grid-column: 2; }
+
+  /* The individual result heading is already represented by its activity card. */
+  .n5eb-combat-roll-cell .chat-card > .description { display: none; }
+  .n5eb-combat-roll-cell .chat-card:not(:has(> :not(.description))) { display: none; }
+  .n5eb-combat-roll-cell > .message-content > :not(.dice-roll) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .n5eb-combat-roll-cell .dice-result {
+    background: rgba(16, 16, 20, .42);
+    padding-block: 1px;
+    .dice-total {
+      font-size: 18px;
+      padding: 2px 22px;
+      &::before { content: none; }
+      &::after { font-size: 10px; }
+    }
+    .dice-formula, .n5eb-natural-d20 { display: none; }
+    .dice-tooltip-collapser { grid-area: 3 / 1 / 4 / 4; }
+  }
+
+  .n5eb-combat-roll-cell.attack .dice-result {
+    border-inline-end: 1px solid rgba(197, 167, 122, .25);
+  }
+
+  .n5eb-combat-roll-cell .dice-roll.expanded .dice-result {
+    .dice-formula {
+      display: block;
+      grid-area: 2 / 1 / 3 / 4;
+      text-align: center;
+      padding: 3px 4px;
+    }
+    .n5eb-natural-d20 { display: grid; right: 22px; top: 3px; }
+  }
+
+  .n5eb-combat-roll-cell .dice-tooltip .dice {
+    flex-wrap: wrap;
+    .dice-rolls { margin: 3px; }
+    .total { flex-basis: auto; padding-inline: 3px; }
+  }
+}
+
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat {
+  .activation-card > .card-buttons:has(> button[data-action="rollAttack"]):has(> button[data-action="rollDamage"]) {
+    > button:is([data-action="rollAttack"], [data-action="rollDamage"]) { flex: 1 1 0; }
+  }
+}
