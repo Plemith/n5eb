@@ -16660,6 +16660,7 @@ enchantment-application .count-area {
 /* Compact N5e chat cards. Keep native rolls, trays, and action elements intact. */
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat {
   --compact-gold: #c5a77a;
+  --compact-thumbnail-size: 32px;
   --compact-rule: linear-gradient(90deg, transparent, #b99b70 16%, #b99b70 84%, transparent);
   --color-text-primary: #f4ede2;
   --color-text-secondary: #d0bea2;
@@ -16695,13 +16696,11 @@ enchantment-application .count-area {
   align-items: center;
   gap: 5px;
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .message-header .message-sender img,
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .message-header .message-sender video {
-  width: 24px;
-  height: 24px;
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .message-header .message-sender .avatar {
+  flex: 0 0 var(--compact-thumbnail-size);
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .message-header .name-stacked {
-  min-height: 24px;
+  min-height: var(--compact-thumbnail-size);
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .message-header .title {
   font-size: 13px;
@@ -16711,6 +16710,18 @@ enchantment-application .count-area {
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .message-header .message-metadata {
   transform: none;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .message-sender :is(img, video),
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .summary > img,
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat :is(.card-tray, .effects-tray, .targets-tray) :is(.target, .effect) > img,
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat enchantment-application .preview > img {
+  --gold-icon-size: var(--compact-thumbnail-size);
+  width: var(--compact-thumbnail-size);
+  height: var(--compact-thumbnail-size);
+  min-width: var(--compact-thumbnail-size);
+  min-height: var(--compact-thumbnail-size);
+  flex: 0 0 var(--compact-thumbnail-size);
+  object-fit: cover;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card {
   gap: 4px;
@@ -16728,13 +16739,6 @@ enchantment-application .count-area {
   gap: 6px;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .description .summary > img {
-  --gold-icon-size: 32px;
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
-  flex: 0 0 32px;
-  object-fit: cover;
   border-color: var(--compact-gold);
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .description .summary .name-stacked {
@@ -16927,10 +16931,6 @@ enchantment-application .count-area {
   gap: 4px;
   padding-block: 2px;
   margin-block: 0;
-}
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat :is(.card-tray, .effects-tray, .targets-tray) :is(.target, .effect) > img {
-  width: 24px;
-  height: 24px;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat :is(.card-tray, .effects-tray, .targets-tray) .damage-multipliers {
   gap: 0;
