@@ -72172,7 +72172,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     this.element.classList.remove("sidebar-collapsed");
     this._layoutHeaderTabs();
     this._layoutInventory();
-    this._layoutJutsuRanks();
+    this._layoutItemSections();
     this._syncDeathOverlay();
     const exhaustion = this.element.querySelector(".portrait-exhaustion");
     if ( exhaustion ) exhaustion.ontoggle = () => { this._portraitExhaustionOpen = exhaustion.open; };
@@ -72273,19 +72273,23 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     if ( top ) inventory.prepend(top);
   }
 
-  /** Keep each rank's expansion state when the sheet re-renders. */
-  _layoutJutsuRanks() {
-    this._collapsedJutsuRanks ??= new Set();
-    const sections = this.element.querySelectorAll('.tab[data-tab="spells"] .items-section[data-rank]');
+  /** Keep Jutsu and Feature sections independently collapsed when the sheet re-renders. */
+  _layoutItemSections() {
+    this._collapsedItemSections ??= new Set();
+    const sections = this.element.querySelectorAll(
+      '.tab[data-tab="spells"] .items-section[data-rank], .tab[data-tab="features"] .items-section'
+    );
     for ( const section of sections ) {
       const heading = section.querySelector(":scope > .items-header > h3.item-name");
       const list = section.querySelector(":scope > .item-list");
-      if ( !heading || !list || heading.querySelector(".jutsu-rank-toggle") ) continue;
+      if ( !heading || !list || heading.querySelector(".item-section-toggle") ) continue;
 
-      const key = section.dataset.jutsuCategory ?? section.dataset.rank;
+      const { rank, jutsuCategory, groupOrigin, groupActivation } = section.dataset;
+      const key = rank ? `jutsu:${jutsuCategory ?? rank}`
+        : groupOrigin !== undefined ? `feature:origin:${groupOrigin}` : `feature:activation:${groupActivation}`;
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "unbutton jutsu-rank-toggle always-interactive";
+      button.className = "unbutton item-section-toggle always-interactive";
       const icon = document.createElement("i");
       icon.className = "fa-solid";
       icon.setAttribute("aria-hidden", "true");
@@ -72293,7 +72297,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
       heading.append(button);
 
       const update = () => {
-        const collapsed = this._collapsedJutsuRanks.has(key);
+        const collapsed = this._collapsedItemSections.has(key);
         list.hidden = collapsed;
         button.setAttribute("aria-expanded", String(!collapsed));
         icon.classList.toggle("fa-caret-right", collapsed);
@@ -72301,8 +72305,8 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
       };
       button.addEventListener("click", event => {
         event.stopPropagation();
-        if ( this._collapsedJutsuRanks.has(key) ) this._collapsedJutsuRanks.delete(key);
-        else this._collapsedJutsuRanks.add(key);
+        if ( this._collapsedItemSections.has(key) ) this._collapsedItemSections.delete(key);
+        else this._collapsedItemSections.add(key);
         update();
       });
       update();

@@ -19388,27 +19388,35 @@ document-embed.spells ul li {
   grid-column: 1 / -1;
   min-width: 0;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .items-header > .item-header {
-  display: none;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .items-header .jutsu-rank-toggle {
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab:is([data-tab="spells"], [data-tab="features"]) .items-list > .items-section > .items-header .item-section-toggle {
   display: flex;
   align-items: center;
   gap: 6px;
   width: 100%;
-  min-height: 24px;
   text-align: left;
   font: inherit;
   color: inherit;
   cursor: pointer;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .items-header .jutsu-rank-toggle i {
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab:is([data-tab="spells"], [data-tab="features"]) .items-list > .items-section > .items-header .item-section-toggle i {
   color: var(--dnd5e-color-gold);
   width: 10px;
   text-align: center;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list[hidden] {
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab:is([data-tab="spells"], [data-tab="features"]) .items-list > .items-section > .item-list[hidden] {
   display: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="features"] .items-header .item-section-toggle {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  line-height: inherit;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .items-header > .item-header {
+  display: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .items-header .item-section-toggle {
+  min-height: 24px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list {
   display: grid;
