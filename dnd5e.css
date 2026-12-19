@@ -16897,6 +16897,41 @@ enchantment-application .count-area {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .n5eb-rolled-die {
+  display: inline-grid;
+  place-content: center;
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+  background: url("../../icons/svg/d20-grey.svg") center / contain no-repeat;
+  color: #171717;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .n5eb-rolled-die[data-faces="4"] {
+  background-image: url("../../icons/svg/d4-grey.svg");
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .n5eb-rolled-die[data-faces="6"] {
+  background-image: url("../../icons/svg/d6-grey.svg");
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .n5eb-rolled-die[data-faces="8"] {
+  background-image: url("../../icons/svg/d8-grey.svg");
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .n5eb-rolled-die[data-faces="10"],
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .n5eb-rolled-die[data-faces="100"] {
+  background-image: url("../../icons/svg/d10-grey.svg");
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .n5eb-rolled-die[data-faces="12"] {
+  background-image: url("../../icons/svg/d12-grey.svg");
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .n5eb-rolled-die.critical {
+  color: #9b231e;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .n5eb-rolled-die.discarded {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .dice-tooltip .tooltip-part {
   border-bottom-color: rgba(197, 167, 122, 0.3);
 }
