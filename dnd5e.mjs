@@ -20747,8 +20747,17 @@ class ActivityUsageDialog extends Dialog5e {
         })
       });
 
-      const abilityId = this.item.system.availableAbilities.first();
-      const ability = this.actor.system.abilities[abilityId];
+      const abilities = this.actor.system.abilities;
+      let abilityId = this.item.system.availableAbilities.first();
+      // Older jutsu can store a casting category (e.g. taijutsu) in the ability override.
+      // Resolve it to the actor's configured casting ability before checking the score.
+      if ( !abilities[abilityId] ) {
+        const castingType = CONFIG.DND5E.jutsuTypes[abilityId]?.casting ?? this.item.system.jutsuCastingType;
+        const castingAbility = this.actor.system.attributes.jutsu?.[castingType]?.ability;
+        abilityId = abilities[castingAbility] ? castingAbility
+          : CONFIG.DND5E.jutsuCastingTypes[castingType]?.ability ?? abilityId;
+      }
+      const ability = abilities[abilityId];
       const minimumAbility = CONFIG.DND5E.jutsuRanks[currentRank]?.minimumAbility ?? 0;
       if ( minimumAbility && ((ability?.value ?? 0) < minimumAbility) ) context.notes.push({
         type: "warn",
