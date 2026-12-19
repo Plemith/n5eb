@@ -19379,10 +19379,18 @@ document-embed.spells ul li {
   padding: 0 3px;
   white-space: nowrap;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter .tmp {
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter.sectioned > .progress {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter.sectioned > .tmp {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
   flex: 0 0 34px;
   width: 34px;
-  border-left: var(--rule);
+  border-inline-start: 1px solid #8c7960;
+  background: #101419;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .pools .meter .tmp input {
   min-height: 0;
