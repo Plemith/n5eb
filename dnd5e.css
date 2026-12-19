@@ -18780,7 +18780,7 @@ document-embed.spells ul li {
   color: var(--color-text-light-6);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) {
-  --dnd5e-sheet-header-height: 254px;
+  --dnd5e-sheet-header-height: 262px;
   --ink: #17151b;
   --trim: #bfa27b;
   --rule: 1px solid rgba(231, 204, 157, 0.32);
@@ -19010,16 +19010,19 @@ document-embed.spells ul li {
   overflow: visible;
   border: none;
   border-radius: 0;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2034%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%20H34%20V24%20H0%20Z%22%20fill%3D%22%2317151b%22%2F%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%22%20fill%3D%22none%22%20stroke%3D%22%23bfa27b%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") left bottom / 34px 24px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2034%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20transform%3D%22translate(34%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%20H34%20V24%20H0%20Z%22%20fill%3D%22%2317151b%22%2F%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%22%20fill%3D%22none%22%20stroke%3D%22%23bfa27b%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right bottom / 34px 24px no-repeat, linear-gradient(var(--trim), var(--trim)) center top / calc(100% - 66px) 2px no-repeat, linear-gradient(var(--trim), var(--trim)) center bottom / 100% 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / calc(100% - 66px) 100% no-repeat;
+  background: transparent;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs > .header-tab-artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs > .item {
-  --folder-left: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2034%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%20H34%20V24%20H0%20Z%22%20fill%3D%22%2328272c%22%2F%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%22%20fill%3D%22none%22%20stroke%3D%22%2382776a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --folder-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2034%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20transform%3D%22translate(34%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%20H34%20V24%20H0%20Z%22%20fill%3D%22%2328272c%22%2F%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%22%20fill%3D%22none%22%20stroke%3D%22%2382776a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --folder-fill: #28272c;
-  --folder-outline: #82776a;
   position: relative;
-  isolation: isolate;
-  z-index: calc(100 - var(--tab-index, 0));
+  z-index: 1;
   flex: 0 1 auto;
   min-width: 0;
   margin: 0;
@@ -19034,23 +19037,6 @@ document-embed.spells ul li {
   white-space: nowrap;
   color: #e6cfad;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs > .item:has(~ .item.active) {
-  z-index: calc(100 + var(--tab-index, 0));
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs > .item:nth-child(even) {
-  --folder-left: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2034%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%20H34%20V24%20H0%20Z%22%20fill%3D%22%23302f34%22%2F%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%22%20fill%3D%22none%22%20stroke%3D%22%2382776a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --folder-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2034%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20transform%3D%22translate(34%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%20H34%20V24%20H0%20Z%22%20fill%3D%22%23302f34%22%2F%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%22%20fill%3D%22none%22%20stroke%3D%22%2382776a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --folder-fill: #302f34;
-  --folder-outline: #82776a;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs > .item::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 -34px;
-  pointer-events: none;
-  background: var(--folder-left) left bottom / 34px 24px no-repeat, var(--folder-right) right bottom / 34px 24px no-repeat, linear-gradient(var(--folder-outline), var(--folder-outline)) center top / calc(100% - 66px) 2px no-repeat, linear-gradient(var(--folder-fill), var(--folder-fill)) center / calc(100% - 66px) 100% no-repeat;
-}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs > .item > span {
   min-width: 0;
   overflow: hidden;
@@ -19063,31 +19049,11 @@ document-embed.spells ul li {
   color: #fff9ed;
   text-shadow: none;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs > .item:hover::before,
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs > .item:focus-visible::before {
-  filter: brightness(1.15);
-}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs > .item.active {
-  --folder-left: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2034%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%20H34%20V24%20H0%20Z%22%20fill%3D%22%23bfa27b%22%2F%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%22%20fill%3D%22none%22%20stroke%3D%22%23e3ca9c%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --folder-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2034%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20transform%3D%22translate(34%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%20H34%20V24%20H0%20Z%22%20fill%3D%22%23bfa27b%22%2F%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%22%20fill%3D%22none%22%20stroke%3D%22%23e3ca9c%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --folder-fill: #bfa27b;
-  --folder-outline: #e3ca9c;
-  z-index: 200;
+  z-index: 2;
   background: transparent;
   color: var(--ink);
   text-shadow: none;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs > .item.active::before {
-  filter: none;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.tabs.n5eb-header-tabs::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--trim);
-  pointer-events: none;
-  z-index: 201;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header {
   display: grid;
