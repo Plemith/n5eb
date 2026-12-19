@@ -16889,8 +16889,13 @@ enchantment-application .count-area {
   color: #ff9a90;
   background: rgba(137, 50, 50, 0.17);
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .dice-tooltip-collapser {
-  grid-area: 2 / 1 / 3 / 4;
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result > .dice-tooltip-collapser {
+  display: none;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .dice-formula {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .dice-result .dice-tooltip .tooltip-part {
   border-bottom-color: rgba(197, 167, 122, 0.3);
