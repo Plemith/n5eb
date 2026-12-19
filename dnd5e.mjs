@@ -87192,22 +87192,7 @@ class ChatMessage5e extends ChatMessage {
       if ( combatRoll || itemCard ) {
         html.classList.add("n5eb-compact-chat");
         this._layoutCompactChatButtons(html);
-        if ( combatRoll ) {
-          html.dataset.n5ebRollType = rollType;
-          if ( ["attack", "save", "death"].includes(rollType) ) {
-            const results = html.querySelectorAll(".dice-result");
-            for ( const [index, result] of results.entries() ) {
-              const die = this.rolls[index]?.dice[0];
-              if ( die?.faces !== 20 || die.values.length !== 1 ) continue;
-              const badge = document.createElement("span");
-              badge.classList.add("n5eb-natural-d20");
-              badge.textContent = die.values[0];
-              const total = result.querySelector(".dice-total");
-              if ( ["attack", "save"].includes(rollType) && total ) total.append(badge);
-              else result.append(badge);
-            }
-          }
-        }
+        if ( combatRoll ) html.dataset.n5ebRollType = rollType;
       }
     }
 
@@ -88454,14 +88439,6 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
       label.textContent = [name, abbreviation && game.i18n.localize(abbreviation).toUpperCase()].filter(Boolean).join(" · ");
       const result = content.querySelector(".dice-result");
       result?.append(label);
-
-      // The natural d20 badge already shows the only die on an ordinary save.
-      // Retain breakdowns when extra dice or rerolled/discarded results carry additional information.
-      const dice = message.rolls[0]?.dice;
-      if ( message.rolls.length === 1 && dice?.length === 1 && dice[0].faces === 20
-        && dice[0].results.length === 1 && result?.querySelector(".n5eb-natural-d20") ) {
-        cell.classList.add("n5eb-save-single-d20");
-      }
     }
 
     destination.append(cell);
