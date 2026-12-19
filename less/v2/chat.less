@@ -1096,21 +1096,28 @@ enchantment-application {
     // The evaluated calculation is the only visible expansion row.
     > .dice-tooltip-collapser { display: none; }
     .dice-formula {
+      align-items: center;
+      justify-content: safe center;
+      column-gap: 2px;
+      min-height: 21px;
+      line-height: 15px;
+      box-sizing: border-box;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .n5eb-rolled-die {
-      display: inline-grid;
-      place-content: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 15px;
       width: 15px;
       height: 15px;
-      vertical-align: middle;
       background: url("../../icons/svg/d20-grey.svg") center / contain no-repeat;
       color: #171717;
       font-size: 10px;
       font-weight: 700;
-      line-height: 1;
+      line-height: 15px;
       &[data-faces="4"] { background-image: url("../../icons/svg/d4-grey.svg"); }
       &[data-faces="6"] { background-image: url("../../icons/svg/d6-grey.svg"); }
       &[data-faces="8"] { background-image: url("../../icons/svg/d8-grey.svg"); }
@@ -1158,7 +1165,7 @@ enchantment-application {
       .dice-tooltip-collapser { grid-area: 3 / 1 / 4 / 4; }
     }
     .dice-roll.expanded .dice-formula {
-      display: block;
+      display: flex;
       grid-area: 2 / 1 / 3 / 4;
       text-align: center;
       padding: 3px 4px;
@@ -1299,7 +1306,7 @@ enchantment-application {
 
   .n5eb-combat-roll-cell .dice-roll.expanded .dice-result {
     .dice-formula {
-      display: block;
+      display: flex;
       grid-area: 2 / 1 / 3 / 4;
       text-align: center;
       padding: 3px 4px;
