@@ -19588,12 +19588,12 @@ document-embed.spells ul li {
   grid-area: 2 / 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-evenly;
   border-block: var(--rule);
   background: #160e1880;
-  padding: 0 5px;
-  gap: 3px;
-  font-size: 10px;
+  padding: 0 3px;
+  gap: 5px;
+  font-size: 12px;
   text-transform: uppercase;
   color: #e6cfad;
 }
