@@ -175,35 +175,51 @@
     }
   }
 
-  // The navigation occupies the bottom 22px of the header, sharing its gold edge.
+  // Independent endcaps preserve the curve width as tabs are added or omitted.
   nav.tabs.n5eb-header-tabs {
     position: relative;
     inset: auto;
     z-index: 5;
+    isolation: isolate;
     box-sizing: border-box;
-    flex: 0 0 22px;
-    height: 22px;
+    align-self: center;
+    flex: 0 0 24px;
+    height: 24px;
     width: max-content;
-    max-width: calc(100% - 24px);
+    max-width: calc(100% - 12px);
     min-width: 0;
-    margin: -22px auto 0;
-    padding: 0 4px;
+    margin: -24px auto 0;
+    padding: 0 34px;
     display: flex;
     flex-direction: row;
     align-items: stretch;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    border: 2px solid var(--trim);
-    border-radius: 3px 3px 0 0;
-    background: var(--ink);
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background:
+      url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2034%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%20H34%20V24%20H0%20Z%22%20fill%3D%22%2317151b%22%2F%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%22%20fill%3D%22none%22%20stroke%3D%22%23bfa27b%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") left bottom / 34px 24px no-repeat,
+      url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2034%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20transform%3D%22translate(34%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%20H34%20V24%20H0%20Z%22%20fill%3D%22%2317151b%22%2F%3E%3Cpath%20d%3D%22M0%2023%20C24%2023%2016%201%2034%201%22%20fill%3D%22none%22%20stroke%3D%22%23bfa27b%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right bottom / 34px 24px no-repeat,
+      linear-gradient(var(--trim), var(--trim)) center top / calc(100% - 66px) 2px no-repeat,
+      linear-gradient(var(--trim), var(--trim)) center bottom / 100% 2px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) center / calc(100% - 66px) 100% no-repeat;
 
     > .item {
-      flex: 0 0 auto;
+      --folder-left: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2018%2021%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%20H18%20V21%20H0%20Z%22%20fill%3D%22%2328272c%22%2F%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%22%20fill%3D%22none%22%20stroke%3D%22%236d665f%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      --folder-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2018%2021%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20transform%3D%22translate(18%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%20H18%20V21%20H0%20Z%22%20fill%3D%22%2328272c%22%2F%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%22%20fill%3D%22none%22%20stroke%3D%22%236d665f%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      --folder-fill: #28272c;
+      --folder-outline: #6d665f;
+      position: relative;
+      isolation: isolate;
+      z-index: 1;
+      flex: 0 1 auto;
+      min-width: 0;
       margin: 0;
       padding: 0 8px;
+      border: none;
       border-radius: 0;
+      background: transparent;
       font-family: var(--dnd5e-font-roboto-condensed), sans-serif;
       font-size: 10px;
       font-weight: bold;
@@ -211,11 +227,62 @@
       white-space: nowrap;
       color: #e6cfad;
 
-      &.active, &:hover, &:focus-visible {
-        background: var(--trim);
+      &:nth-child(even) {
+        --folder-left: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2018%2021%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%20H18%20V21%20H0%20Z%22%20fill%3D%22%23302f34%22%2F%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%22%20fill%3D%22none%22%20stroke%3D%22%236d665f%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        --folder-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2018%2021%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20transform%3D%22translate(18%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%20H18%20V21%20H0%20Z%22%20fill%3D%22%23302f34%22%2F%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%22%20fill%3D%22none%22%20stroke%3D%22%236d665f%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        --folder-fill: #302f34;
+        --folder-outline: #6d665f;
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 4px -10px 0;
+        pointer-events: none;
+        background:
+          var(--folder-left) left bottom / 18px 100% no-repeat,
+          var(--folder-right) right bottom / 18px 100% no-repeat,
+          linear-gradient(var(--folder-outline), var(--folder-outline)) center top / calc(100% - 34px) 1px no-repeat,
+          linear-gradient(var(--folder-fill), var(--folder-fill)) center / calc(100% - 34px) 100% no-repeat;
+      }
+
+      > span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+      }
+
+      &:hover, &:focus-visible {
+        background: transparent;
+        color: #fff9ed;
+        text-shadow: none;
+        &::before { filter: brightness(1.15); }
+      }
+
+      &.active {
+        --folder-left: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2018%2021%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%20H18%20V21%20H0%20Z%22%20fill%3D%22%23bfa27b%22%2F%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%22%20fill%3D%22none%22%20stroke%3D%22%23e3ca9c%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        --folder-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2018%2021%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20transform%3D%22translate(18%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%20H18%20V21%20H0%20Z%22%20fill%3D%22%23bfa27b%22%2F%3E%3Cpath%20d%3D%22M0%2020%20C11%2020%208%200.6%2018%200.6%22%20fill%3D%22none%22%20stroke%3D%22%23e3ca9c%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        --folder-fill: #bfa27b;
+        --folder-outline: #e3ca9c;
+        z-index: 3;
+        background: transparent;
         color: var(--ink);
         text-shadow: none;
+        &::before { inset-block-start: 2px; filter: none; }
       }
+    }
+
+    // Continue the header divider across the bottom of the folder tabs.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--trim);
+      pointer-events: none;
+      z-index: 4;
     }
   }
 
