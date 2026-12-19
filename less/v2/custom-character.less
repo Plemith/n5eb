@@ -40,6 +40,19 @@
   // The collapsed Jutsu rows are compact tiles. Expand any tile to restore its native columns and activities.
   .tab[data-tab="spells"] .items-list > .items-section {
     > .items-header > .item-header { display: none; }
+    > .items-header .jutsu-rank-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 24px;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      i { color: var(--dnd5e-color-gold); width: 10px; text-align: center; }
+    }
+    > .item-list[hidden] { display: none; }
 
     > .item-list {
       display: grid;
