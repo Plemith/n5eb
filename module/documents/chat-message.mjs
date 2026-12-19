@@ -151,6 +151,7 @@ export default class ChatMessage5e extends ChatMessage {
       const itemCard = html.querySelector(".chat-card.item-card, .chat-card.activation-card");
       if ( combatRoll || itemCard ) {
         html.classList.add("n5eb-compact-chat");
+        this._layoutCompactChatButtons(html);
         if ( combatRoll ) {
           html.dataset.n5ebRollType = rollType;
           if ( ["attack", "save", "death"].includes(rollType) ) {
@@ -162,7 +163,7 @@ export default class ChatMessage5e extends ChatMessage {
               badge.classList.add("n5eb-natural-d20");
               badge.textContent = die.values[0];
               const total = result.querySelector(".dice-total");
-              if ( rollType === "attack" && total ) total.append(badge);
+              if ( ["attack", "save"].includes(rollType) && total ) total.append(badge);
               else result.append(badge);
             }
           }
@@ -432,13 +433,37 @@ export default class ChatMessage5e extends ChatMessage {
   /* -------------------------------------------- */
 
   /**
+   * Give compact chat actions two equal columns and place an odd resource action above the pair.
+   * Move the original buttons so their event listeners and keyboard order remain intact.
+   * @param {HTMLElement} html  The rendered chat message.
+   */
+  _layoutCompactChatButtons(html) {
+    for ( const buttons of html.querySelectorAll(".chat-card .card-buttons") ) {
+      const visible = Array.from(buttons.querySelectorAll(":scope > button")).filter(button => !button.hidden);
+      const primary = visible.find(button => ["rollAttack", "rollSave"].includes(button.dataset.action));
+      const damage = visible.find(button => button.dataset.action === "rollDamage");
+      if ( visible.length % 2 ) {
+        const resource = visible.find(button => ["consumeResource", "refundResource"].includes(button.dataset.action));
+        const wide = resource ?? visible.find(button => button !== primary && button !== damage) ?? visible[0];
+        wide.classList.add("n5eb-wide-action");
+        buttons.prepend(wide);
+      }
+      if ( !primary || primary.classList.contains("n5eb-wide-action") ) continue;
+      const partner = damage ?? visible.findLast(button => button !== primary && !button.classList.contains("n5eb-wide-action"));
+      if ( partner ) buttons.append(primary, partner);
+    }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
    * Augment roll tooltips with some additional information and styling.
    * @param {Roll} roll            The roll instance.
    * @param {HTMLDivElement} html  The roll tooltip markup.
    */
   _enrichRollTooltip(roll, html) {
-    // Attack cards already display their modifier in the full formula.
-    if ( this.getFlag("n5eb", "roll.type") === "attack" ) return;
+    // Combat challenge cards already display their modifier in the full formula.
+    if ( ["attack", "save"].includes(this.getFlag("n5eb", "roll.type")) ) return;
     const constant = Number(simplifyRollFormula(roll._formula, { deterministic: true }));
     if ( !constant ) return;
     const sign = constant < 0 ? "-" : "+";

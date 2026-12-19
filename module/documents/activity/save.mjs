@@ -119,7 +119,7 @@ export default class SaveActivity extends ActivityMixin(BaseSaveActivityData) {
         event,
         ability: target.dataset.ability ?? this.save.ability.first(),
         target: Number.isFinite(dc) ? dc : this.save.dc.value
-      }, {}, { data: { speaker } });
+      }, {}, { data: { speaker, flags: { n5eb: { originatingMessage: message.id } } } });
     }
   }
 
