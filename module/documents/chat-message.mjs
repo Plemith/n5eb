@@ -404,6 +404,15 @@ export default class ChatMessage5e extends ChatMessage {
       html.querySelectorAll(".dice-tooltip").forEach((el, i) => {
         if ( !(roll instanceof DamageRoll) && this.rolls[i] ) this._enrichRollTooltip(this.rolls[i], el);
       });
+      html.querySelectorAll(".dice-result").forEach((result, index) => {
+        const formula = result.querySelector(".dice-formula");
+        const roll = this.rolls[index];
+        if ( formula && roll ) {
+          const text = this._formatCompactRoll(roll);
+          formula.textContent = text;
+          formula.title = text;
+        }
+      });
       this._enrichDamageTooltip(this.rolls.filter(r => r instanceof DamageRoll), html);
       this._enrichSaveTooltip(html);
       html.querySelectorAll(".dice-roll").forEach(el => el.addEventListener("click", this._onClickDiceRoll.bind(this)));
@@ -438,6 +447,58 @@ export default class ChatMessage5e extends ChatMessage {
       const partner = damage ?? visible.findLast(button => button !== primary && !button.classList.contains("n5eb-wide-action"));
       if ( partner ) buttons.append(primary, partner);
     }
+  }
+
+  /* -------------------------------------------- */
+
+  /**
+   * Format an evaluated roll as a compact text calculation, retaining individual dice.
+   * @param {Roll} roll  The evaluated native roll.
+   * @returns {string}
+   */
+  _formatCompactRoll(roll) {
+    const { DiceTerm, NumericTerm, OperatorTerm } = foundry.dice.terms;
+    const terms = roll.terms ?? [];
+    const simple = terms.length && terms.every(term => term instanceof DiceTerm
+      || term instanceof NumericTerm || term instanceof OperatorTerm);
+    if ( !simple ) {
+      // Preserve the evaluated expression for pools, functions and other compound terms.
+      const evaluated = String(roll.result ?? roll.total);
+      const dice = (roll.dice ?? []).flatMap(term => term.results ?? []).map(result => {
+        const discarded = result.active === false || result.discarded || result.rerolled;
+        return discarded ? `${result.result} (discarded)` : String(result.result);
+      });
+      return dice.length ? `${evaluated} · ${dice.join(", ")}` : evaluated;
+    }
+
+    return terms.map((term, index) => {
+      if ( term instanceof OperatorTerm ) return term.operator;
+      if ( !(term instanceof DiceTerm) ) return String(term.total ?? term.expression);
+
+      const kept = [];
+      const discarded = [];
+      for ( const result of term.results ) {
+        const inactive = result.active === false || result.discarded || result.rerolled;
+        (inactive ? discarded : kept).push(result.result);
+      }
+
+      let text;
+      if ( kept.length && kept.reduce((sum, value) => sum + value, 0) === term.total ) {
+        text = kept.join(" + ");
+        const previous = terms[index - 1]?.operator;
+        const next = terms[index + 1]?.operator;
+        if ( kept.length > 1 && ((previous && previous !== "+") || (next && !["+", "-"].includes(next))) ) {
+          text = `(${text})`;
+        }
+      } else {
+        // Count, success and custom modifiers may make the die total differ from its face values.
+        text = String(term.total);
+        if ( kept.length ) text += ` [${kept.join(", ")}]`;
+      }
+
+      if ( discarded.length ) text += ` (discarded: ${discarded.join(", ")})`;
+      return text;
+    }).join(" ");
   }
 
   /* -------------------------------------------- */
@@ -602,6 +663,16 @@ export default class ChatMessage5e extends ChatMessage {
         <h4 class="dice-total">${total}</h4>
       </div>
     `;
+    const formulaElement = roll.querySelector(".dice-formula");
+    const descriptions = aggregatedRolls.map(r => {
+      const config = CONFIG.DND5E.damageTypes[r.options.type] ?? CONFIG.DND5E.healingTypes[r.options.type];
+      const label = config?.labelShort ?? config?.label;
+      return { text: this._formatCompactRoll(r), label };
+    });
+    formulaElement.textContent = descriptions.map(({ text, label }) => {
+      return descriptions.length > 1 && label ? `${label}: ${text}` : text;
+    }).join(" | ");
+    formulaElement.title = descriptions.map(({ text, label }) => label ? `${label}: ${text}` : text).join(" | ");
     html.querySelector(".message-content").appendChild(roll);
 
     const damageOnSave = this.getFlag("n5eb", "roll.damageOnSave");

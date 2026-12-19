@@ -1093,7 +1093,13 @@ enchantment-application {
       &.success:not(.fumble), &.critical { color: #a7e0a0; background: rgba(65, 128, 76, .16); }
       &.failure:not(.critical), &.fumble { color: #ff9a90; background: rgba(137, 50, 50, .17); }
     }
-    .dice-tooltip-collapser { grid-area: 2 / 1 / 3 / 4; }
+    // The evaluated calculation is the only visible expansion row.
+    > .dice-tooltip-collapser { display: none; }
+    .dice-formula {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .dice-tooltip .tooltip-part {
       border-bottom-color: rgba(197, 167, 122, .3);
       .dice .total .value { font-size: 15px; }
