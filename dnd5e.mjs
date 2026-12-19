@@ -88392,8 +88392,17 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
       const abbreviation = CONFIG.DND5E.abilities[ability]?.abbreviation;
       label = document.createElement("div");
       label.className = "n5eb-save-target";
-      label.textContent = [name, abbreviation && game.i18n.localize(abbreviation)].filter(Boolean).join(" · ");
-      content.querySelector(".dice-result")?.append(label);
+      label.textContent = [name, abbreviation && game.i18n.localize(abbreviation).toUpperCase()].filter(Boolean).join(" · ");
+      const result = content.querySelector(".dice-result");
+      result?.append(label);
+
+      // The natural d20 badge already shows the only die on an ordinary save.
+      // Retain breakdowns when extra dice or rerolled/discarded results carry additional information.
+      const dice = message.rolls[0]?.dice;
+      if ( message.rolls.length === 1 && dice?.length === 1 && dice[0].faces === 20
+        && dice[0].results.length === 1 && result?.querySelector(".n5eb-natural-d20") ) {
+        cell.classList.add("n5eb-save-single-d20");
+      }
     }
 
     destination.append(cell);

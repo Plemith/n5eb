@@ -17071,6 +17071,9 @@ enchantment-application .count-area {
   grid-area: 3 / 1 / 4 / 4;
   background-position: center bottom;
 }
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell.save.n5eb-save-single-d20 .dice-tooltip-collapser {
+  display: none;
+}
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell .dice-tooltip .dice {
   flex-wrap: wrap;
 }
