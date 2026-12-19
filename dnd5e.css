@@ -16735,6 +16735,9 @@ enchantment-application .count-area {
   padding: 5px 2px;
   background: var(--compact-rule) center bottom / 100% 1px no-repeat;
 }
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .description:has( + .card-buttons > button:not([hidden])) {
+  background-image: none;
+}
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .description .summary {
   gap: 6px;
 }
@@ -16769,6 +16772,9 @@ enchantment-application .count-area {
   padding-block: 1px;
   background: var(--compact-rule) center top / 100% 1px no-repeat, var(--compact-rule) center bottom / 100% 1px no-repeat, rgba(15, 15, 18, 0.35);
 }
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons:not(:has( > button:not([hidden]))) {
+  display: none;
+}
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button {
   min-width: 0;
   width: 100%;
@@ -16780,6 +16786,8 @@ enchantment-application .count-area {
   border-right: 1px solid rgba(197, 167, 122, 0.24);
   border-radius: 0;
   background: transparent;
+  box-shadow: none;
+  transition: background-color 120ms ease;
   color: var(--color-text-primary);
   font-family: var(--dnd5e-font-roboto-condensed);
   font-size: 11px;
@@ -16800,14 +16808,18 @@ enchantment-application .count-area {
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button.n5eb-wide-action {
   grid-column: 1 / -1;
   border-right: 0;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button.n5eb-wide-action:has( ~ button:not([hidden])) {
   background-image: var(--compact-rule);
   background-position: center bottom;
   background-size: 100% 1px;
   background-repeat: no-repeat;
 }
-:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button:hover,
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button:hover:not(:disabled),
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button:focus-visible {
-  background: rgba(197, 167, 122, 0.17);
+  background-color: rgba(197, 167, 122, 0.17);
+  box-shadow: none;
+  text-shadow: none;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .chat-card .card-buttons > button[hidden] {
   display: none;
@@ -16939,6 +16951,13 @@ enchantment-application .count-area {
   min-height: 24px;
   font-family: var(--dnd5e-font-roboto-condensed);
   font-size: 11px;
+  transition: background-color 120ms ease;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat :is(.card-tray, .effects-tray, .targets-tray) .wrapper > button:hover:not(:disabled),
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat :is(.card-tray, .effects-tray, .targets-tray) .wrapper > button:focus-visible {
+  background-color: rgba(197, 167, 122, 0.22);
+  box-shadow: none;
+  text-shadow: none;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .evaluation .target {
   padding-inline: 2px;
