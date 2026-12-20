@@ -73,6 +73,7 @@ system:
   summons: null
   properties: []
   identifier: b-rank-hijutsu-clan-35
+  bloodlinePointCost: 3
 effects: []
 sort: 700000
 ownership:

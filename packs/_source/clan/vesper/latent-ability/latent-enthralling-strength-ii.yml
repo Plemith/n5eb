@@ -76,6 +76,7 @@ system:
   summons: null
   properties: []
   identifier: latent-enthralling-strength-ii
+  bloodlinePointCost: 3
 effects: []
 sort: 800000
 ownership:

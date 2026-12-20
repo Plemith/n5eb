@@ -75,6 +75,7 @@ system:
   summons: null
   properties: []
   identifier: latent-superior-being-i
+  bloodlinePointCost: 2
 effects: []
 sort: 1100000
 ownership:

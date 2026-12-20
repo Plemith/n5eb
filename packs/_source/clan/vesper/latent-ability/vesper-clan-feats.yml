@@ -73,6 +73,7 @@ system:
   summons: null
   properties: []
   identifier: vesper-clan-feats
+  bloodlinePointCost: 5
 effects: []
 sort: 1000000
 ownership:

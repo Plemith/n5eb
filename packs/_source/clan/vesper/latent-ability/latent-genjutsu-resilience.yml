@@ -75,6 +75,7 @@ system:
   summons: null
   properties: []
   identifier: latent-genjutsu-resilience
+  bloodlinePointCost: 3
 effects: []
 sort: 1500000
 ownership:

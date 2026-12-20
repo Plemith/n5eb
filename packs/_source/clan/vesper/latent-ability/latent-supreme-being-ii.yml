@@ -75,6 +75,7 @@ system:
     level: null
   properties: []
   identifier: latent-supreme-being-ii
+  bloodlinePointCost: 3
 effects: []
 sort: 300000
 ownership:

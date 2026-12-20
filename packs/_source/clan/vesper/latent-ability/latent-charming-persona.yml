@@ -73,6 +73,7 @@ system:
   summons: null
   properties: []
   identifier: latent-charming-persona
+  bloodlinePointCost: 1
 effects: []
 sort: 600000
 ownership:

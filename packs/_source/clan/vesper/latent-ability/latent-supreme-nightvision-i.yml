@@ -75,6 +75,7 @@ system:
   summons: null
   properties: []
   identifier: latent-supreme-nightvision-i
+  bloodlinePointCost: 1
 effects: []
 sort: 1600000
 ownership:

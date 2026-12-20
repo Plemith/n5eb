@@ -73,6 +73,7 @@ system:
   properties: []
   requirements: ''
   identifier: latent-telekinetic-grip-i
+  bloodlinePointCost: 2
 effects: []
 sort: 0
 ownership:
