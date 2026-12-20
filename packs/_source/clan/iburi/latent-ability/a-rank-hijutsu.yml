@@ -60,7 +60,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "B-Rank Hijutsu"
   recharge:
     value: null
     charged: false

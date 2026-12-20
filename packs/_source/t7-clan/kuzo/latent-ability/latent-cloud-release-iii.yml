@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Cloud Release II"
   identifier: latent-cloud-release-iii
 effects: []
 sort: 0

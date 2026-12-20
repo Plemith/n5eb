@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent School of Academia II"
   identifier: latent-school-of-academia-iv
 effects: []
 sort: 0

@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Spark I"
   identifier: latent-spark-ii
 effects: []
 sort: 0

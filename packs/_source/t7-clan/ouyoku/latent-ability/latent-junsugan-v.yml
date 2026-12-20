@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Junsugan III"
   identifier: latent-junsugan-v
 effects: []
 sort: 0

@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Zoomies I"
   identifier: latent-zoomies-ii
 effects: []
 sort: 0

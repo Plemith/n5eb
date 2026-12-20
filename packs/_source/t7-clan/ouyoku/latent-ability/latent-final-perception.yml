@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Junsugan III"
   identifier: latent-final-perception
 effects: []
 sort: 0

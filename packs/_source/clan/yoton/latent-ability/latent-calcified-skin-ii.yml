@@ -62,7 +62,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Calcified Skin I"
   recharge:
     value: null
     charged: false

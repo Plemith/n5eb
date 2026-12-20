@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Children of the Sky II"
   identifier: latent-children-of-the-sky-iii
 effects: []
 sort: 0

@@ -63,7 +63,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Auditory Weaponry I"
   recharge:
     value: null
     charged: false

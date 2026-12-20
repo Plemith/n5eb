@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Adaptability III"
   identifier: latent-adaptability-iv
 effects: []
 sort: 0

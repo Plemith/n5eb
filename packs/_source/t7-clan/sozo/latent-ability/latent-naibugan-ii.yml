@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Naibugan I"
   identifier: latent-naibugan-ii
 effects: []
 sort: 0

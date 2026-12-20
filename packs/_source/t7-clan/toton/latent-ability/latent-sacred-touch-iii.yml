@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Sacred Touch II"
   identifier: latent-sacred-touch-iii
 effects: []
 sort: 0

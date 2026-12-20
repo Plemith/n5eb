@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Constructed Form I"
   identifier: latent-constructed-form-ii
 effects: []
 sort: 0

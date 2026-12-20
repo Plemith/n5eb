@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Battle Presence III"
   identifier: latent-battle-presence-iv
 effects: []
 sort: 0

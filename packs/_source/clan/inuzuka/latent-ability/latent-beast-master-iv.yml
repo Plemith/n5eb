@@ -63,7 +63,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Beast Master III"
   recharge:
     value: null
     charged: false

@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Alternate Fates I"
   identifier: latent-alternate-fates-ii
 effects: []
 sort: 0

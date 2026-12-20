@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Shikai I"
   identifier: latent-shikai-ii
 effects: []
 sort: 0

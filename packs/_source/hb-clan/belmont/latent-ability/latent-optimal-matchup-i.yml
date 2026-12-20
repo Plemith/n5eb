@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Hunter's Bane I"
   identifier: latent-optimal-matchup-i
 effects: []
 sort: 0

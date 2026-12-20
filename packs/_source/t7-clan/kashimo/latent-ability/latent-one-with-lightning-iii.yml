@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent One with Lightning II"
   identifier: latent-one-with-lightning-iii
 effects: []
 sort: 0

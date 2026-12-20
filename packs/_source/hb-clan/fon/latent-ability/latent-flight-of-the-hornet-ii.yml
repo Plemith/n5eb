@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Flight of the Hornet I"
   identifier: latent-flight-of-the-hornet-ii
 effects: []
 sort: 0

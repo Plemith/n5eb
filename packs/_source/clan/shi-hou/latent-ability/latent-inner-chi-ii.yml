@@ -63,7 +63,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Inner Chi I"
   recharge:
     value: null
     charged: false

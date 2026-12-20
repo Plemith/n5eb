@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Shizukugan III"
   identifier: latent-shizukugan-iv
 effects: []
 sort: 0

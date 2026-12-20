@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Crippling Hazard I"
   identifier: latent-crippling-hazard-ii
 effects: []
 sort: 0

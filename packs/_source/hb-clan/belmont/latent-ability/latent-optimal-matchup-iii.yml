@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Optimal Matchup II"
   identifier: latent-optimal-matchup-iii
 effects: []
 sort: 0

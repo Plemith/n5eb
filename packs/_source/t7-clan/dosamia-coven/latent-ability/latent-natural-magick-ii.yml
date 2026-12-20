@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Natural Magick"
   identifier: latent-natural-magick-ii
 effects: []
 sort: 0

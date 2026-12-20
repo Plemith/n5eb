@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Beyond Two Souls I"
   identifier: latent-beyond-two-souls-ii
 effects: []
 sort: 0

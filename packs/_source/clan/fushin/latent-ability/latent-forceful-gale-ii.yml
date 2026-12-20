@@ -60,7 +60,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Forceful Gale I"
   recharge:
     value: null
     charged: false

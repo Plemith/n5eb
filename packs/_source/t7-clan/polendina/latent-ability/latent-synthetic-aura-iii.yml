@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Synthetic Aura II"
   identifier: latent-synthetic-aura-iii
 effects: []
 sort: 0

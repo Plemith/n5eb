@@ -62,7 +62,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Mental Boon II"
   recharge:
     value: null
     charged: false

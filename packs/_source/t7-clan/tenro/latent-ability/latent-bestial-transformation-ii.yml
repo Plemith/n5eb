@@ -78,7 +78,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Bestial Transformation I"
   identifier: latent-bestial-transformation-ii
 effects: []
 sort: 0

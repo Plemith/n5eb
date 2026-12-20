@@ -80,7 +80,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Fated Path"
   identifier: blessing-of-the-gods-wisdom-i
 effects: []
 sort: 0

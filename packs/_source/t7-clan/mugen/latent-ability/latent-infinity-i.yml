@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "D-Rank Hijutsu"
   identifier: latent-infinity-i
 effects: []
 sort: 0

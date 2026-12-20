@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Big Iron I"
   identifier: latent-big-iron-ii
 effects: []
 sort: 0

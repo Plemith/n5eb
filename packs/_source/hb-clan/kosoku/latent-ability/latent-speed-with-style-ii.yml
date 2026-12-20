@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Speed with Style I"
   identifier: latent-speed-with-style-ii
 effects: []
 sort: 0

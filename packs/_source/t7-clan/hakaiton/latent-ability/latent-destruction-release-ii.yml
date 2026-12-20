@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Destruction Release I"
   identifier: latent-destruction-release-ii
 effects: []
 sort: 0

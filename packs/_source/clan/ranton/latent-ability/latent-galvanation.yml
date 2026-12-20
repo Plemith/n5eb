@@ -60,7 +60,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Twin Style"
   recharge:
     value: null
     charged: false

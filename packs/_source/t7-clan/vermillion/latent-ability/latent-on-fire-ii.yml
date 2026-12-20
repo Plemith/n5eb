@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent On Fire I"
   identifier: latent-on-fire-ii
 effects: []
 sort: 0

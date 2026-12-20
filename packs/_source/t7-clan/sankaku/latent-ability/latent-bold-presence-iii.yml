@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Bold Presence II"
   identifier: latent-bold-presence-iii
 effects: []
 sort: 0

@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Spark I"
   identifier: latent-burning-flame-i
 effects: []
 sort: 0

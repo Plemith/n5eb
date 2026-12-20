@@ -60,7 +60,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Onijutsu II"
   recharge:
     value: null
     charged: false

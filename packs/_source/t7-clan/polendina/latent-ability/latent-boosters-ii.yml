@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Boosters I"
   identifier: latent-boosters-ii
 effects: []
 sort: 0

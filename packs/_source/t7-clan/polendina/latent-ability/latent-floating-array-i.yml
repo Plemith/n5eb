@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Synthetic Origins"
   identifier: latent-floating-array-i
 effects: []
 sort: 0

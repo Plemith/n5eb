@@ -63,7 +63,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Magnetic Mark I"
   recharge:
     value: null
     charged: false

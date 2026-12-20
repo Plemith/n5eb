@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Flash Footwork I"
   identifier: latent-flash-footwork-ii
 effects: []
 sort: 0

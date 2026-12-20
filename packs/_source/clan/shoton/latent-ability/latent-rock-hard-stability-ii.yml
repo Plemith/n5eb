@@ -62,7 +62,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Rock-Hard Stability I"
   recharge:
     value: null
     charged: false

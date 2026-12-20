@@ -7192,6 +7192,7 @@
 "N5EB.LatentBloodline.AddFeatureButton": "Add",
 "N5EB.LatentBloodline.SourceMissing": "The original bloodline compendium entry could not be found.",
 "N5EB.LatentBloodline.NoFeatures": "No remaining bloodline features are available.",
+"N5EB.LatentBloodline.MissingRequirements": "Missing bloodline requirements: {requirements}.",
 "N5EB.LatentBloodline.Invalid": "Choose a latent bloodline overview feature.",
 "N5EB.LatentBloodline.PointCost": "Bloodline Point Cost",
 "N5EB.FeaturesSubclass": "{subclass} Features",

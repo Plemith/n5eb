@@ -72,7 +72,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Innocence (Cross)"
   identifier: latent-sword-of-exorcism
 effects: []
 sort: 0

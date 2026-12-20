@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Echolocation I"
   identifier: latent-echolocation-ii
 effects: []
 sort: 0

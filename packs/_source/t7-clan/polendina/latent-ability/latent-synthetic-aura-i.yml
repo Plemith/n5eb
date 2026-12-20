@@ -77,7 +77,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Synthetic Origins"
   identifier: latent-synthetic-aura-i
 effects: []
 sort: 0

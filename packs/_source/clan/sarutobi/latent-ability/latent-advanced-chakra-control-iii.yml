@@ -62,7 +62,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Advanced Chakra Control II"
   recharge:
     value: null
     charged: false

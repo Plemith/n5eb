@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Preternatural Awareness I"
   identifier: latent-preternatural-awareness-ii
 effects: []
 sort: 0

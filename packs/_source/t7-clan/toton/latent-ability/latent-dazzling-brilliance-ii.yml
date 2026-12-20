@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Dazzling Brilliance I"
   identifier: latent-dazzling-brilliance-ii
 effects: []
 sort: 0

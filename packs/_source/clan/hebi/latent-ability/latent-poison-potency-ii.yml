@@ -64,7 +64,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Poison Potency I"
   recharge:
     value: null
     charged: false

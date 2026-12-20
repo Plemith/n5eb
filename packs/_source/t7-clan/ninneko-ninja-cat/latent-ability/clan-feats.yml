@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Feline Legacy"
   identifier: clan-feats-t7-clan-17
 effects: []
 sort: 0

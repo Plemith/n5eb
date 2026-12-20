@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Wukong Agility I"
   identifier: latent-wukong-agility-ii
 effects: []
 sort: 0

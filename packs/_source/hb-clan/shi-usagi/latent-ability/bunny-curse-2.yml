@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Bunny Curse 1"
   identifier: bunny-curse-2
 effects: []
 sort: 0

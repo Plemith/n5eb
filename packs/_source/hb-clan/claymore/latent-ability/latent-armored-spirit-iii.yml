@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Armored Spirit II"
   identifier: latent-armored-spirit-iii
 effects: []
 sort: 0

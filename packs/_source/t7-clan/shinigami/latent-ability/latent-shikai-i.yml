@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Zanpakuto"
   identifier: latent-shikai-i
 effects: []
 sort: 0

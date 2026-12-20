@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Legacy of Flame I"
   identifier: latent-legacy-of-flame-ii
 effects: []
 sort: 0

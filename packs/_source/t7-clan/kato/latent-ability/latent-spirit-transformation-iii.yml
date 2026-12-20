@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Spirit Transformation Technique II"
   identifier: latent-spirit-transformation-iii
 effects: []
 sort: 0

@@ -72,7 +72,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "B-Rank Hijutsu"
   identifier: a-rank-hijutsu-hb-clan-14
 effects: []
 sort: 0

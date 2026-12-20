@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Caustic Cells I"
   identifier: latent-caustic-cells-ii
 effects: []
 sort: 0

@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Spirit Walk I"
   identifier: latent-spirit-walk-ii
 effects: []
 sort: 0

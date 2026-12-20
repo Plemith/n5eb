@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Sun Sensitivity & Latent Demonic Stomach"
   identifier: latent-sun-resistance
 effects: []
 sort: 0

@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Vast Fury"
   identifier: latent-wrathful-form-i
 effects: []
 sort: 0

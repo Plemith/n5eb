@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Feline Blessing 2"
   identifier: feline-blessing-3
 effects: []
 sort: 0

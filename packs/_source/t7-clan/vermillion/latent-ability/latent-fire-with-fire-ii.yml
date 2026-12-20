@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Fire With Fire I"
   identifier: latent-fire-with-fire-ii
 effects: []
 sort: 0

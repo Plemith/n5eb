@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Constant Infusion I"
   identifier: latent-constant-infusion-ii
 effects: []
 sort: 0

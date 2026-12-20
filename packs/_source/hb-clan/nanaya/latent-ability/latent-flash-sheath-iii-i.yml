@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Flash Sheath II"
   identifier: latent-flash-sheath-iii-i
 effects: []
 sort: 0

@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Master of Fear I"
   identifier: latent-bukijutsu-conversion
 effects: []
 sort: 0

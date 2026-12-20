@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Living Source I"
   identifier: latent-living-source-ii
 effects: []
 sort: 0

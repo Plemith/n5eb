@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Casting Focus II"
   identifier: latent-casting-focus-iii
 effects: []
 sort: 0

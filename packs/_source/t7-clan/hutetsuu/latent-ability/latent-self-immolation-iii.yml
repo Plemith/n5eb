@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Self Immolation II"
   identifier: latent-self-immolation-iii
 effects: []
 sort: 0

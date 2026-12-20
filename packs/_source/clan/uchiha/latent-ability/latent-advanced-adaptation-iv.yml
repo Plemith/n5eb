@@ -62,7 +62,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Advanced Adaptation III & Latent Sharingan II"
   recharge:
     value: null
     charged: false

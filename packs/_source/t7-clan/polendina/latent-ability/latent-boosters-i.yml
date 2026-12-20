@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Synthetic Origins"
   identifier: latent-boosters-i
 effects: []
 sort: 0

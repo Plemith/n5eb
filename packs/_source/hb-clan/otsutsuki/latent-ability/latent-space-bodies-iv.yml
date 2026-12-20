@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Space Bodies II"
   identifier: latent-space-bodies-iv
 effects: []
 sort: 0

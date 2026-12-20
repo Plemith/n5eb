@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Analytic Eye II"
   identifier: latent-analytic-eye-iii
 effects: []
 sort: 0

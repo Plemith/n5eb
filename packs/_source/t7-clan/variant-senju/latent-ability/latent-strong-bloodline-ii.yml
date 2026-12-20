@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Strong Bloodline I"
   identifier: latent-strong-bloodline-ii
 effects: []
 sort: 0

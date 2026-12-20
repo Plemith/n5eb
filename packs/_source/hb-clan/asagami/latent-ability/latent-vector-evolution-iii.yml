@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Vector Evolution II"
   identifier: latent-vector-evolution-iii
 effects: []
 sort: 0

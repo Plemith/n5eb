@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Manifested Power I"
   identifier: latent-manifested-power-ii
 effects: []
 sort: 0

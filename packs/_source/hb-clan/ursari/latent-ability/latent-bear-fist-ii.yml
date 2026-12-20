@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Bear Fist I"
   identifier: latent-bear-fist-ii
 effects: []
 sort: 0

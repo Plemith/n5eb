@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Telekinetic Grip I"
   identifier: latent-vector-evolution-i
 effects: []
 sort: 0

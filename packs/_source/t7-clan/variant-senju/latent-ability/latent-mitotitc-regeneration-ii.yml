@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Mitotic Regeneration I"
   identifier: latent-mitotitc-regeneration-ii
 effects: []
 sort: 0

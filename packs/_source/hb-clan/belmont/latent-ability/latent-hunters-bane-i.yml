@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "The Sacred Weapon"
   identifier: latent-hunter-s-bane-i
 effects: []
 sort: 0

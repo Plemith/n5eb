@@ -78,7 +78,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Battle Junkie I"
   identifier: latent-battle-junkie-ii
 effects: []
 sort: 0

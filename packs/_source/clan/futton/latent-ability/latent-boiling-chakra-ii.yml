@@ -60,7 +60,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Boiling Chakra I"
   recharge:
     value: null
     charged: false

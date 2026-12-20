@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Myoboku Connections I"
   identifier: latent-myoboku-connections-ii
 effects: []
 sort: 0

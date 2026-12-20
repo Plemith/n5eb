@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Laten Calm Nimbus I"
   identifier: latent-calm-nimbus-ii
 effects: []
 sort: 0

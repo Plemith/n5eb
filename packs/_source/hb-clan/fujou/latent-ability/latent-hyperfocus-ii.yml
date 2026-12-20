@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Hyperfocus I"
   identifier: latent-hyperfocus-ii
 effects: []
 sort: 0

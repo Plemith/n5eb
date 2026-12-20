@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Mystic Eyes of Distortion I"
   identifier: latent-mystic-eyes-of-distortion-ii
 effects: []
 sort: 0

@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Primal Fist Stance II"
   identifier: latent-primal-fist-stance-iii
 effects: []
 sort: 0

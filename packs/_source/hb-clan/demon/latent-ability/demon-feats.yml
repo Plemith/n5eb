@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Sun Sensitivity & Latent Demonic Stomach"
   identifier: demon-feats
 effects: []
 sort: 0

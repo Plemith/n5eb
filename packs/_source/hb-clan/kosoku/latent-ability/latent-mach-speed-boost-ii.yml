@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Mach Speed Boost I"
   identifier: latent-mach-speed-boost-ii
 effects: []
 sort: 0

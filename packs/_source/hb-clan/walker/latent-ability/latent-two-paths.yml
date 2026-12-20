@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Sword of Exorcism or Latent Noah"
   identifier: latent-two-paths
 effects: []
 sort: 0

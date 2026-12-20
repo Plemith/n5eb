@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Apitherapy I"
   identifier: latent-apitherapy-ii
 effects: []
 sort: 0

@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent First Impressions II"
   identifier: latent-first-impressions-iii
 effects: []
 sort: 0

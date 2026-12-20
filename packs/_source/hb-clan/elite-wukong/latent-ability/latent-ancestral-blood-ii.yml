@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Ancestral Blood I"
   identifier: latent-ancestral-blood-ii
 effects: []
 sort: 0

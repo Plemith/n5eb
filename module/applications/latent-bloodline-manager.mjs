@@ -125,10 +125,11 @@ export default class LatentBloodlineManager extends Application5e {
       const index = await pack.getIndex({ fields: [
         "folder", "system.type.value", "system.bloodlinePointCost", "system.prerequisites.repeatable"
       ] });
+      const entries = index.filter(entry => (entry.folder?.id ?? entry.folder?._id ?? entry.folder) === folderId
+        && LatentBloodlineManager.#eligibleFeature(entry));
       const owned = new Set(this.#state.items.map(item => item.getFlag("n5eb", "latentBloodlinePurchaseSource")));
-      const allowed = new Set(index.filter(entry => (entry.folder?.id ?? entry.folder?._id ?? entry.folder) === folderId
-        && LatentBloodlineManager.#eligibleFeature(entry)
-        && (entry.system.prerequisites?.repeatable || !owned.has(entry.uuid))).map(entry => entry.uuid));
+      const allowed = new Set(entries.filter(entry => entry.system.prerequisites?.repeatable
+        || !owned.has(entry.uuid)).map(entry => entry.uuid));
       if ( !allowed.size ) {
         ui.notifications.info("N5EB.LatentBloodline.NoFeatures", { localize: true });
         return;
@@ -137,14 +138,41 @@ export default class LatentBloodlineManager extends Application5e {
         filters: { locked: { types: new Set(["feat"]), arbitrary: [{ k: "uuid", o: "in", v: allowed }] } },
         form: { closeOnSubmit: false },
         selection: { label: "N5EB.LatentBloodline.AddFeatureButton",
-          validate: selected => this.#purchase(selected.first(), allowed, source) }
+          validate: selected => this.#purchase(selected.first(), allowed, source, entries) }
       });
     } finally {
       this.#selecting = false;
     }
   }
 
-  async #purchase(uuid, allowed, source) {
+  /**
+   * Check each named prerequisite against owned features sourced from this bloodline's exact folder.
+   * Ampersands require every group, while "or" allows alternative features within a group.
+   */
+  #missingRequirements(item, entries) {
+    const text = item.system.requirements?.trim();
+    if ( !text ) return [];
+    const owned = new Set();
+    for ( const feature of this.actor.itemTypes.feat ) {
+      const legacy = feature.getFlag("n5eb", "legacyImport");
+      const source = feature.getFlag("n5eb", "latentBloodlinePurchaseSource")
+        ?? feature._stats?.compendiumSource ?? feature.flags?.core?.sourceId;
+      if ( source ) owned.add(source);
+      if ( legacy?.sourcePack && legacy?.sourceId ) {
+        owned.add(`Compendium.n5eb.${legacy.sourcePack}.Item.${legacy.sourceId}`);
+      }
+    }
+    const sourceNames = new Set(entries.map(entry => entry.name.trim().toLowerCase()));
+    const ownedNames = new Set(entries.filter(entry => owned.has(entry.uuid))
+      .map(entry => entry.name.trim().toLowerCase()));
+    return text.split(/\s+&\s+/).filter(group => {
+      const normalized = group.trim().toLowerCase();
+      if ( sourceNames.has(normalized) ) return !ownedNames.has(normalized);
+      return !group.split(/\s+or\s+/i).some(name => ownedNames.has(name.trim().toLowerCase()));
+    });
+  }
+
+  async #purchase(uuid, allowed, source, entries) {
     const lock = this.actor.uuid;
     if ( LatentBloodlineManager.#purchasing.has(lock) ) return false;
     LatentBloodlineManager.#purchasing.add(lock);
@@ -157,6 +185,13 @@ export default class LatentBloodlineManager extends Application5e {
       if ( !this.bloodline || state.remaining <= 0 || item.system.bloodlinePointCost > state.remaining ) return false;
       if ( !item.system.prerequisites?.repeatable
         && state.items.some(owned => owned.getFlag("n5eb", "latentBloodlinePurchaseSource") === uuid) ) return false;
+      const missing = this.#missingRequirements(item, entries);
+      if ( missing.length ) {
+        ui.notifications.warn(game.i18n.format("N5EB.LatentBloodline.MissingRequirements", {
+          requirements: missing.join(" & ")
+        }));
+        return false;
+      }
       const data = game.items.fromCompendium(item);
       foundry.utils.setProperty(data, "flags.n5eb.latentBloodlineOwner", this.bloodline.id);
       foundry.utils.setProperty(data, "flags.n5eb.latentBloodlinePurchaseSource", uuid);

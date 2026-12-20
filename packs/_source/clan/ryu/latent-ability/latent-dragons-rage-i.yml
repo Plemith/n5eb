@@ -64,7 +64,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Blood of The Dragon & Latent Dragon Claws I"
   recharge:
     value: null
     charged: false

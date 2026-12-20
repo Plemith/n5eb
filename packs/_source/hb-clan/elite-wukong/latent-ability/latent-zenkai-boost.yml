@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Ancestral Blood I"
   identifier: latent-zenkai-boost
 effects: []
 sort: 0

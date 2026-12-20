@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Chain of Destruction I"
   identifier: latent-chain-of-destruction-iii
 effects: []
 sort: 0

@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Heated Fight I"
   identifier: latent-heated-fight-ii
 effects: []
 sort: 0

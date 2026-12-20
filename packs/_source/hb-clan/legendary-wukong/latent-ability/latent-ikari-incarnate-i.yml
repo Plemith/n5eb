@@ -76,7 +76,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Vast Fury"
   identifier: latent-ikari-incarnate-i
 effects: []
 sort: 0

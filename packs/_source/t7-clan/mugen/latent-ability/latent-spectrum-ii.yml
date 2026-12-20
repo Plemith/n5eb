@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Spectrum I"
   identifier: latent-spectrum-ii
 effects: []
 sort: 0

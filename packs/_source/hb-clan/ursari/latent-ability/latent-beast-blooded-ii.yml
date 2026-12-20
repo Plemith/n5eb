@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Beast Blooded I"
   identifier: latent-beast-blooded-ii
 effects: []
 sort: 0

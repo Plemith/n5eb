@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Wrathful Form I"
   identifier: latent-wrathful-form-ii
 effects: []
 sort: 0

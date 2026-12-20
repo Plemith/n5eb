@@ -61,7 +61,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Supreme Being I"
   recharge:
     value: null
     charged: false

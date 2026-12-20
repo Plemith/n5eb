@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Vast Fury"
   identifier: latent-control-mechanism
 effects: []
 sort: 0

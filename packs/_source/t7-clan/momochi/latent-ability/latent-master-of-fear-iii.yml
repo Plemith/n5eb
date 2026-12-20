@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Master of Fear II"
   identifier: latent-master-of-fear-iii
 effects: []
 sort: 0

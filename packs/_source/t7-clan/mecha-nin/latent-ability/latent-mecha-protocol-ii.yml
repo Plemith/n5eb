@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Mecha Protocol I"
   identifier: latent-mecha-protocol-ii
 effects: []
 sort: 0

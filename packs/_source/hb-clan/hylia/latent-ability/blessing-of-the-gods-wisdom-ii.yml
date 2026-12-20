@@ -78,7 +78,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Blessing of the Gods (Wisdom) I"
   identifier: blessing-of-the-gods-wisdom-ii
 effects: []
 sort: 0

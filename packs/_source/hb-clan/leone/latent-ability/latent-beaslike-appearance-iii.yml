@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Beaslike Appearance II"
   identifier: latent-beaslike-appearance-iii
 effects: []
 sort: 0

@@ -65,7 +65,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Enlightening Grasp I"
   recharge:
     value: null
     charged: false

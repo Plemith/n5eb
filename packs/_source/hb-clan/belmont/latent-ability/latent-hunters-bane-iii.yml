@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Hunter's Bane II"
   identifier: latent-hunter-s-bane-iii
 effects: []
 sort: 0

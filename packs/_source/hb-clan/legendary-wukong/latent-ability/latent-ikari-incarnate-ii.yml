@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Ikari Incarnate I"
   identifier: latent-ikari-incarnate-ii
 effects: []
 sort: 0

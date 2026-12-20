@@ -79,7 +79,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Byakugan"
   identifier: latent-otsutsuki-talent-i
 effects: []
 sort: 0

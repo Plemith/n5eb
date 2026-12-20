@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Floating Array II"
   identifier: latent-floating-array-iii
 effects: []
 sort: 0

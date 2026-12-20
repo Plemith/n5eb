@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "B-Rank"
   identifier: a-rank
 effects: []
 sort: 0

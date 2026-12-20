@@ -64,7 +64,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Yin Chakra Adept II"
   recharge:
     value: null
     charged: false

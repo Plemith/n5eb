@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Hymenoptera Focus I"
   identifier: latent-hymenoptera-focus-ii
 effects: []
 sort: 0

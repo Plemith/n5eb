@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Beast's Endurance I"
   identifier: latent-beast-s-endurance-ii
 effects: []
 sort: 0

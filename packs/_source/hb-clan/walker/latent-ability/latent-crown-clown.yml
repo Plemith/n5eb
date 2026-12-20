@@ -72,7 +72,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Innocence (Cross)"
   identifier: latent-crown-clown
 effects: []
 sort: 0

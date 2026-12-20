@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Chosen Journey II"
   identifier: latent-chosen-journey-iii
 effects: []
 sort: 0

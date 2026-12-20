@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Casting Focus & Latent Natural Magick"
   identifier: latent-teachings
 effects: []
 sort: 0

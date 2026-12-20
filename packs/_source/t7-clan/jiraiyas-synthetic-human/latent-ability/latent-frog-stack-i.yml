@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Myoboku Connections"
   identifier: latent-frog-stack-i
 effects: []
 sort: 0

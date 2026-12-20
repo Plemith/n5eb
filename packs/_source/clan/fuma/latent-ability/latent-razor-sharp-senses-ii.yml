@@ -62,7 +62,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Razor-Sharp Senses I"
   recharge:
     value: null
     charged: false
