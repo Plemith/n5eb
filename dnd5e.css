@@ -19388,6 +19388,9 @@ document-embed.spells ul li {
   grid-column: 1 / -1;
   min-width: 0;
 }
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .jutsu-casting-row:has(> .classmod-arts) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab:is([data-tab="spells"], [data-tab="features"]) .items-list > .items-section > .items-header .item-section-toggle {
   display: flex;
   align-items: center;
