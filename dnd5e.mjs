@@ -72451,7 +72451,7 @@ class LatentBloodlineManager extends Application5e {
   }
 }
 
-/** Opt-in compact layout. All rolls and resource edits use the existing sheet actions. */
+/** Default compact character layout. All rolls and resource edits use the existing sheet actions. */
 class N5eCustomCharacterSheet extends CharacterActorSheet {
   static SEPARATE_SUBCLASS_FEATURES = true;
   static GROUP_N5E_FEATURE_TYPES = true;
@@ -106778,15 +106778,17 @@ Hooks.once("init", function() {
   DocumentSheetConfig.unregisterSheet(Actor, "core", foundry.appv1.sheets.ActorSheet);
   DocumentSheetConfig.registerSheet(Actor, "n5eb", CharacterActorSheet, {
     types: ["character"],
-    makeDefault: true,
-    label: "DND5E.SheetClass.Character"
+    makeDefault: false,
+    canConfigure: true,
+    canBeDefault: true,
+    label: "N5eB Original Character Sheet"
   });
   DocumentSheetConfig.registerSheet(Actor, "n5eb", N5eCustomCharacterSheet, {
     types: ["character"],
-    makeDefault: false,
+    makeDefault: true,
     canConfigure: true,
-    canBeDefault: false,
-    label: "N5eB Custom Character Sheet"
+    canBeDefault: true,
+    label: "N5eB Character Sheet"
   });
   DocumentSheetConfig.registerSheet(Actor, "n5eb", NPCActorSheet, {
     types: ["npc"],
