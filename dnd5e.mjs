@@ -1691,6 +1691,11 @@ function ApplicationV2Mixin(Base, { handlebars=true }={}) {
       return this.#expandedSections;
     }
 
+    /** Record a section's expanded state. Actor sheets additionally save it to user preferences. */
+    _setExpandedSection(id, expanded) {
+      if ( id !== undefined ) this.expandedSections.set(id, expanded);
+    }
+
     /* -------------------------------------------- */
 
     /**
@@ -1847,7 +1852,7 @@ function ApplicationV2Mixin(Base, { handlebars=true }={}) {
       for ( const part of Object.values(result) ) {
         for ( const element of part.querySelectorAll("[data-expand-id]") ) {
           element.querySelector(".collapsible")?.classList
-            .toggle("collapsed", !this.#expandedSections.get(element.dataset.expandId));
+            .toggle("collapsed", !this.expandedSections.get(element.dataset.expandId));
         }
       }
       super._replaceHTML(result, content, options);
@@ -2016,7 +2021,7 @@ function ApplicationV2Mixin(Base, { handlebars=true }={}) {
       const collapsible = target.closest(".collapsible");
       if ( !collapsible || event.target.closest(".collapsible-content") ) return;
       collapsible.classList.toggle("collapsed");
-      this.#expandedSections.set(
+      this._setExpandedSection(
         target.closest("[data-expand-id]")?.dataset.expandId,
         !collapsible.classList.contains("collapsed")
       );
@@ -67003,6 +67008,41 @@ class BaseActorSheet extends PrimarySheetMixin(
 
   /* -------------------------------------------- */
 
+  /** Saved expansion preferences, scoped to the current user's actor sheet. */
+  #expandedSectionsLoaded = false;
+  #expandedSectionWrites = Promise.resolve();
+
+  get _expandedSectionsKeyPath() {
+    return `sheetPrefs.actorSections.${this.actor.uuid.replaceAll(".", "_")}`;
+  }
+
+  /** @override */
+  get expandedSections() {
+    const sections = super.expandedSections;
+    if ( !this.#expandedSectionsLoaded ) {
+      this.#expandedSectionsLoaded = true;
+      const saved = game.user.getFlag("n5eb", this._expandedSectionsKeyPath) ?? {};
+      for ( const [id, expanded] of Object.entries(saved) ) {
+        if ( typeof expanded === "boolean" ) sections.set(decodeURIComponent(id), expanded);
+      }
+    }
+    return sections;
+  }
+
+  /** @override */
+  _setExpandedSection(id, expanded) {
+    super._setExpandedSection(id, expanded);
+    if ( id === undefined ) return;
+    const key = encodeURIComponent(id).replaceAll(".", "%2E");
+    const path = `${this._expandedSectionsKeyPath}.${key}`;
+    // Serialize rapid toggles so the last interaction is the last persisted value.
+    this.#expandedSectionWrites = this.#expandedSectionWrites.then(() => game.user.setFlag("n5eb", path, expanded))
+      .catch(error => console.error("N5eB | Unable to save sheet expansion preference", error));
+    return this.#expandedSectionWrites;
+  }
+
+  /* -------------------------------------------- */
+
   /**
    * The cached concentration information for the character.
    * @type {{ items: Set<Item5e>, effects: Set<ActiveEffect5e> }}
@@ -68057,6 +68097,18 @@ class BaseActorSheet extends PrimarySheetMixin(
 
     // Apply attribution & reference tooltips
     this.element.querySelectorAll("[data-attribution],[data-reference-tooltip]").forEach(e => this._applyTooltips(e));
+
+    // Restore native details controls using stable identifiers rather than their DOM positions.
+    for ( const details of this.element.querySelectorAll("details[data-persist-expand-id]") ) {
+      const id = details.dataset.persistExpandId;
+      if ( this.expandedSections.has(id) ) details.open = this.expandedSections.get(id);
+      let current = details.open;
+      details.ontoggle = () => {
+        if ( current === details.open ) return;
+        current = details.open;
+        this._setExpandedSection(id, current);
+      };
+    }
 
     // Collapse sidebar
     if ( this.tabGroups.primary ) {
@@ -72556,7 +72608,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     // Both vertical columns fill from the top.
     context.death.success.reverse();
     context.compactAbilities = this._prepareAbilities(context);
-    context.exhaustionOpen = this._portraitExhaustionOpen ?? false;
+    context.exhaustionOpen = this.expandedSections.get("portrait:exhaustion") === true;
     return context;
   }
 
@@ -72572,8 +72624,6 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     this._layoutInventory();
     this._layoutItemSections();
     this._syncDeathOverlay();
-    const exhaustion = this.element.querySelector(".portrait-exhaustion");
-    if ( exhaustion ) exhaustion.ontoggle = () => { this._portraitExhaustionOpen = exhaustion.open; };
   }
 
   /** The compact inventory omits the counter. Item attunement actions remain available. */
@@ -72671,9 +72721,8 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     if ( top ) inventory.prepend(top);
   }
 
-  /** Keep Jutsu and Feature sections independently collapsed when the sheet re-renders. */
+  /** Restore independent Jutsu and Feature section states from the saved sheet preferences. */
   _layoutItemSections() {
-    this._collapsedItemSections ??= new Set();
     const sections = this.element.querySelectorAll(
       '.tab[data-tab="spells"] .items-section[data-rank], .tab[data-tab="features"] .items-section'
     );
@@ -72695,7 +72744,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
       heading.append(button);
 
       const update = () => {
-        const collapsed = this._collapsedItemSections.has(key);
+        const collapsed = this.expandedSections.get(key) === false;
         list.hidden = collapsed;
         button.setAttribute("aria-expanded", String(!collapsed));
         icon.classList.toggle("fa-caret-right", collapsed);
@@ -72703,8 +72752,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
       };
       button.addEventListener("click", event => {
         event.stopPropagation();
-        if ( this._collapsedItemSections.has(key) ) this._collapsedItemSections.delete(key);
-        else this._collapsedItemSections.add(key);
+        this._setExpandedSection(key, this.expandedSections.get(key) === false);
         update();
       });
       update();
@@ -83347,7 +83395,6 @@ class InventoryElement extends (foundry.applications.elements.AdoptableHTMLEleme
       summary.parentElement.addEventListener("transitionend", () => {
         if ( row.classList.contains("collapsed") ) summary.querySelector(".item-summary")?.remove();
       }, { once: true });
-      this.app.expandedSections.set(item.id, false);
     } else {
       const context = await item.getChatData({ secrets: item.isOwner });
       const template = "systems/n5eb/templates/items/parts/item-summary.hbs";
@@ -83355,8 +83402,10 @@ class InventoryElement extends (foundry.applications.elements.AdoptableHTMLEleme
       summary.querySelectorAll(".item-summary").forEach(el => el.remove());
       summary.insertAdjacentHTML("beforeend", content);
       await new Promise(resolve => requestAnimationFrame(resolve));
-      this.app.expandedSections.set(item.id, true);
     }
+
+    if ( this.app._setExpandedSection ) this.app._setExpandedSection(item.id, !expanded);
+    else this.app.expandedSections.set(item.id, !expanded);
 
     row.classList.toggle("collapsed", expanded);
     icon.classList.toggle("fa-compress", !expanded);

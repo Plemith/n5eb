@@ -189,7 +189,7 @@
     </div>
 
     {{#if activity.payment.hasLedger}}
-    <details class="payment-history">
+    <details class="payment-history" data-persist-expand-id="downtime:payment:{{ activity._id }}">
         <summary>{{ localize "N5EB.DOWNTIME.Payment.History" }}</summary>
         <ol>
             {{#each activity.payment.ledger as |entry|}}
