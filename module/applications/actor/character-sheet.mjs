@@ -1008,12 +1008,9 @@ export default class CharacterActorSheet extends BaseActorSheet {
         switch ( item.system.type?.value ) {
           case "feat": ctx.groups.origin = "feature:feat"; break;
           case "latentAbility": ctx.groups.origin = "feature:latent"; break;
-          case "classmod": {
-            if ( group?.type === "classmod" ) break;
-            const classmods = this.actor.itemTypes.classmod ?? [];
-            ctx.groups.origin = classmods.length === 1 ? `classmod:${classmods[0].id}` : "classmod:unassigned";
+          case "classmod":
+            if ( group?.type !== "classmod" ) ctx.groups.origin = "classmod:unassigned";
             break;
-          }
         }
       }
     }
