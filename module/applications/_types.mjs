@@ -35,6 +35,9 @@
  * @typedef CompendiumBrowserSelectionConfiguration
  * @property {number|null} min                  Minimum number of documents that must be selected.
  * @property {number|null} max                  Maximum number of documents that must be selected.
+ * @property {string} [label]                   Localization key for the selection button.
+ * @property {function(Set<string>): (boolean|string|Promise<boolean|string>)} [validate]  Selection validator.
+ *                                              Return a message to reject and display the reason above the button.
  */
 
 /**

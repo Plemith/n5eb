@@ -452,6 +452,7 @@ export default class CompendiumBrowser extends Application5e {
 
     context.displaySelection = this.displaySelection;
     context.selectionLabel = this.options.selection.label ?? "DND5E.CompendiumBrowser.Selection.Select";
+    context.selectionValidation = !!this.options.selection.validate;
     context.invalid = (value < (min || -Infinity)) || (value > (max || Infinity));
     const suffix = this.#selectionLocalizationSuffix;
     context.summary = suffix ? game.i18n.format(
@@ -997,9 +998,20 @@ export default class CompendiumBrowser extends Application5e {
       if ( this.#validatingSelection ) return;
       this.#validatingSelection = true;
       const button = form.querySelector('button[type="submit"]');
+      const container = button.parentElement;
+      container.querySelector(".selection-failure")?.remove();
       button.disabled = true;
       try {
-        if ( !await validate(this.#selected) ) {
+        const result = await validate(this.#selected);
+        if ( !result || typeof result === "string" ) {
+          if ( typeof result === "string" && result ) {
+            const bubble = document.createElement("div");
+            bubble.className = "selection-failure";
+            bubble.setAttribute("role", "alert");
+            bubble.textContent = result;
+            container.append(bubble);
+            setTimeout(() => bubble.remove(), 6500);
+          }
           button.animate([
             { backgroundColor: "#9f2929", borderColor: "#ec6666" },
             { backgroundColor: "#9f2929", borderColor: "#ec6666", offset: 0.3 },

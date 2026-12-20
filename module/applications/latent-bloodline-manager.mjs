@@ -182,15 +182,19 @@ export default class LatentBloodlineManager extends Application5e {
       if ( !LatentBloodlineManager.#eligibleFeature(item) || item.pack !== source.pack
         || item.folder?.id !== source.folder.id ) return false;
       const state = this.#state;
-      if ( !this.bloodline || state.remaining <= 0 || item.system.bloodlinePointCost > state.remaining ) return false;
+      if ( !this.bloodline ) return false;
+      if ( state.remaining <= 0 || item.system.bloodlinePointCost > state.remaining ) {
+        return game.i18n.format("N5EB.LatentBloodline.InsufficientPoints", {
+          total: state.spent + item.system.bloodlinePointCost, max: state.max
+        });
+      }
       if ( !item.system.prerequisites?.repeatable
         && state.items.some(owned => owned.getFlag("n5eb", "latentBloodlinePurchaseSource") === uuid) ) return false;
       const missing = this.#missingRequirements(item, entries);
       if ( missing.length ) {
-        ui.notifications.warn(game.i18n.format("N5EB.LatentBloodline.MissingRequirements", {
-          requirements: missing.join(" & ")
-        }));
-        return false;
+        return game.i18n.format("N5EB.LatentBloodline.MissingRequirements", {
+          name: item.name, requirements: missing.join(" & ")
+        });
       }
       const data = game.items.fromCompendium(item);
       foundry.utils.setProperty(data, "flags.n5eb.latentBloodlineOwner", this.bloodline.id);
