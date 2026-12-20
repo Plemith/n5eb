@@ -115,19 +115,25 @@
                 {{/if}}
                 {{#if showLatentBloodlineSlot}}
                 {{#if latentBloodline}}
-                <div class="pill-lg texture race latent-bloodline">
+                <div class="draggable pill-lg texture race latent-bloodline item-tooltip" data-action="showDocument"
+                     data-item-id="{{ latentBloodline.id }}" data-uuid="{{ latentBloodline.uuid }}"
+                     aria-label="{{ localize (ifThen actor.isOwner 'DND5E.ItemEdit' 'DND5E.ItemView') }}">
                     {{#if latentBloodline.img}}
                     <img class="gold-icon" src="{{ latentBloodline.img }}" alt="{{ latentBloodline.name }}">
                     {{/if}}
                     <div class="name name-stacked">
                         <span class="title">{{ latentBloodline.name }}</span>
-                        {{#if latentBloodline.subtitle}}
-                        <span class="subtitle">{{ latentBloodline.subtitle }}</span>
-                        {{/if}}
                     </div>
+                    {{#if editable}}
+                    <button type="button" class="config-button unbutton" data-action="deleteDocument"
+                            data-tooltip="DND5E.ItemDelete" aria-label="{{ localize 'DND5E.ItemDelete' }}"
+                            data-tooltip-class data-tooltip-direction>
+                        <i class="fas fa-trash" inert></i>
+                    </button>
+                    {{/if}}
                 </div>
                 {{else if actor.isOwner}}
-                <div class="pill-lg empty roboto-upper latent-bloodline" aria-disabled="true">
+                <div class="pill-lg empty roboto-upper latent-bloodline" data-action="findLatentBloodline">
                     {{ localize "N5EB.LatentBloodline.Add" }}
                 </div>
                 {{/if}}

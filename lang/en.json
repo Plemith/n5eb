@@ -7185,6 +7185,7 @@
 "N5EB.FeaturesClassmodUnassigned": "Class Mod Features",
 "N5EB.FeaturesLatent": "Latent Features",
 "N5EB.LatentBloodline.Add": "Add Latent Bloodline",
+"N5EB.LatentBloodline.Invalid": "Choose a latent bloodline overview feature.",
 "N5EB.LatentBloodline.PointCost": "Bloodline Point Cost",
 "N5EB.FeaturesSubclass": "{subclass} Features",
 "N5EB.SenseChakrasight": "Chakra Sight",
