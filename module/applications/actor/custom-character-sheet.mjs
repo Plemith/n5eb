@@ -1,5 +1,6 @@
 import CharacterActorSheet from "./character-sheet.mjs";
 import CompendiumBrowser from "../compendium-browser.mjs";
+import LatentBloodlineManager from "../latent-bloodline-manager.mjs";
 
 /** Opt-in compact layout. All rolls and resource edits use the existing sheet actions. */
 export default class N5eCustomCharacterSheet extends CharacterActorSheet {
@@ -8,7 +9,10 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
 
   static DEFAULT_OPTIONS = {
     classes: ["n5eb-custom-character"],
-    actions: { findLatentBloodline: N5eCustomCharacterSheet.#findLatentBloodline }
+    actions: {
+      findLatentBloodline: N5eCustomCharacterSheet.#findLatentBloodline,
+      manageLatentBloodline: N5eCustomCharacterSheet.#manageLatentBloodline
+    }
   };
 
   /** @override */
@@ -51,6 +55,11 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     if ( result ) await this.#addLatentBloodline(event, await fromUuid(result));
   }
 
+  static #manageLatentBloodline(event) {
+    if ( !this.actor.isOwner || this.actor.limited || !this._latentBloodline ) return;
+    this._renderChild(new LatentBloodlineManager({ actor: this.actor, bloodlineId: this._latentBloodline.id }));
+  }
+
   async #addLatentBloodline(event, item) {
     if ( !this.isEditable || this.actor.limited || this._latentBloodline || this._addingLatentBloodline ) return;
     if ( !N5eCustomCharacterSheet.#isLatentBloodline(item) ) {
@@ -60,6 +69,7 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     this._addingLatentBloodline = true;
     try {
       const source = item.pack ? game.items.fromCompendium(item, { keepId: true }) : item;
+      if ( item.pack ) foundry.utils.setProperty(source, "flags.n5eb.latentBloodlineSource", item.uuid);
       return await this._onDropCreateItems(event, [source], "copy");
     } finally {
       this._addingLatentBloodline = false;

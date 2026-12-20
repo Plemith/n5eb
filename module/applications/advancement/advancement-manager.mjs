@@ -363,6 +363,18 @@ export default class AdvancementManager extends Application5e {
       return manager.createLevelChangeSteps(clonedItem, clonedItem.system.levels * -1);
     }
 
+    // Purchased latent abilities belong to this specific bloodline overview.
+    if ( clonedItem.type === "feat" && clonedItem.getFlag("n5eb", "latentBloodline") === true ) {
+      const purchases = manager.clone.items.filter(item => item.getFlag("n5eb", "latentBloodlineOwner") === itemId);
+      for ( const item of purchases ) {
+        Array.fromRange(this.currentLevel(item, manager.clone) + 1)
+          .flatMap(level => this.flowsForLevel(item, level))
+          .reverse()
+          .forEach(flow => manager.steps.push({ type: "reverse", flow, automatic: true }));
+        manager.steps.push({ type: "delete", item, automatic: true });
+      }
+    }
+
     // All other items, just create some flows down from current character level
     Array.fromRange(this.currentLevel(clonedItem, manager.clone) + 1)
       .flatMap(l => this.flowsForLevel(clonedItem, l))

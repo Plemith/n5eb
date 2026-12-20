@@ -1226,7 +1226,7 @@ export default class Item5e extends SystemDocumentMixin(Item) {
     const latentBloodline = this.type === "feat" && this.getFlag("n5eb", "latentBloodline") === true;
     if ( this.actor?.system.metadata?.supportsAdvancement ) {
       const advancementsEnabled = !game.settings.get("n5eb", "disableAdvancements");
-      const manager = advancementsEnabled ? AdvancementManager.forDeletedItem(this.actor, this.id) : null;
+      const manager = (advancementsEnabled || latentBloodline) ? AdvancementManager.forDeletedItem(this.actor, this.id) : null;
       if ( latentBloodline || manager?.steps.length ) {
         try {
           const shouldRemoveAdvancements = await AdvancementConfirmationDialog.forDelete(this, { sheet });

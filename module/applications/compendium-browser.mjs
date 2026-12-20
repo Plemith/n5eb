@@ -332,6 +332,7 @@ export default class CompendiumBrowser extends Application5e {
    * @type {Set<string>}
    */
   #selected = new Set();
+  #validatingSelection = false;
 
   get selected() {
     return this.#selected;
@@ -450,6 +451,7 @@ export default class CompendiumBrowser extends Application5e {
     const { max, min } = this.options.selection;
 
     context.displaySelection = this.displaySelection;
+    context.selectionLabel = this.options.selection.label ?? "DND5E.CompendiumBrowser.Selection.Select";
     context.invalid = (value < (min || -Infinity)) || (value > (max || Infinity));
     const suffix = this.#selectionLocalizationSuffix;
     context.summary = suffix ? game.i18n.format(
@@ -990,6 +992,27 @@ export default class CompendiumBrowser extends Application5e {
       }));
     }
 
+    const validate = this.options.selection.validate;
+    if ( validate ) {
+      if ( this.#validatingSelection ) return;
+      this.#validatingSelection = true;
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        if ( !await validate(this.#selected) ) {
+          button.animate([
+            { backgroundColor: "#9f2929", borderColor: "#ec6666" },
+            { backgroundColor: "#9f2929", borderColor: "#ec6666", offset: 0.3 },
+            { backgroundColor: "", borderColor: "" }
+          ], { duration: 600 });
+          return;
+        }
+      } finally {
+        this.#validatingSelection = false;
+        button.disabled = false;
+      }
+    }
+
     /**
      * Hook event that fires when a compendium browser is submitted with selected items.
      * @function dnd5e.compendiumBrowserSelection
@@ -998,6 +1021,7 @@ export default class CompendiumBrowser extends Application5e {
      * @param {Set<string>} selected       Set of document UUIDs that are selected.
      */
     Hooks.callAll("dnd5e.compendiumBrowserSelection", this, this.#selected);
+    if ( validate ) await this.close();
   }
 
   /* -------------------------------------------- */
@@ -1113,6 +1137,7 @@ export default class CompendiumBrowser extends Application5e {
 
     // Do not attempt to index derived fields as this will throw an error server-side.
     indexFields.delete("system.source.slug");
+    indexFields.delete("uuid");
 
     // Collate compendium sources.
     const sources = CompendiumBrowserSettingsConfig.collateSources();

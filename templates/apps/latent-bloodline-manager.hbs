@@ -1,0 +1,21 @@
+<div class="bloodline-manager-content">
+    <header class="bloodline-manager-header">
+        <h2>{{ name }}</h2>
+        <span class="bloodline-points">{{ localize "N5EB.LatentBloodline.Points" }} <strong>{{ spent }}/{{ max }}</strong></span>
+    </header>
+    <div class="bloodline-features">
+        {{#each items}}
+        <div class="pill-lg texture bloodline-feature item-tooltip" data-action="showBloodlineFeature"
+             data-item-id="{{ id }}" data-uuid="{{ uuid }}">
+            <img class="gold-icon" src="{{ img }}" alt="">
+            <span class="name">{{ name }}</span>
+            <strong class="bloodline-cost">{{ system.bloodlinePointCost }}</strong>
+        </div>
+        {{/each}}
+        {{#if canAdd}}
+        <button type="button" class="pill-lg empty roboto-upper" data-action="addBloodlineFeature">
+            {{ localize "N5EB.LatentBloodline.AddFeature" }}
+        </button>
+        {{/if}}
+    </div>
+</div>

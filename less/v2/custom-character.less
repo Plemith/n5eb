@@ -781,3 +781,91 @@
     }
   }
 }
+
+/* Latent bloodline purchase manager */
+.dnd5e2.sheet.actor.character.n5eb-custom-character .latent-bloodline .bloodline-manage {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  color: var(--dnd5e-color-gold);
+}
+
+.dnd5e2.latent-bloodline-manager {
+  .window-content {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .bloodline-manager-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 8px;
+  }
+
+  .bloodline-manager-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 8px;
+    border-bottom: var(--dnd5e-border-gold);
+    font-family: var(--dnd5e-font-roboto-condensed);
+    color: var(--dnd5e-color-gold);
+
+    h2 {
+      margin: 0;
+      min-width: 0;
+      font-size: var(--font-size-18);
+      color: var(--color-text-title);
+      font-family: var(--dnd5e-font-roboto-slab);
+      border: none;
+    }
+
+    .bloodline-points {
+      flex-shrink: 0;
+      font-size: var(--font-size-14);
+      white-space: nowrap;
+      strong { color: var(--color-text-primary); }
+    }
+  }
+
+  .bloodline-features {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 4px;
+    background: var(--dnd5e-background-card);
+
+    .pill-lg {
+      width: 100%;
+      max-width: none;
+      flex: 0 0 50px;
+      min-height: 50px;
+
+      &.empty { box-shadow: none; }
+      &.bloodline-feature { cursor: var(--cursor-pointer); }
+      .name {
+        font-family: var(--dnd5e-font-roboto-slab);
+        font-weight: bold;
+        color: var(--color-text-title);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .bloodline-cost {
+        min-width: 30px;
+        text-align: center;
+        color: var(--dnd5e-color-gold);
+      }
+    }
+  }
+}
