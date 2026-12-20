@@ -14348,6 +14348,42 @@ body.detached .activity.sheet {
   font-family: var(--dnd5e-font-roboto-condensed);
   font-size: var(--font-size-14);
 }
+.dnd5e2.compendium-browser .footer:not(:empty) .selection-action {
+  position: relative;
+  min-width: 0;
+  z-index: 2;
+}
+.dnd5e2.compendium-browser .footer:not(:empty) .selection-action > button {
+  width: 100%;
+}
+.dnd5e2.compendium-browser .footer:not(:empty) .selection-action .selection-failure {
+  --failure-border: #b95757;
+  --failure-background: color-mix(in srgb, var(--dnd5e-background-card) 90%, #601c21);
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% + 9px);
+  padding: 9px 12px;
+  border: 1px solid var(--failure-border);
+  border-radius: 5px;
+  background: var(--failure-background);
+  color: var(--color-text-primary);
+  box-shadow: 0 4px 12px var(--dnd5e-shadow-45);
+  text-align: center;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.dnd5e2.compendium-browser .footer:not(:empty) .selection-action .selection-failure::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--failure-background);
+  border-right: 1px solid var(--failure-border);
+  border-bottom: 1px solid var(--failure-border);
+}
 .dnd5e2.compendium-browser .footer:not(:empty) .count .value {
   font-weight: bold;
 }

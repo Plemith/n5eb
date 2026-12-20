@@ -3,8 +3,10 @@
     <div class="count {{#if invalid}}invalid {{/if}}">
         {{{ localize "DND5E.CompendiumBrowser.Selection.Label" summary=summary }}}
     </div>
+    {{#if selectionValidation}}<div class="selection-action">{{/if}}
     <button type="submit"{{#if invalid}} disabled data-tooltip aria-label="{{invalidTooltip}}" {{/if}}>
         {{ localize selectionLabel }}
     </button>
+    {{#if selectionValidation}}</div>{{/if}}
     {{/if~}}
 </div>
