@@ -342,15 +342,17 @@ Hooks.once("init", function() {
   DocumentSheetConfig.unregisterSheet(Actor, "core", foundry.appv1.sheets.ActorSheet);
   DocumentSheetConfig.registerSheet(Actor, "n5eb", applications.actor.CharacterActorSheet, {
     types: ["character"],
-    makeDefault: true,
-    label: "DND5E.SheetClass.Character"
+    makeDefault: false,
+    canConfigure: true,
+    canBeDefault: true,
+    label: "N5eB Original Character Sheet"
   });
   DocumentSheetConfig.registerSheet(Actor, "n5eb", applications.actor.N5eCustomCharacterSheet, {
     types: ["character"],
-    makeDefault: false,
+    makeDefault: true,
     canConfigure: true,
-    canBeDefault: false,
-    label: "N5eB Custom Character Sheet"
+    canBeDefault: true,
+    label: "N5eB Character Sheet"
   });
   DocumentSheetConfig.registerSheet(Actor, "n5eb", applications.actor.NPCActorSheet, {
     types: ["npc"],

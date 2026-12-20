@@ -2,7 +2,7 @@ import CharacterActorSheet from "./character-sheet.mjs";
 import CompendiumBrowser from "../compendium-browser.mjs";
 import LatentBloodlineManager from "../latent-bloodline-manager.mjs";
 
-/** Opt-in compact layout. All rolls and resource edits use the existing sheet actions. */
+/** Default compact character layout. All rolls and resource edits use the existing sheet actions. */
 export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   static SEPARATE_SUBCLASS_FEATURES = true;
   static GROUP_N5E_FEATURE_TYPES = true;
