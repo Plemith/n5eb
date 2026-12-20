@@ -69258,6 +69258,9 @@ const MAX_WILL_OF_FIRE$1 = 3;
  * Extension of base actor sheet for characters.
  */
 class CharacterActorSheet extends BaseActorSheet {
+  /** Display subclass-granted features in a separate origin category. */
+  static SEPARATE_SUBCLASS_FEATURES = false;
+
   /** @override */
   static DEFAULT_OPTIONS = {
     actions: {
@@ -69750,6 +69753,10 @@ class CharacterActorSheet extends BaseActorSheet {
             label: game.i18n.format("DND5E.FeaturesClass", { class: cls.name })
           };
         }),
+      this.constructor.SEPARATE_SUBCLASS_FEATURES && this.actor.itemTypes.subclass?.length ? {
+        columns, id: "subclass:features", label: "N5EB.FeaturesSubclass", order: 499,
+        groups: { origin: "subclass:features" }
+      } : null,
       ...Object.values(this.actor.classmods ?? {})
         .sort((a, b) => b.system.levels - a.system.levels)
         .map((classmod, i) => {
@@ -70212,7 +70219,9 @@ class CharacterActorSheet extends BaseActorSheet {
       case "race": ctx.groups.origin = "species"; break;
       case "background": ctx.groups.origin = "background"; break;
       case "class": ctx.groups.origin = group.identifier; break;
-      case "subclass": ctx.groups.origin = group.class?.identifier ?? "other"; break;
+      case "subclass":
+        ctx.groups.origin = this.constructor.SEPARATE_SUBCLASS_FEATURES ? "subclass:features" : group.class?.identifier ?? "other";
+        break;
       case "classmod": ctx.groups.origin = group.identifier; break;
     }
 
@@ -72133,6 +72142,8 @@ function escapeHTML(value) {
 
 /** Opt-in compact layout. All rolls and resource edits use the existing sheet actions. */
 class N5eCustomCharacterSheet extends CharacterActorSheet {
+  static SEPARATE_SUBCLASS_FEATURES = true;
+
   static DEFAULT_OPTIONS = {
     classes: ["n5eb-custom-character"]
   };
