@@ -102,6 +102,7 @@
 
 /**
  * @typedef FeatItemSystemData
+ * @property {number|null} bloodlinePointCost       Bloodline points required to acquire a latent ability.
  * @property {number} cover                         Amount of cover this feature affords to its crew on a vehicle.
  * @property {boolean} crewed                       Is this vehicle feature currently crewed?
  * @property {object} enchant

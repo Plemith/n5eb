@@ -31,6 +31,10 @@
     {{!-- Feature Prerequisites --}}
     {{ formField fields.prerequisites.fields.level value=source.prerequisites.level rootId=partId }}
     {{ formField fields.prerequisites.fields.items value=source.prerequisites.items rootId=partId }}
+    {{#if (eq source.type.value "latentAbility")}}
+    {{ formField fields.bloodlinePointCost value=source.bloodlinePointCost
+                 label="N5EB.LatentBloodline.PointCost" localize=true type="number" min=0 step=1 inputmode="numeric" rootId=partId }}
+    {{/if}}
     {{ formField fields.prerequisites.fields.repeatable value=source.prerequisites.repeatable
                  input=inputs.createCheckboxInput rootId=partId }}
 

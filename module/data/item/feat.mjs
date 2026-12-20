@@ -72,6 +72,10 @@ export default class FeatData extends ItemDataModel.mixin(
   /** @inheritDoc */
   static defineSchema() {
     return this.mergeSchema(super.defineSchema(), {
+      bloodlinePointCost: new NumberField({
+        required: true, nullable: true, integer: true, min: 0, initial: null,
+        label: "N5EB.LatentBloodline.PointCost"
+      }),
       cover: new NumberField({ min: 0, max: 1 }),
       crewed: new BooleanField(),
       enchant: new SchemaField({
