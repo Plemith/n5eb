@@ -4,7 +4,11 @@
         <h2>{{ name }}</h2>
         <span class="bloodline-points">{{ localize "N5EB.LatentBloodline.Points" }} <strong>{{ spent }}/{{ max }}</strong></span>
     </header>
-    <div class="bloodline-features">
+    <div class="bloodline-features items-section card">
+        <div class="items-header header bloodline-columns">
+            <h3 class="item-name">{{ localize "N5EB.LatentBloodline.FeatureName" }}</h3>
+            <div class="item-header bloodline-cost">{{ localize "DND5E.Cost" }}</div>
+        </div>
         {{#each items}}
         <div class="pill-lg texture bloodline-feature" data-action="showBloodlineFeature"
              data-item-id="{{ id }}">
