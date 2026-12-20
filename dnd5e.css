@@ -20301,10 +20301,26 @@ document-embed.spells ul li {
   height: 32px;
   color: var(--dnd5e-color-gold);
 }
-.dnd5e2.latent-bloodline-manager .window-content {
+.dnd5e2.latent-bloodline-manager {
+  border: var(--dnd5e-border-gold);
+}
+.dnd5e2.latent-bloodline-manager:not(.minimized)::before {
+  content: var(--dnd5e-item-header-content, none);
+  background: var(--dnd5e-item-header-image) no-repeat top center / cover;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 150px;
+  border-radius: 5px 5px 0 0;
+  opacity: 0.2;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  pointer-events: none;
+}
+.dnd5e2.latent-bloodline-manager:not(.minimized) .window-content {
+  position: relative;
+  background: transparent;
   display: flex;
   flex-direction: column;
-  padding: 8px;
+  padding: 0 12px 8px;
   min-height: 0;
   overflow: hidden;
 }
@@ -20314,6 +20330,9 @@ document-embed.spells ul li {
   flex: 1;
   min-height: 0;
   gap: 8px;
+}
+.dnd5e2.latent-bloodline-manager hr.ampersand {
+  flex: 0 0 20px;
 }
 .dnd5e2.latent-bloodline-manager .bloodline-manager-header {
   display: flex;
