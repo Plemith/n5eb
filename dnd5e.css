@@ -19393,8 +19393,14 @@ document-embed.spells ul li {
   align-items: center;
   gap: 6px;
   width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  justify-content: flex-start;
   text-align: left;
+  text-transform: inherit;
   font: inherit;
+  letter-spacing: inherit;
   color: inherit;
   cursor: pointer;
 }
@@ -19406,17 +19412,8 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab:is([data-tab="spells"], [data-tab="features"]) .items-list > .items-section > .item-list[hidden] {
   display: none;
 }
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="features"] .items-header .item-section-toggle {
-  height: auto;
-  min-height: 0;
-  padding: 0;
-  line-height: inherit;
-}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .items-header > .item-header {
   display: none;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .items-header .item-section-toggle {
-  min-height: 24px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .tab[data-tab="spells"] .items-list > .items-section > .item-list {
   display: grid;
