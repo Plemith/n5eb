@@ -4479,16 +4479,16 @@ preLocalize("spellListTypes");
  * @enum {string}
  */
 DND5E.spellScrollIds = {
-  0: "",
-  1: "",
-  2: "",
-  3: "",
-  4: "",
-  5: "",
-  6: "",
-  7: "",
-  8: "",
-  9: ""
+  0: "Compendium.n5eb.items.Item.GuQ6EC4XZmbixyFh",
+  1: "Compendium.n5eb.items.Item.hJoSys7R14ImfKOs",
+  2: "Compendium.n5eb.items.Item.hJoSys7R14ImfKOs",
+  3: "Compendium.n5eb.items.Item.igyaeUgwn6MjrHcT",
+  4: "Compendium.n5eb.items.Item.igyaeUgwn6MjrHcT",
+  5: "Compendium.n5eb.items.Item.QI4dZ9zreOmCf5JI",
+  6: "Compendium.n5eb.items.Item.QI4dZ9zreOmCf5JI",
+  7: "Compendium.n5eb.items.Item.xfzaOI3uCLLGRkVb",
+  8: "Compendium.n5eb.items.Item.xfzaOI3uCLLGRkVb",
+  9: "Compendium.n5eb.items.Item.lcoAlvrvye5PEZZZ"
 };
 
 /* -------------------------------------------- */
@@ -4500,10 +4500,11 @@ DND5E.spellScrollIds = {
  */
 DND5E.spellScrollValues = {
   0: { dc: 13, bonus: 5 },
-  3: { dc: 15, bonus: 7 },
-  5: { dc: 17, bonus: 9 },
-  7: { dc: 18, bonus: 10 },
-  9: { dc: 19, bonus: 11 }
+  1: { dc: 15, bonus: 7 },
+  3: { dc: 17, bonus: 9 },
+  5: { dc: 19, bonus: 11 },
+  7: { dc: 21, bonus: 13 },
+  9: { dc: 24, bonus: 15 }
 };
 
 /* -------------------------------------------- */

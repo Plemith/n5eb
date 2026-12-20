@@ -1388,11 +1388,14 @@ export default class Item5e extends SystemDocumentMixin(Item) {
       }
     }
 
+    const baseRank = SpellData.resolveRank(spell.system.rank, spell.system.level);
+    const baseLevel = SpellData.levelForRank(baseRank);
     config = foundry.utils.mergeObject({
       explanation: game.user.getFlag("n5eb", "creation.scrollExplanation") ?? "reference",
-      level: spell.system.level,
+      level: baseLevel,
       values
     }, config);
+    config.level = Math.max(baseLevel, SpellData.levelForRank(SpellData.rankForLevel(config.level)));
 
     if ( config.dialog !== false ) {
       const result = await CreateScrollDialog.create(spell, config);
@@ -1402,17 +1405,17 @@ export default class Item5e extends SystemDocumentMixin(Item) {
     }
 
     // Get spell data
-    const itemData = (spell instanceof Item5e) ? spell.toObject() : spell;
+    const itemData = (spell instanceof Item5e) ? spell.toObject() : foundry.utils.deepClone(spell);
     const flags = itemData.flags ??= {};
     if ( Number.isNumeric(config.level) ) {
       flags.n5eb ??= {};
-      const rank = (itemData.type === "spell") ? CONFIG.DND5E.jutsuRankBySpellLevel[config.level] : null;
-      flags.n5eb.scaling = rank && spell.system?.getRankDelta
-        ? spell.system.getRankDelta(rank)
-        : Math.max(0, config.level - spell.system.level);
+      const rankOrder = CONFIG.DND5E.jutsuRankOrder;
+      const rank = SpellData.rankForLevel(config.level);
+      const base = SpellData.rankForLevel(baseLevel);
+      flags.n5eb.scaling = Math.max(0, rankOrder.indexOf(rank) - rankOrder.indexOf(base));
       flags.n5eb.spellLevel = {
         value: config.level,
-        base: spell.system.level
+        base: baseLevel
       };
       itemData.system.level = config.level;
     }
@@ -1431,14 +1434,8 @@ export default class Item5e extends SystemDocumentMixin(Item) {
     let { activities, level, properties, source } = itemData.system;
 
     // Get scroll data
-    let scrollUuid;
-    const id = CONFIG.DND5E.spellScrollIds[level];
-    if ( foundry.data.validators.isValidId(id) ) {
-      scrollUuid = game.packs.get(CONFIG.DND5E.sourcePacks.ITEMS).index.get(id).uuid;
-    } else {
-      scrollUuid = id;
-    }
-    const scrollItem = await fromUuid(scrollUuid);
+    const scrollItem = await this._getJutsuScrollTemplate(level);
+    if ( !scrollItem ) return;
     const scrollData = game.items.fromCompendium(scrollItem);
 
     // Create a composite description from the scroll description and the spell details
@@ -1447,30 +1444,41 @@ export default class Item5e extends SystemDocumentMixin(Item) {
     for ( const level of Array.fromRange(itemData.system.level + 1).reverse() ) {
       const values = CONFIG.DND5E.spellScrollValues[level];
       if ( values ) {
-        config.values.bonus ??= values.bonus;
-        config.values.dc ??= values.dc;
+        if ( !Number.isNumeric(config.values.bonus) ) config.values.bonus = values.bonus;
+        if ( !Number.isNumeric(config.values.dc) ) config.values.dc = values.dc;
         break;
       }
     }
 
     // Apply inferred spell activation, duration, range, and target data to activities
+    activities ??= {};
+    if ( !Object.keys(activities).length ) {
+      const id = staticID("dnd5escrollspell");
+      activities[id] = { _id: id, type: "utility", consumption: { targets: [] } };
+    }
     for ( const activity of Object.values(activities) ) {
       for ( const key of ["activation", "duration", "range", "target"] ) {
         if ( activity[key]?.override !== false ) continue;
         activity[key].override = true;
         foundry.utils.mergeObject(activity[key], itemData.system[key]);
       }
+      activity.consumption ??= {};
+      activity.consumption.targets = (activity.consumption.targets ?? [])
+        .filter(target => (target.type !== "itemUses") || target.target);
       activity.consumption.targets.push({ type: "itemUses", target: "", value: "1" });
+      activity.consumption.spellSlot = false;
       if ( activity.type === "attack" ) {
         activity.attack.flat = true;
-        activity.attack.bonus = values.bonus;
+        activity.attack.bonus = String(config.values.bonus);
       } else if ( activity.type === "save" ) {
         activity.save.dc.calculation = "";
-        activity.save.dc.formula = values.dc;
+        activity.save.dc.formula = String(config.values.dc);
       }
     }
 
-    // Create the spell scroll data
+    // Replace the blank template's activities with the stored jutsu.
+    const templateProperties = scrollData.system.properties ?? [];
+    scrollData.system.activities = {};
     const spellScrollData = foundry.utils.mergeObject(scrollData, {
       name: `${game.i18n.localize("DND5E.SpellScroll")}: ${itemData.name}`,
       effects: itemData.effects ?? [],
@@ -1480,12 +1488,9 @@ export default class Item5e extends SystemDocumentMixin(Item) {
       }
     });
     foundry.utils.mergeObject(spellScrollData, options);
-    spellScrollData.system.properties = [
-      "mgc",
-      ...scrollData.system.properties,
-      ...properties ?? [],
-      ...options.system?.properties ?? []
-    ];
+    spellScrollData.system.properties = Array.from(new Set([
+      "mgc", ...templateProperties, ...properties ?? [], ...options.system?.properties ?? []
+    ]));
 
     /**
      * A hook event that fires after the item data for a scroll is created but before the item is returned.
@@ -1514,11 +1519,14 @@ export default class Item5e extends SystemDocumentMixin(Item) {
 
     const values = {};
 
+    const baseRank = SpellData.resolveRank(spell.system.rank, spell.system.level);
+    const baseLevel = SpellData.levelForRank(baseRank);
     config = foundry.utils.mergeObject({
       explanation: game.user.getFlag("n5eb", "creation.scrollExplanation") ?? "reference",
-      level: spell.system.level,
+      level: baseLevel,
       values
     }, config);
+    config.level = Math.max(baseLevel, SpellData.levelForRank(SpellData.rankForLevel(config.level)));
 
     if ( config.dialog !== false ) {
       const result = await CreateScrollDialog.create(spell, config);
@@ -1538,21 +1546,15 @@ export default class Item5e extends SystemDocumentMixin(Item) {
     if ( Hooks.call("dnd5e.preCreateScrollFromCompendiumSpell", spell, config) === false ) return;
 
     // Get scroll data
-    let scrollUuid;
-    const id = CONFIG.DND5E.spellScrollIds[spell.system.level];
-    if ( foundry.data.validators.isValidId(id) ) {
-      scrollUuid = game.packs.get(CONFIG.DND5E.sourcePacks.ITEMS).index.get(id).uuid;
-    } else {
-      scrollUuid = id;
-    }
-    const scrollItem = await fromUuid(scrollUuid);
+    const scrollItem = await this._getJutsuScrollTemplate(config.level);
+    if ( !scrollItem ) return;
     const scrollData = game.items.fromCompendium(scrollItem);
 
-    for ( const level of Array.fromRange(spell.system.level + 1).reverse() ) {
+    for ( const level of Array.fromRange(config.level + 1).reverse() ) {
       const values = CONFIG.DND5E.spellScrollValues[level];
       if ( values ) {
-        config.values.bonus ??= values.bonus;
-        config.values.dc ??= values.dc;
+        if ( !Number.isNumeric(config.values.bonus) ) config.values.bonus = values.bonus;
+        if ( !Number.isNumeric(config.values.dc) ) config.values.dc = values.dc;
         break;
       }
     }
@@ -1574,11 +1576,12 @@ export default class Item5e extends SystemDocumentMixin(Item) {
       }
     };
 
-    // Create the spell scroll data
+    // Replace blank scroll activities with the linked casting activity.
+    scrollData.system.activities = {};
     const spellScrollData = foundry.utils.mergeObject(scrollData, {
       name: `${game.i18n.localize("DND5E.SpellScroll")}: ${spell.name}`,
       system: {
-        activities: { ...(scrollData.system.activities ?? {}), [activity._id]: activity },
+        activities: { [activity._id]: activity },
         description: {
           value: this._createScrollDescription(scrollItem, spell, `<p>@Embed[${uuid} inline]</p>`, config).trim()
         }
@@ -1600,6 +1603,18 @@ export default class Item5e extends SystemDocumentMixin(Item) {
 
   /* -------------------------------------------- */
 
+  /** Resolve the configured rank's Jutsu Scroll from the system's item pack. */
+  static async _getJutsuScrollTemplate(level) {
+    const id = CONFIG.DND5E.spellScrollIds[level];
+    const uuid = id && (foundry.data.validators.isValidId(id)
+      ? `Compendium.${CONFIG.DND5E.sourcePacks.ITEMS}.Item.${id}` : id);
+    const scroll = uuid ? await fromUuid(uuid) : null;
+    if ( scroll?.type === "consumable" ) return scroll;
+    ui.notifications.error("N5EB.Scroll.TemplateMissing", {
+      format: { rank: CONFIG.DND5E.spellLevels[level] ?? level }
+    });
+  }
+
   /**
    * Create the description for a spell scroll.
    * @param {Item5e} scroll                         Base spell scroll.
@@ -1612,7 +1627,7 @@ export default class Item5e extends SystemDocumentMixin(Item) {
   static _createScrollDescription(scroll, spell, spellDescription, config={}) {
     spellDescription ??= spell.system.description.value;
     const isConc = spell.system.properties[spell instanceof Item5e ? "has" : "includes"]("concentration");
-    const level = spell.system.level;
+    const level = config.level ?? spell.system.level;
     switch ( config.explanation ) {
       case "full":
         // Split the scroll description into an intro paragraph and the remaining details

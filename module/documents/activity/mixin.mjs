@@ -612,7 +612,9 @@ export default function ActivityMixin(Base) {
       else if ( this.isSpell ) {
         config.jutsu ??= {};
         const scaling = config.scaling === false ? 0 : (config.scaling ?? 0);
-        config.jutsu.rank ??= this.item.system.rankForDelta?.(scaling) ?? this.item.system.effectiveRank;
+        const scrollRank = linked?.item.system.type?.value === "scroll"
+          ? CONFIG.DND5E.jutsuRankBySpellLevel[linked.spell?.level] : null;
+        config.jutsu.rank ??= scrollRank ?? this.item.system.rankForDelta?.(scaling) ?? this.item.system.effectiveRank;
         config.scaling ??= this.item.system.getRankDelta(config.jutsu.rank);
       }
 
@@ -689,9 +691,12 @@ export default function ActivityMixin(Base) {
       const levelingFlag = this.item.getFlag("n5eb", "spellLevel");
       if ( levelingFlag ) {
         const rank = CONFIG.DND5E.jutsuRankBySpellLevel[levelingFlag.value];
+        const baseRank = CONFIG.DND5E.jutsuRankBySpellLevel[levelingFlag.base];
+        const ranks = CONFIG.DND5E.jutsuRankOrder;
         usageConfig.scaling = (item.type === "spell") && rank && item.system.getRankDelta
           ? item.system.getRankDelta(rank)
-          : Math.max(0, levelingFlag.value - levelingFlag.base);
+          : rank && baseRank ? Math.max(0, ranks.indexOf(rank) - ranks.indexOf(baseRank))
+            : Math.max(0, levelingFlag.value - levelingFlag.base);
       } else if ( this.isSpell ) {
         usageConfig.jutsu ??= {};
         const rank = usageConfig.jutsu.rank ?? item.system.rankForDelta?.(usageConfig.scaling ?? 0)

@@ -5306,6 +5306,7 @@
 "DND5E.SpellsSearch": "Search jutsu",
 "DND5E.SpellSchool": "Legacy School",
 "DND5E.SpellScroll": "Jutsu Scroll",
+"N5EB.Scroll.TemplateMissing": "The Jutsu Scroll template for {rank} could not be found.",
 "DND5E.SpellSlotExpended": "Expended Legacy Slot",
 "DND5E.SpellSlotN.one": "{n}st legacy slot",
 "DND5E.SpellSlotN.two": "{n}nd legacy slot",

@@ -267,16 +267,16 @@ export const IDS = {
     shield: "Compendium.n5eb.items.Item.sSs3hSzkKBMNBgTs"
   },
   spellScrollIds: {
-    0: "Compendium.n5eb.items.Item.rQ6sO7HDWzqMhSI3",
-    1: "Compendium.n5eb.items.Item.9GSfMg0VOA2b4uFN",
-    2: "Compendium.n5eb.items.Item.XdDp6CKh9qEvPTuS",
-    3: "Compendium.n5eb.items.Item.hqVKZie7x9w3Kqds",
-    4: "Compendium.n5eb.items.Item.DM7hzgL836ZyUFB1",
-    5: "Compendium.n5eb.items.Item.wa1VF8TXHmkrrR35",
-    6: "Compendium.n5eb.items.Item.tI3rWx4bxefNCexS",
-    7: "Compendium.n5eb.items.Item.mtyw4NS1s7j2EJaD",
-    8: "Compendium.n5eb.items.Item.aOrinPg7yuDZEuWr",
-    9: "Compendium.n5eb.items.Item.O4YbkJkLlnsgUszZ"
+    0: "Compendium.n5eb.items.Item.GuQ6EC4XZmbixyFh",
+    1: "Compendium.n5eb.items.Item.hJoSys7R14ImfKOs",
+    2: "Compendium.n5eb.items.Item.hJoSys7R14ImfKOs",
+    3: "Compendium.n5eb.items.Item.igyaeUgwn6MjrHcT",
+    4: "Compendium.n5eb.items.Item.igyaeUgwn6MjrHcT",
+    5: "Compendium.n5eb.items.Item.QI4dZ9zreOmCf5JI",
+    6: "Compendium.n5eb.items.Item.QI4dZ9zreOmCf5JI",
+    7: "Compendium.n5eb.items.Item.xfzaOI3uCLLGRkVb",
+    8: "Compendium.n5eb.items.Item.xfzaOI3uCLLGRkVb",
+    9: "Compendium.n5eb.items.Item.lcoAlvrvye5PEZZZ"
   },
   tools: {
     alchemist: "Compendium.n5eb.items.Item.SztwZhbhZeCqyAes",

@@ -1,4 +1,5 @@
 import Dialog5e from "../api/dialog.mjs";
+import SpellData from "../../data/item/spell.mjs";
 
 const { NumberField, StringField } = foundry.data.fields;
 
@@ -87,6 +88,8 @@ export default class CreateScrollDialog extends Dialog5e {
   async _prepareContentContext(context, options) {
     context.anchor = this.spell instanceof Item ? this.spell.toAnchor().outerHTML : `<span>${this.spell.name}</span>`;
     context.config = this.config;
+    const baseRank = SpellData.resolveRank(this.spell.system.rank, this.spell.system.level);
+    const baseLevel = SpellData.levelForRank(baseRank);
     context.fields = [{
       field: new StringField({
         required: true, blank: false,
@@ -103,10 +106,10 @@ export default class CreateScrollDialog extends Dialog5e {
     }, {
       field: new NumberField({ label: game.i18n.localize("DND5E.SpellLevel") }),
       name: "level",
-      options: Object.entries(CONFIG.DND5E.spellLevels)
-        .map(([value, label]) => ({ value, label }))
-        .filter(l => Number(l.value) >= this.spell.system.level),
-      value: this.config.level ?? this.spell.system.level
+      options: CONFIG.DND5E.jutsuRankOrder
+        .map(rank => ({ value: SpellData.levelForRank(rank), label: CONFIG.DND5E.jutsuRanks[rank].label }))
+        .filter(option => option.value >= baseLevel),
+      value: SpellData.levelForRank(SpellData.rankForLevel(this.config.level ?? baseLevel))
     }];
     context.values = {
       bonus: new NumberField({ label: game.i18n.localize("DND5E.BonusAttack") }),
