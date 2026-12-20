@@ -72213,6 +72213,13 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
   }
 
   /** @override */
+  async _prepareDetailsContext(context, options) {
+    context = await super._prepareDetailsContext(context, options);
+    context.showLatentBloodlineSlot = !this.actor.limited;
+    return context;
+  }
+
+  /** @override */
   async _prepareHeaderContext(context, options) {
     context = await super._prepareHeaderContext(context, options);
     if ( this.actor.limited ) return context;

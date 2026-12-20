@@ -63,6 +63,7 @@
 
             {{!-- Background --}}
             <div class="pills-lg">
+                {{#unless showLatentBloodlineSlot}}
                 {{#with creatureType}}
                 <div class="pill-lg texture type" {{#if reference}}data-reference-tooltip="{{ reference }}"{{/if}}>
                     <div class="gold-icon creature-type {{ class }}" style="background-image: url('{{ icon }}');"></div>
@@ -81,6 +82,7 @@
                     {{/if}}
                 </div>
                 {{/with}}
+                {{/unless}}
                 {{#if species}}
                 <div class="draggable pill-lg texture race item-tooltip" data-action="showDocument"
                      data-item-id="{{ species.id }}" data-uuid="{{ species.uuid }}"
@@ -110,6 +112,25 @@
                 <div class="pill-lg empty roboto-upper" data-action="findItem" data-item-type="race">
                     {{ localize "DND5E.Species.Add" }}
                 </div>
+                {{/if}}
+                {{#if showLatentBloodlineSlot}}
+                {{#if latentBloodline}}
+                <div class="pill-lg texture race latent-bloodline">
+                    {{#if latentBloodline.img}}
+                    <img class="gold-icon" src="{{ latentBloodline.img }}" alt="{{ latentBloodline.name }}">
+                    {{/if}}
+                    <div class="name name-stacked">
+                        <span class="title">{{ latentBloodline.name }}</span>
+                        {{#if latentBloodline.subtitle}}
+                        <span class="subtitle">{{ latentBloodline.subtitle }}</span>
+                        {{/if}}
+                    </div>
+                </div>
+                {{else if actor.isOwner}}
+                <div class="pill-lg empty roboto-upper latent-bloodline" aria-disabled="true">
+                    {{ localize "N5EB.LatentBloodline.Add" }}
+                </div>
+                {{/if}}
                 {{/if}}
                 {{#if background}}
                 <div class="draggable pill-lg texture background item-tooltip" data-action="showDocument"
