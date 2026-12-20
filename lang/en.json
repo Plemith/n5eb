@@ -7188,6 +7188,7 @@
 "N5EB.LatentBloodline.Manage": "Manage Bloodline Features",
 "N5EB.LatentBloodline.Points": "Bloodline Points",
 "N5EB.LatentBloodline.AddFeature": "Add Bloodline Feature",
+"N5EB.LatentBloodline.FeatureName": "Feature Name",
 "N5EB.LatentBloodline.AddFeatureButton": "Add",
 "N5EB.LatentBloodline.SourceMissing": "The original bloodline compendium entry could not be found.",
 "N5EB.LatentBloodline.NoFeatures": "No remaining bloodline features are available.",

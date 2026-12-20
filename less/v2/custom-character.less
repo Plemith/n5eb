@@ -863,6 +863,20 @@
     padding: 8px;
     border-radius: 4px;
     background: var(--dnd5e-background-card);
+    --bloodline-cost-width: 30px;
+
+    .bloodline-columns {
+      flex: 0 0 auto;
+      padding-inline-end: 9px;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .bloodline-cost {
+      flex: 0 0 var(--bloodline-cost-width);
+      text-align: center;
+    }
 
     .pill-lg {
       width: 100%;
@@ -879,11 +893,7 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .bloodline-cost {
-        min-width: 30px;
-        text-align: center;
-        color: var(--dnd5e-color-gold);
-      }
+      .bloodline-cost { color: var(--dnd5e-color-gold); }
     }
   }
 }
