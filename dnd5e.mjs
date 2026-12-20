@@ -69261,6 +69261,9 @@ class CharacterActorSheet extends BaseActorSheet {
   /** Display subclass-granted features in a separate origin category. */
   static SEPARATE_SUBCLASS_FEATURES = false;
 
+  /** Group N5e-specific feature types independently of their advancement origin. */
+  static GROUP_N5E_FEATURE_TYPES = false;
+
   /** @override */
   static DEFAULT_OPTIONS = {
     actions: {
@@ -69762,11 +69765,18 @@ class CharacterActorSheet extends BaseActorSheet {
       ...Object.values(this.actor.classmods ?? {})
         .sort((a, b) => b.system.levels - a.system.levels)
         .map((classmod, i) => {
+          const origin = this.constructor.GROUP_N5E_FEATURE_TYPES ? `classmod:${classmod.id}` : classmod.identifier;
           return {
-            columns, id: classmod.identifier, order: 500 + (i * 100), groups: { origin: classmod.identifier },
+            columns, id: origin, order: 500 + (i * 100), groups: { origin },
             label: game.i18n.format("N5EB.FeaturesClassmod", { classmod: classmod.name })
           };
         }),
+      ...(this.constructor.GROUP_N5E_FEATURE_TYPES ? [
+        { columns, id: "classmod:unassigned", label: "N5EB.FeaturesClassmodUnassigned", order: 999,
+          groups: { origin: "classmod:unassigned" } },
+        { columns, id: "feature:feat", label: "DND5E.Feats", order: 2500, groups: { origin: "feature:feat" } },
+        { columns, id: "feature:latent", label: "N5EB.FeaturesLatent", order: 2600, groups: { origin: "feature:latent" } }
+      ] : []),
       this.actor.system.details.race instanceof Item5e ? {
         columns, id: "species", label: "DND5E.Species.Features", order: 1000, groups: { origin: "species" }
       } : null,
@@ -70225,7 +70235,25 @@ class CharacterActorSheet extends BaseActorSheet {
         ctx.groups.origin = this.constructor.SEPARATE_SUBCLASS_FEATURES
           ? `subclass:${group.id}` : group.class?.identifier ?? "other";
         break;
-      case "classmod": ctx.groups.origin = group.identifier; break;
+      case "classmod":
+        ctx.groups.origin = this.constructor.GROUP_N5E_FEATURE_TYPES ? `classmod:${group.id}` : group.identifier;
+        break;
+    }
+
+    if ( this.constructor.GROUP_N5E_FEATURE_TYPES ) {
+      if ( item.type === "classmod" ) ctx.groups.origin = `classmod:${item.id}`;
+      else if ( item.type === "feat" ) {
+        switch ( item.system.type?.value ) {
+          case "feat": ctx.groups.origin = "feature:feat"; break;
+          case "latentAbility": ctx.groups.origin = "feature:latent"; break;
+          case "classmod": {
+            if ( group?.type === "classmod" ) break;
+            const classmods = this.actor.itemTypes.classmod ?? [];
+            ctx.groups.origin = classmods.length === 1 ? `classmod:${classmods[0].id}` : "classmod:unassigned";
+            break;
+          }
+        }
+      }
     }
 
     ctx.groups.activation = item.system.properties?.has("trait") || !item.system.activities?.size
@@ -72146,6 +72174,7 @@ function escapeHTML(value) {
 /** Opt-in compact layout. All rolls and resource edits use the existing sheet actions. */
 class N5eCustomCharacterSheet extends CharacterActorSheet {
   static SEPARATE_SUBCLASS_FEATURES = true;
+  static GROUP_N5E_FEATURE_TYPES = true;
 
   static DEFAULT_OPTIONS = {
     classes: ["n5eb-custom-character"]
