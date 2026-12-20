@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 2
   description:
     value: >-
-      <p>(You must have <strong>Myōboku Connections</strong>) </p><p>You gain access to the Gerotora Clan feature,
+      <p>(You must have <strong>Latent Myoboku Connections</strong>) </p><p>You gain access to the Gerotora Clan feature,
       having a number of slots equal to half of your Proficiency Bonus.</p>
     chat: ''
   source:

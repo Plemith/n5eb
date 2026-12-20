@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 5
   description:
     value: >-
-      <p>(You must have <strong>Latent Latent Crippling Hazard I</strong>) </p><p>At 15th level, you ignore resistance
+      <p>(You must have <strong>Latent Crippling Hazard I</strong>) </p><p>At 15th level, you ignore resistance
       to the weakened condition, and creatures that are immune instead make their saving throws at advantage.</p>
     chat: ''
   source:

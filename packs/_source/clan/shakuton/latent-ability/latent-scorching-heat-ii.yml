@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have Scorching Heat I) </p><p>Beginning at 11th level, You can spend Scorch Die to reduce a single
+      <p>(You must have Latent Scorching Heat I) </p><p>Beginning at 11th level, You can spend Scorch Die to reduce a single
       creatures saving throw by half the result.</p>
     chat: ''
   source:

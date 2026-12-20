@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have have <em><strong>Latent Ikari Incarnate I</strong></em>) </p><p>At 11th level, your
+      <p>(You must have <em><strong>Latent Ikari Incarnate I</strong></em>) </p><p>At 11th level, your
       <strong>Ikari Dice</strong> maximum is increased to 4 and you may gain <strong>Ikari Dice</strong> from gaining
       ranks of Berserk, as listed on the <strong>Ikari Incarnate</strong> clan feature.</p>
     chat: ''

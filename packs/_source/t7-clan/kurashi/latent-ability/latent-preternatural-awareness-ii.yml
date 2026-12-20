@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p><em>(You must have <strong>Preternatural Awareness I</strong>)</em> Beginning at 15th level, you regain one
+      <p><em>(You must have <strong>Latent Preternatural Awareness I</strong>)</em> Beginning at 15th level, you regain one
       expended use of <em><strong>Latent Preternatural Awareness</strong></em> on a short rest, and gain the 7th level
       benefit of the <em><strong>Preternatural Awareness</strong></em> feature.</p>
     chat: ''

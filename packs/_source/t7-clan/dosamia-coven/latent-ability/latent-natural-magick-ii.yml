@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have <strong>Latent Natural Magick I</strong>)</p><p> Beginning at 11th level, you instead gain a
+      <p>(You must have <strong>Latent Natural Magick</strong>)</p><p> Beginning at 11th level, you instead gain a
       number of magick die equal to your full proficiency bonus per long rest</p>
     chat: ''
   source:

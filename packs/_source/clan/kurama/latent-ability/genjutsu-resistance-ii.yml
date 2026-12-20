@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 2
   description:
     value: >-
-      <p>You must have Latent Genjutsu Resistance I) Beginning at 7th level, when you are subjected to a Genjutsu that
+      <p>You must have Genjutsu Resistance I) Beginning at 7th level, when you are subjected to a Genjutsu that
       would force you to make a Charisma saving throw. You add a bonus +1.</p>
     chat: ''
   source:

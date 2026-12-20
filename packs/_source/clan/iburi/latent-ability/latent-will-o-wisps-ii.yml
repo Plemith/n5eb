@@ -1,5 +1,5 @@
 folder: BRDKeIl1azC9C05T
-name: Latent Will- O-Wisps II
+name: "Latent Will-O-Wisps II"
 type: feat
 _id: 9Awc6jEpNohAeN0R
 img: icons/magic/symbols/triangle-glow-purple.webp
@@ -63,7 +63,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: "Latent Will- O-Wisps I"
+  requirements: "Latent Will-O-Wisps I"
   recharge:
     value: null
     charged: false

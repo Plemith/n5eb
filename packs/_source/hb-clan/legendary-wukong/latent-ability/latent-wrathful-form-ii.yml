@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 4
   description:
     value: >-
-      <p>(You must have have <em><strong>Latent Wrathful Form I</strong></em>) </p><p>Beginning at 11th level, you gain
+      <p>(You must have <em><strong>Latent Wrathful Form I</strong></em>) </p><p>Beginning at 11th level, you gain
       all the abilities of <strong>Wratchful Form</strong> clan feature as if you were 7th level.</p>
     chat: ''
   source:

@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: "Latent Intuitive Investigator"
+  requirements: "Latent Intuitive Investigator I"
   identifier: latent-intuitive-investigator-ii
 effects: []
 sort: 0

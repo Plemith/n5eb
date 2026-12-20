@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 6
   description:
     value: >-
-      <p>(You must have have <em><strong>Latent Wrathful Form II</strong></em>) </p><p>Beginning at 15th level, you can
+      <p>(You must have <em><strong>Latent Wrathful Form II</strong></em>) </p><p>Beginning at 15th level, you can
       enter <strong>Wrathful Form</strong> an additional time per short rest.</p>
     chat: ''
   source:

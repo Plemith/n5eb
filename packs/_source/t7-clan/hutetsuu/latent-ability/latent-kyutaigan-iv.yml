@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have <em><strong>Latent Kyūtaigan III</strong></em> ) </p><p>Beginning at 15th level, while your
+      <p>(You must have <em><strong>Latent Kyutaigan III</strong></em> ) </p><p>Beginning at 15th level, while your
       Kyūtaigan is active, you and creatures within 10 feet of are resistant to the chilled condition.</p>
     chat: ''
   source:

@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 2
   description:
     value: >-
-      <p>(You must have <em><strong>Caustic Cells I</strong></em> ) Your Caustic Cells amount are equal to half your
+      <p>(You must have <em><strong>Latent Caustic Cells I</strong></em> ) Your Caustic Cells amount are equal to half your
       proficiency bonus.</p>
     chat: ''
   source:

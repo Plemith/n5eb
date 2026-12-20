@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have <strong>Latent Black Powder Ammunution</strong>) </p><p>You learn how to replace the Ammunition
+      <p>(You must have <strong>Latent Black Powder Ammunition</strong>) </p><p>You learn how to replace the Ammunition
       weapon property from your Crossbow, Hand weapons with the Black Powder Ammunition weapon property, as with the
       Black Powder Revolver trait.</p>
     chat: ''

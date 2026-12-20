@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p><em>(You must have <strong>Latent Junsugan II</strong>)</em> Beginning at 7th level, you gain a second feature
+      <p><em>(You must have <strong>Latent Junsugan I</strong>)</em> Beginning at 7th level, you gain a second feature
       for your Junsugan that you did not pick at 3rd level that you do not have already. This cannot be changed
       later.</p>
     chat: ''
@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Junsugan I"
   identifier: latent-junsugan-ii
 effects: []
 sort: 0

@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p><em>(You must have <strong>Latent Adaptability III</strong>)</em> Beginning at 11th level, you can use up to
+      <p><em>(You must have <strong>Latent Adaptability II</strong>)</em> Beginning at 11th level, you can use up to
       two of your <strong>Adaptive</strong> abilities per turn</p>
     chat: ''
   source:
@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Adaptability II"
   identifier: latent-adaptability-iii
 effects: []
 sort: 0

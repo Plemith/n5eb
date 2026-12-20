@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: "Latent Enhance Sight I"
+  requirements: "Latent Enhanced Sight I"
   identifier: latent-enhanced-sight-ii
 effects: []
 sort: 0

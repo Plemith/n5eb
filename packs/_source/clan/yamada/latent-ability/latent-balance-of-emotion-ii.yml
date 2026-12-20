@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have Latent Balance of Emotions I) </p><p>Your Balance Die become d6, and starting at 18th level, you
+      <p>(You must have Latent Balance of Emotion I) </p><p>Your Balance Die become d6, and starting at 18th level, you
       may use 2 effects a turn</p>
     chat: ''
   source:

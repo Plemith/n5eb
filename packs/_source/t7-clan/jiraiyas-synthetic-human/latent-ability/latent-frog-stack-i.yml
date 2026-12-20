@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 4
   description:
     value: >-
-      <p>(You must have <strong>Myōboku Connections</strong>) </p><p>While you are within 30ft of a Toad that you
+      <p>(You must have <strong>Latent Myoboku Connections</strong>) </p><p>While you are within 30ft of a Toad that you
       summoned, you gain a +1 to Ability Checks, Skill Checks, Saving Throws and Attack Rolls, AC and Save DC.</p>
     chat: ''
   source:

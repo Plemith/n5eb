@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have <em><strong>B-Rank Hijutsu</strong></em>) </p><p>You gain the ability to learn A-Rank Legendary
+      <p>(You must have <em><strong>B-Rank</strong></em>) </p><p>You gain the ability to learn A-Rank Legendary
       Wukong Hujutsu</p>
     chat: ''
   source:

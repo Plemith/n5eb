@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have <em><strong>Latent Optimal Matchuo I</strong></em>)</p><p> Beginning at 7th level, when you
+      <p>(You must have <em><strong>Latent Optimal Matchup I</strong></em>)</p><p> Beginning at 7th level, when you
       suceed your Survival check, you learn their Adversary Role, and add an additional damage dice to your Morningstar
       attacks, up to twice per turn. For one minute.</p>
     chat: ''

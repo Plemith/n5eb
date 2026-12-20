@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p><em>(You must have <strong>Latent Zanpakutō I</strong>)</em> Starting at 7th level, you gain the Shikai feature
+      <p><em>(You must have <strong>Latent Zanpakuto</strong>)</em> Starting at 7th level, you gain the Shikai feature
       at base level, instead gaining 3 Shikai Points</p>
     chat: ''
   source:

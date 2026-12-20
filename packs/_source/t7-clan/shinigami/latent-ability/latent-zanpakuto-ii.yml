@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p><em>(You must have <strong>Latent Zanpakuto I</strong>)</em> Weapon attacks you make with your Zanpakuto can
+      <p><em>(You must have <strong>Latent Zanpakuto</strong>)</em> Weapon attacks you make with your Zanpakuto can
       use Intelligence in place of Strength or Dexterity for attack and damage rolls.</p>
     chat: ''
   source:

@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have 1s and 0s Latent I) </p><p>Beginning at 3rd level, you have advantage on checks made with the
+      <p>(You must have Latent 1s and 0s I) </p><p>Beginning at 3rd level, you have advantage on checks made with the
       kit you selected with Latent 1s and 0s I and cannot make checks with this kit with any penalties. Additionally,
       you spend 5 chakra to grant yourself another use of this kit, even if you have run out of uses.</p>
     chat: ''

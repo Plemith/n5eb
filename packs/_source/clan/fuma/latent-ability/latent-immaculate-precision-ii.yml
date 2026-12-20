@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 2
   description:
     value: >-
-      <p>(You must have Latent Immaculate Precision II)</p><p>You may select a second weapon, that you did not select
+      <p>(You must have Latent Immaculate Precision I)</p><p>You may select a second weapon, that you did not select
       with your Latent Immaculate Precision I feature.</p>
     chat: ''
   source:
@@ -62,7 +62,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Immaculate Precision I"
   recharge:
     value: null
     charged: false

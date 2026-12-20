@@ -6,7 +6,7 @@ img: icons/magic/symbols/triangle-glow-purple.webp
 system:
   bloodlinePointCost: 4
   description:
-    value: <p>(You must have Latent Food Insolation I) </p><p>You can spend your calories in this way, as a Bonus Action</p>
+    value: <p>(You must have Latent Food Insulation I) </p><p>You can spend your calories in this way, as a Bonus Action</p>
     chat: ''
   source:
     custom: ''
@@ -60,7 +60,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Food Insulation I"
   recharge:
     value: null
     charged: false

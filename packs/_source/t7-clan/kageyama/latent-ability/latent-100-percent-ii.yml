@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 5
   description:
     value: >-
-      <p><em>(You must have <strong>Latent 100 Percent II</strong>)</em> </p><p>Your prowess over your emotions has
+      <p><em>(You must have <strong>Latent 100 Percent I</strong>)</em> </p><p>Your prowess over your emotions has
       grown to give additional benefits. Beginning at 18th level, when you enter your 100% explosion you gain the last 3
       bullet points from the <em><strong>100 Percent</strong></em> feature.</p>
     chat: ''
@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent 100 Percent I"
   identifier: latent-100-percent-ii
 effects: []
 sort: 0

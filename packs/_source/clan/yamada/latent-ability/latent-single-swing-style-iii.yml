@@ -1,5 +1,5 @@
 folder: bV5iTbIRpMj54EL3
-name: Latent Single- Swing Style III
+name: "Latent Single-Swing Style III"
 type: feat
 _id: c32d22WdIinLkOVc
 img: icons/magic/symbols/triangle-glow-purple.webp
@@ -63,7 +63,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: "Latent Single- Swing Style II"
+  requirements: "Latent Single-Swing Style II"
   recharge:
     value: null
     charged: false

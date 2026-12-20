@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 2
   description:
     value: >-
-      <p>(You must have Latent Genjutsu Resistance I) </p><p>Beginning at 7th level, when you are subjected to a
+      <p>(You must have Genjutsu Resistance I) </p><p>Beginning at 7th level, when you are subjected to a
       Genjutsu that would force you to make a Wisdom saving throw. You add a bonus +1.</p>
     chat: ''
   source:

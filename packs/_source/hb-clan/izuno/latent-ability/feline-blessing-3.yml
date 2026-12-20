@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 5
   description:
     value: >-
-      <p>(Requires Felines Blessing 2) </p><p>Your claw attacks become 1d8 and gain the critical trait, you have 5 ft.
+      <p>(Requires Feline Blessing 2) </p><p>Your claw attacks become 1d8 and gain the critical trait, you have 5 ft.
       of blindsight if you are not deafened</p>
     chat: ''
   source:

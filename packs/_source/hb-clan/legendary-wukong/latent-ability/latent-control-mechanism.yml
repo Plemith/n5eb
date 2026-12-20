@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 2
   description:
     value: >-
-      <p>(You must have have <em><strong>Latent Vast Fury</strong></em>) </p><p>You gain full access to the
+      <p>(You must have <em><strong>Latent Vast Fury</strong></em>) </p><p>You gain full access to the
       <strong>Control Mechanism</strong> clan feature, following the same usual rules with the exception that you
       instead only gain +2 Temporary Hit Points for each rank of Berserk you clear.</p>
     chat: ''

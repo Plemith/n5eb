@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have <strong>Myōboku Connections</strong>) </p><p>Once per Full Rest, you might summon a Toad from
+      <p>(You must have <strong>Latent Myoboku Connections</strong>) </p><p>Once per Full Rest, you might summon a Toad from
       any Role, ignoring the original limitations of their tribe.</p>
     chat: ''
   source:

@@ -1,5 +1,5 @@
 folder: 4xu6lP7MSRPuccF2
-name: Latent Beaslike Appearance III
+name: "Latent Beastlike Appearance III"
 type: feat
 _id: N1NKozDo8UemdM2L
 img: icons/magic/symbols/triangle-glow-purple.webp
@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: "Latent Beaslike Appearance II"
+  requirements: "Latent Beastlike Appearance II"
   identifier: latent-beaslike-appearance-iii
 effects: []
 sort: 0

@@ -7,8 +7,8 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>Beginning at 7th level, you gain the 3rd level benefits of the <strong>Soul Combatant</strong> clan feature,
-      but creatures suffer no additional effects from failing their saving throw by 5 or more.</p>
+      <p>(You must have <strong>Latent Soul Combatant I</strong>) Beginning at 11th level, you gain the 7th level
+      benefits of the <strong>Soul Combatant</strong> clan feature.</p>
     chat: ''
   source:
     custom: ''
@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Soul Combatant I"
   identifier: latent-soul-combatant-ii
 effects: []
 sort: 0

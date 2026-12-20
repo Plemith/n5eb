@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 5
   description:
     value: >-
-      <p>(You must have Latent Bright Unrivaled, Perfect Idol II ) Beginning at 15th level, you may now inflict
+      <p>(You must have Latent Bright, Unrivaled, Perfect Idol II ) Beginning at 15th level, you may now inflict
       Overcharmed on creatures any number of times per rest.</p>
     chat: ''
   source:

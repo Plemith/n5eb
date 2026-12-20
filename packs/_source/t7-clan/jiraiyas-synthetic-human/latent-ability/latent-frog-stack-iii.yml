@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 4
   description:
     value: >-
-      <p>(You must have <strong>Frog Stack II</strong>) </p><p>When you reach 18th level, Increase the range to 120ft,
+      <p>(You must have <strong>Latent Frog Stack II</strong>) </p><p>When you reach 18th level, Increase the range to 120ft,
       and the bonus to a +3.</p>
     chat: ''
   source:

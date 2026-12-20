@@ -78,7 +78,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: "Latent Sound I"
+  requirements: "Latent Sound Release I"
   identifier: latent-sound-release-ii
 effects: []
 sort: 0

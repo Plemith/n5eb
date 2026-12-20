@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 5
   description:
     value: >-
-      <p>(You must have Master of Shadows I1) </p><p>Beginning at 18th level, the bonus to restrain a creature in bright
+      <p>(You must have Latent Master of Shadows I) </p><p>Beginning at 18th level, the bonus to restrain a creature in bright
       light, increases by +1.</p>
     chat: ''
   source:

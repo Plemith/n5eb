@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 5
   description:
     value: >-
-      <p><em>(You must have <strong>Latent Self-Made Legend</strong>)</em> Beginning at 1st level, you gain the
+      <p><em>(You must have <strong>Latent Self-Made Legend I</strong>)</em> Beginning at 1st level, you gain the
       <strong>Revelation Feature</strong> of the Tojo Clan. You instead begin with 2 RP, and gain 2 RP for every level
       you possess after 1st level.</p>
     chat: ''
@@ -75,7 +75,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Self-Made Legend I"
   identifier: latent-revelation
 effects: []
 sort: 0

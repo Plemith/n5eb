@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have <em><strong>Latent Star Chakra II</strong></em> ) Beginning at 15th level, once per turn, when
+      <p>(You must have <em><strong>Latent Sound Release II</strong></em> ) Beginning at 15th level, once per turn, when
       you would deal force damage, you inflict 1 rank of concussed</p>
     chat: ''
   source:
@@ -74,7 +74,7 @@ system:
   prerequisites:
     level: null
   properties: []
-  requirements: ''
+  requirements: "Latent Sound Release II"
   identifier: latent-sound-release-iii
 effects: []
 sort: 0

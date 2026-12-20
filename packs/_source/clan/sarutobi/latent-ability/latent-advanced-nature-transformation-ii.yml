@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 3
   description:
     value: >-
-      <p>(You must have Latent Advanced Nature Transformation II) </p><p>Beginning at 11th level, Select a second nature
+      <p>(You must have Latent Advanced Nature Transformation I) </p><p>Beginning at 11th level, Select a second nature
       release keyword that you already have access to, this nature release and the previously chosen nature release
       deals a bonus +4 to damage once per casting.</p>
     chat: ''
@@ -63,7 +63,7 @@ system:
     value: latentAbility
     subtype: ''
     nestedsubtype: ''
-  requirements: ''
+  requirements: "Latent Advanced Nature Transformation I"
   recharge:
     value: null
     charged: false

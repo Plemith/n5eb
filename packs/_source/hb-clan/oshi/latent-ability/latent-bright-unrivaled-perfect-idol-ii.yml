@@ -7,7 +7,7 @@ system:
   bloodlinePointCost: 5
   description:
     value: >-
-      <p>(You must have Latent Bright Unrivaled, Perfect Idol I ) </p><p>Beginning at 11th level, twice per rest when a
+      <p>(You must have Latent Bright, Unrivaled, Perfect Idol I ) </p><p>Beginning at 11th level, twice per rest when a
       creature would receive a sixth rank of the Charmed condition from you while suffering from ranks only inflicted by
       you, they become Overcharmed.</p>
     chat: ''
