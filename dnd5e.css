@@ -14157,6 +14157,9 @@ body.detached .activity.sheet {
 .dnd5e2.compendium-browser nav.tabs {
   top: 64px;
 }
+.dnd5e2.compendium-browser nav.tabs:not(:has(> .item)) {
+  display: none;
+}
 .dnd5e2.compendium-browser nav.tabs > .item {
   --icon-size: 20px;
   height: 44px;
