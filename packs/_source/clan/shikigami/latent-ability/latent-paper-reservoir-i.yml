@@ -4,6 +4,7 @@ type: feat
 _id: 1G9ZeqKUp11dnWCV
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>Beginning at 11th level, you may reduce the cost of jutsu with the Chakra Seal component (CS), by 1.</p>
     chat: ''

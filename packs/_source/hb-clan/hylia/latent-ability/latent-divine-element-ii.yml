@@ -4,6 +4,7 @@ type: feat
 _id: XYjKvkUS9omEbvuM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p><em>(You must have <strong>Latent Divine Element I</strong>)</em> </p><p>Beginning at 18th level, you reduce

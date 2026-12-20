@@ -4,6 +4,7 @@ type: feat
 _id: pZpEnVL0jbEzmoLJ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have Latent Raw Chakra I) </p><p>Beginning at 11th level, you gain 2 additional Raw chakra dice</p>
     chat: ''

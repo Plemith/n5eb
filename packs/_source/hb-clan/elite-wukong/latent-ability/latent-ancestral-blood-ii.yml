@@ -4,6 +4,7 @@ type: feat
 _id: ZJasUp7nLhSoYBR9
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Ancestral Blood I</strong>)</em></p><p> Beginning at 7th level, when you make

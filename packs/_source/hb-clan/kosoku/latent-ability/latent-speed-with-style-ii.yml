@@ -4,6 +4,7 @@ type: feat
 _id: xiLhpwU5hSbyDXB2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Speed with Style I</strong>)</em></p><p> At 11th level, increase your

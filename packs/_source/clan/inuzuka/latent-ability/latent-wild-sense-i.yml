@@ -4,6 +4,7 @@ type: feat
 _id: qhOIKVZfmpoObf8q
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, you have learned to imitate a Nin-Dogs sensory abilities. You can use Intelligence for

@@ -4,6 +4,7 @@ type: feat
 _id: E1tyBEadYT8NC6mI
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Starting at 3rd level, you gain an inferior version of the Fire Fist Stance. This stance makes your Unarmed

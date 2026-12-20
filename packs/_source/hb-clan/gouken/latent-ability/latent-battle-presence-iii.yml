@@ -4,6 +4,7 @@ type: feat
 _id: O3nVivHIeAEGtkZb
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have Latent Battle Presence II)</p><p> At 11th level, your Ki Die becomes a D8.</p>
     chat: ''

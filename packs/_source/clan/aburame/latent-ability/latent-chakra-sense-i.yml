@@ -4,6 +4,7 @@ type: feat
 _id: 9R3639RAQHEb18YH
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, by spending 1 minute, you can sense creatures that can utilize chakra within 500 feet

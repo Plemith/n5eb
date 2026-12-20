@@ -4,6 +4,7 @@ type: feat
 _id: vg99fG8R8KLnm7mO
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>(You must have Latent Coordinate I) </p><p>Your coordinate bonus now also applied to saving throws.</p>
     chat: ''

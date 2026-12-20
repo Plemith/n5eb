@@ -4,6 +4,7 @@ type: feat
 _id: x6uAy71uGi7vV1BX
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Master of Shadows I1) </p><p>Beginning at 18th level, the bonus to restrain a creature in bright

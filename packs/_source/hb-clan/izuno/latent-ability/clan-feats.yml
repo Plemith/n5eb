@@ -4,6 +4,7 @@ type: feat
 _id: vw6LZN7DjYXRLnbh
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Izuno Clan as a Prerequisite</p>
     chat: ''

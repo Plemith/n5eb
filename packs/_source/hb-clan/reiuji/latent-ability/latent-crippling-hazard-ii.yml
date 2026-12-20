@@ -4,6 +4,7 @@ type: feat
 _id: KbSzeLeZ4gl2g7TD
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <strong>Latent Latent Crippling Hazard I</strong>) </p><p>At 15th level, you ignore resistance

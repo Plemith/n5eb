@@ -4,6 +4,7 @@ type: feat
 _id: KMF5adFeZcLuMbUZ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Go with the Flow I) </p><p>Beginning at 1st level, you reduce falling damage by half as

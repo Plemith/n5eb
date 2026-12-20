@@ -4,6 +4,7 @@ type: feat
 _id: lpMAYAXmbsSpFtO5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Energy Overflow II) </p><p>Beginning at 18th level, your Energy Die becomes a d8. When

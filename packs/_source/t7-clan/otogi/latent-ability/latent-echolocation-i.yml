@@ -4,6 +4,7 @@ type: feat
 _id: 41mrpM4s7Gj45Znu
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 1st level, you have 30 feet of blindsight while out of combat and half of that, while in combat,

@@ -4,6 +4,7 @@ type: feat
 _id: khPfLROWVx7xpc1U
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>You learn how to craft Black Powder Ammunition stacks using 2 charges of the Weaponsmith Kit over the course of

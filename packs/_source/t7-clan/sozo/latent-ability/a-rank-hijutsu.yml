@@ -4,6 +4,7 @@ type: feat
 _id: MxAn5vupr5M5fu6E
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have <strong>B-Rank Hijutsu</strong>) You gain the ability to learn A-Rank Sōzō Hijutsu</p>
     chat: ''

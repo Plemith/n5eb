@@ -4,6 +4,7 @@ type: feat
 _id: lsjiHA8EobueN3AO
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Designated Existence) </p><p>You gain the ability to learn Clan Feats, with Synthetic

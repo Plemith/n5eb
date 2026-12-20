@@ -4,6 +4,7 @@ type: feat
 _id: lUs0lmcaDSwrnA3j
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 15th level, as an action, you can spend convert 6 calories to end either the Shocked or Chilled

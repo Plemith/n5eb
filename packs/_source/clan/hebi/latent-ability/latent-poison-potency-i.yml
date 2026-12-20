@@ -4,6 +4,7 @@ type: feat
 _id: aYoEFFO20Qu24kL8
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, twice per long rest, as a bonus action, you can coat your weapon in a viper's venom.

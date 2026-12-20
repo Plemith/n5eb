@@ -4,6 +4,7 @@ type: feat
 _id: bUXn8tHN9Z3x0FER
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: <p>Beginning at 1st level, your high jump height is increased to 10 + your Dexterity Ability Score.</p>
     chat: ''

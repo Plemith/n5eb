@@ -4,6 +4,7 @@ type: feat
 _id: dlRvVjO2gyKvrqlm
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>(You must have Latent Supernatural Speed II) </p><p>Beginning at 11th level you gain a +5 bonus to your

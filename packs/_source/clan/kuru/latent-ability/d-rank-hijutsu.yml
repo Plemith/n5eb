@@ -4,6 +4,7 @@ type: feat
 _id: k23tNcEVIE8eglpt
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>(You must have Latent Yin Chakra Adept I) </p><p>You gain the ability to learn D-Rank Kuru Clan Hijutsu</p>
     chat: ''

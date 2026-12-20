@@ -4,6 +4,7 @@ type: feat
 _id: jubTatKT2kpoB3pf
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Designated Existence) </p><p>You gain the ability to learn D-Rank Synthetic Human

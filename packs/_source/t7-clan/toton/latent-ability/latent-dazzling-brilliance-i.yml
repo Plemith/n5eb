@@ -4,6 +4,7 @@ type: feat
 _id: YWMx4EysG33Dvd92
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>When you affect an allied creature, other than yourself, with a Toton clan hijutsu, the creature gains

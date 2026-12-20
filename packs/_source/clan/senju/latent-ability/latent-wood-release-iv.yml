@@ -4,6 +4,7 @@ type: feat
 _id: m0AQll8DgIedxcsZ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Wood Release III) </p><p>Beginning at 18th level, once per turn, when you would deal

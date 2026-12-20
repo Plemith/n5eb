@@ -4,6 +4,7 @@ type: feat
 _id: gZqZT1NUmyiZGVgf
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>At 3rd level,You roll an addtional 1d4 when rolling Perception, Investigation and Survival checks that uses

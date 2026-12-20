@@ -4,6 +4,7 @@ type: feat
 _id: tez48PSVzgagDgaD
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Chosen Journey I</strong>)</em></p><p> Beginning at 7th level, the downtime

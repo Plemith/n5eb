@@ -4,6 +4,7 @@ type: feat
 _id: MFATO18dpzpnr7nU
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Heated Fight I</strong>)</em> At 7th level, increase your <strong>Ex

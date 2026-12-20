@@ -4,6 +4,7 @@ type: feat
 _id: X7M4Jp4fQgxx53UL
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Cloud Release III</strong>)</em> Beginning at 18th level, you can use the

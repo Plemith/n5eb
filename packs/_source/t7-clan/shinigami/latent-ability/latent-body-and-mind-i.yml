@@ -4,6 +4,7 @@ type: feat
 _id: 9J4XnZ69VKG2mGUJ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Zanpakuto I</strong>)</em> Starting at 3rd level, level, you've adopted your

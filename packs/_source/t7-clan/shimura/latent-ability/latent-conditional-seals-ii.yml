@@ -4,6 +4,7 @@ type: feat
 _id: Cgyazf041kDf7fFU
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <em><strong>Latent Conditional Seals I</strong></em>) Beginning at 18th level, when you cast a

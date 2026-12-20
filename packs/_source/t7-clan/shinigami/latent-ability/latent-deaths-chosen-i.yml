@@ -4,6 +4,7 @@ type: feat
 _id: s6sQq42yfyM1bL2k
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>Starting at 11th level, you gain the 11th level benefit of the Death's Chosen feature.</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: m2nN3mr1uSmqkyir
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Kuzo Clan Hijutsu.</p>
     chat: ''

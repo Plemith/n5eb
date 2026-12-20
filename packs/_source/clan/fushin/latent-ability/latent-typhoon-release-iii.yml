@@ -4,6 +4,7 @@ type: feat
 _id: w0XtFkoU8TWsLFN1
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Typhoon Release II) </p><p>Beginning at 7th level, you develop the variation of Wind

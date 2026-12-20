@@ -4,6 +4,7 @@ type: feat
 _id: jqtS6BJEMC3VhejX
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, reduce the cost of jutsu with the Lightning Release keyword of D-Rank or higher, by 1.

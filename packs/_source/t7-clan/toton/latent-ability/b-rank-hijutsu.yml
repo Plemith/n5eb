@@ -4,6 +4,7 @@ type: feat
 _id: qYky2sVqmfsvXW09
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have <strong>C-Rank Hijutsu</strong>) You gain the ability to learn B-Rank Toton Clan Hijutsu</p>
     chat: ''

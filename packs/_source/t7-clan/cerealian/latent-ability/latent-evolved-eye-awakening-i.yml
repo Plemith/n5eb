@@ -4,6 +4,7 @@ type: feat
 _id: e9nb9iMgjcotGAhl
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, you can activate your <strong>Evolved Eye</strong> for 1 minute by spending 5 chakra as

@@ -4,6 +4,7 @@ type: feat
 _id: SZi0oSbG36F3mgGD
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em><strong>(You must have Latent Burning Flame II) </strong></em></p><p>Starting at 18th level, You may now

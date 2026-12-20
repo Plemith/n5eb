@@ -4,6 +4,7 @@ type: feat
 _id: zrt6uqrdogT6IpS4
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Beginning at 1st level, you can understand and communicate in "Cat Speech" and gain proficiency in Acrobatics

@@ -4,6 +4,7 @@ type: feat
 _id: xZjzYykvyuQCi15r
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>You gain the <strong>Demonic Stomach</strong> Downside of the Demon clan, but due to the demon blood within you

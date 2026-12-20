@@ -4,6 +4,7 @@ type: feat
 _id: UQ8BnnuPf8vR1AQ3
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have B-Rank Hijutsu) </p><p>You gain the ability to learn A-Rank Kashu Clan Hijutsu.</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: iKovVNpOG0bbUzHN
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Star Chakra II</strong></em> ) Beginning at 15th level, once per turn, when

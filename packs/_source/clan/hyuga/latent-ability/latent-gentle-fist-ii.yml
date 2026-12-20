@@ -4,6 +4,7 @@ type: feat
 _id: XUErxMi6AQV5fyVw
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>You must have Latent Gentle Fist I) </p><p>When a creature you deal chakra too with your unarmed attacks has 0

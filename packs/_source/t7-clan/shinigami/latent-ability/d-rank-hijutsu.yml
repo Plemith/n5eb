@@ -4,6 +4,7 @@ type: feat
 _id: hXlmVRdJvW5WxRFY
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Shinigami Hijutsu.</p>
     chat: ''

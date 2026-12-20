@@ -4,6 +4,7 @@ type: feat
 _id: 5z9NJiMEgLHD61x5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>Starting at 1st level, you gain the Claymore weapon. Your Claymore is unbreakable.</p>
     chat: ''

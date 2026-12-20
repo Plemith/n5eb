@@ -4,6 +4,7 @@ type: feat
 _id: t5sVGsdj2AD6L7ZO
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Beginning at 15th level, you may spend 5 <strong>Vice Points</strong> to cast one Silverhand Hijutsu as a full

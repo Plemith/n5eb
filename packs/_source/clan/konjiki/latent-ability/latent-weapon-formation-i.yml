@@ -4,6 +4,7 @@ type: feat
 _id: Fa8ZdlPLVCNBl7wO
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>Beginning at 1st level, choose between Bludgeoning, Piercing, or Slashing damage. Your Konjiki Hijutsu deal

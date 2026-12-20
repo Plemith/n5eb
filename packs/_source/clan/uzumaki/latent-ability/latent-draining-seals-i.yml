@@ -4,6 +4,7 @@ type: feat
 _id: D1xV5CWqJnTmbN1o
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, when a creature fails a saving throw against a Ninjutsu with the Fuinjutsu keyword,

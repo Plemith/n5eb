@@ -4,6 +4,7 @@ type: feat
 _id: nGdFOMGK7kzaU72g
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><span style="font-family:Lexend,sans-serif">Beginning at 7th level, once per round when you make a melee attack

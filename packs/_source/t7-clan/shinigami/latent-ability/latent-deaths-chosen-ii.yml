@@ -4,6 +4,7 @@ type: feat
 _id: NrHLt84BsPAUNQeM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p><em>(You must have <strong>Latent Death's Chosen I</strong>)</em> Beginning at 18th Level, you gain the full

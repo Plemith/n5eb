@@ -4,6 +4,7 @@ type: feat
 _id: hokv4ALjoJPudP4q
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, each time you would take damage that is not self-inflicted or cast a jutsu with the

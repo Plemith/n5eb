@@ -4,6 +4,7 @@ type: feat
 _id: g6Clfj6ka9yniIlN
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have have <em><strong>Latent Wrathful Form I</strong></em>) </p><p>Beginning at 11th level, you gain

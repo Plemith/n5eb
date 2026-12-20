@@ -4,6 +4,7 @@ type: feat
 _id: 1KxYeqcv0s5ESrB5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Beginning at 11th level, you gain the Sharpened Edge feature from the Yamada clan. This feature can only make

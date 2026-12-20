@@ -4,6 +4,7 @@ type: feat
 _id: QxPSkTX9i4t2SyNM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: <p>(You must have Latent Dragon's Rage IV) </p><p>Beginning at 15th level, your bonus to AC increases to +2.</p>
     chat: ''

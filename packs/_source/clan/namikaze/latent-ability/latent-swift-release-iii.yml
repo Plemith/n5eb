@@ -4,6 +4,7 @@ type: feat
 _id: ow8LXxeY0hLiXsMv
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Swift Release I) </p><p>Beginning at 7th level, select one between Wind Release or

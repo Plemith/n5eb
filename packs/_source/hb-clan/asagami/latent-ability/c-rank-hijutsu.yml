@@ -4,6 +4,7 @@ type: feat
 _id: boFpXIazEZoocb5E
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <strong>D-Rank Hijutsu</strong>) </p><p>You gain the ability to learn C-Rank Asagami Clan

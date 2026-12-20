@@ -4,6 +4,7 @@ type: feat
 _id: 6vZeUVKaL2PBtDPR
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Starting at 7th level, you gain some insight into the weave of Magick. You gain a number of Magick die equal to

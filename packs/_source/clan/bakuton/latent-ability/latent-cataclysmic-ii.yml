@@ -4,6 +4,7 @@ type: feat
 _id: 4Pgycv6bq7ZMWCTH
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Cataclysmic I) </p><p>Beginning at 11th level, you can deal triple damage to structures,

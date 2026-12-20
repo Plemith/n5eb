@@ -4,6 +4,7 @@ type: feat
 _id: wgbLqKDih0DE7hrM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Alternate Fates II</strong>) At 11th level, you gain access to the <strong>Piece of

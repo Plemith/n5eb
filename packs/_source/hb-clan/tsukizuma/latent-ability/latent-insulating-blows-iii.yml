@@ -4,6 +4,7 @@ type: feat
 _id: atsB2coqtcJhmzuy
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Starting at 15th level, When you land a Critical Hit against an <em>Ionised</em> Creature, they gain 1 Rank of

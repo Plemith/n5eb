@@ -4,6 +4,7 @@ type: feat
 _id: 7AiT5doNbARHtQCu
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 7
   description:
     value: <p>You gain the ability to learn Clan Feats, with Sarutobi Clan as a Prerequisite</p>
     chat: ''

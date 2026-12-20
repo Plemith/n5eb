@@ -4,6 +4,7 @@ type: feat
 _id: qSK5N5YTByigT5nK
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Apitherapy I</strong></em>) </p><p>Beginning at 7th level, you may use the

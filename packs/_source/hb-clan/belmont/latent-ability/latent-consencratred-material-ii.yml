@@ -4,6 +4,7 @@ type: feat
 _id: ZBSrRwjnu5LcL15x
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Latent Consencrated Material I</strong></em>) Beginning at 15th level, you can coat

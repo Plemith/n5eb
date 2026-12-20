@@ -4,6 +4,7 @@ type: feat
 _id: LiUDmiamxl5nBiTp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th level, you ignore the ability score requirements for learning and casting <strong>Mental

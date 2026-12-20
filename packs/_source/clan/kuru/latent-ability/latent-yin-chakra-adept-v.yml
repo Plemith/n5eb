@@ -4,6 +4,7 @@ type: feat
 _id: yeyNlNcbjaCtnKLb
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Yin Chakra Adept IV) </p><p>Beginning at 15th level, you begin to become able to enhance

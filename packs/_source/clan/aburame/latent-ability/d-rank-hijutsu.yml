@@ -4,6 +4,7 @@ type: feat
 _id: gs2Z3q6IOMteYHi5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Aburame Clan Hijutsu</p>
     chat: ''

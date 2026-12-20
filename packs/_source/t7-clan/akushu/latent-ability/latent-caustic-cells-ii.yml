@@ -4,6 +4,7 @@ type: feat
 _id: SiqziN8YIdcGBgZs
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Caustic Cells I</strong></em> ) Your Caustic Cells amount are equal to half your

@@ -4,6 +4,7 @@ type: feat
 _id: fBbMZSPyopuYr6Kz
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>At 8th level, choose one Gouken Hijutsu that you know and can cast, that Jutsu becomes your Specialist

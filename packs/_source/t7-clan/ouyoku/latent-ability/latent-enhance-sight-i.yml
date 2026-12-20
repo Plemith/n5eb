@@ -4,6 +4,7 @@ type: feat
 _id: MRt40XCGPav5tBI7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>Beginning at 3rd level, select one of the manifestations of the <em><strong>Enhanced Sight</strong></em> Clan

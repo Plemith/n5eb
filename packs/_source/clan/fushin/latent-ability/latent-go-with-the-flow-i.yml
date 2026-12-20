@@ -4,6 +4,7 @@ type: feat
 _id: ME42YnLddUF3B3Hu
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>Beginning at 1st level, when you cast a Ninjutsu with the Wind Release keyword, you ignore half cover.</p>
     chat: ''

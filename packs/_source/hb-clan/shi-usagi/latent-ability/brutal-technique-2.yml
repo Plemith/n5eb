@@ -4,6 +4,7 @@ type: feat
 _id: QaXO8CNiLjQP2tDV
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(Requires Brutal Technique 1)</p><p> At level 11, you can choose the other brutal technique, using it as

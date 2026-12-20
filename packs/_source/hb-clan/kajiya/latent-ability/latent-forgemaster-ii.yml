@@ -4,6 +4,7 @@ type: feat
 _id: H5dCaNFmTaGctPDQ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Forgemaster I)<br />Beginning at 7th level, you gain proficiency in the Kit not chosen by

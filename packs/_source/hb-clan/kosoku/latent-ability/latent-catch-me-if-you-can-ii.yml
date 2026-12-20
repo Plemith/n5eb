@@ -4,6 +4,7 @@ type: feat
 _id: XCycM0LJaS9eaDJl
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Catch Me If You Can I</strong>)</em> </p><p>At 7th level, when you change the

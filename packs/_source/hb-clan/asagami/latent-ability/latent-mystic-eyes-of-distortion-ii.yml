@@ -4,6 +4,7 @@ type: feat
 _id: rvlDX4L7woeqlXbg
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Mystic Eyes of Distortion I</strong>)</p><p> Starting at 7th level, your Vectors

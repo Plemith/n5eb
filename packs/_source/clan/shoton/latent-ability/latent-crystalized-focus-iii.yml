@@ -4,6 +4,7 @@ type: feat
 _id: IabWJUk2a4iiyl2y
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Crystalized Focus II) </p><p>Beginning at 18th level, you gain 1 additional

@@ -4,6 +4,7 @@ type: feat
 _id: R1DEmGh5aQXGeTqp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, you gain the <strong>Hyperfocus</strong> clan feature, with bonuses and penalties

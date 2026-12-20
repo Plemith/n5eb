@@ -4,6 +4,7 @@ type: feat
 _id: SxFPt3nUYrr3lgLM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: <p>Beginning at 1st level, you have resistance to poison damage and advantage against the poisoned condition</p>
     chat: ''

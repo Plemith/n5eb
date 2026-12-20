@@ -4,6 +4,7 @@ type: feat
 _id: ZCWDEJRPBbKBhDFV
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Web Weapons I) </p><p>Beginning at 11th level, your web weapon also gains the critical

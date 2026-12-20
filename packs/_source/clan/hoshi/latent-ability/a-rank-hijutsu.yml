@@ -4,6 +4,7 @@ type: feat
 _id: MX7D0sXozV3dESeC
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have B-Rank Hijutsu) </p><p>You gain the ability to learn A-Rank Hoshi Clan Hijutsu.</p>
     chat: ''

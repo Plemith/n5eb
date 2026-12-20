@@ -4,6 +4,7 @@ type: feat
 _id: WTva06qox6QQr5ct
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Body and Spirit I</strong></em> ) </p><p>Beginning at 7th level, you increase

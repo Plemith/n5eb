@@ -4,6 +4,7 @@ type: feat
 _id: 8sXMSrDo0SUGcbnL
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Water Reservoirs III) </p><p>Beginning at 18th level, the bonuses for either increases to

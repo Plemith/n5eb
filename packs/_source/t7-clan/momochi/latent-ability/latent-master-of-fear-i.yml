@@ -4,6 +4,7 @@ type: feat
 _id: ZPA2AIpCd4Z973lz
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Starting at 3rd level, you gain one of the special techniques of the <em><strong>Master of Fear</strong></em>

@@ -4,6 +4,7 @@ type: feat
 _id: LyW9TSVquZucL5EY
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Immune System II) Beginning at 18th level, you can provide antibodies to others to via

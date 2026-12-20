@@ -4,6 +4,7 @@ type: feat
 _id: UWkivd6IbOQwD9fV
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Kurugan I) </p><p>Beginning at 11th level, when you would activate your Kurugan, you can

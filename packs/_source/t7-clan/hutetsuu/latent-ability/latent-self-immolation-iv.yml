@@ -4,6 +4,7 @@ type: feat
 _id: bERRf7Z5kBUQP6QB
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <em><strong>Latent Self Immolation III</strong></em> )</p><p> Beginning at 11th level, when you

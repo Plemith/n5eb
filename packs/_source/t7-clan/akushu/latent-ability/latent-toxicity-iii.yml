@@ -4,6 +4,7 @@ type: feat
 _id: iLnnUTwlXCbaVNiU
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Toxicity II</strong></em> ) </p><p>Jutsu you cast with the Inhale keyword

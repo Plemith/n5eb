@@ -4,6 +4,7 @@ type: feat
 _id: unG445VUElqlHdcJ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You Must have <strong>Latent Sun Sensitivity</strong> and <strong>Latent Demonic Stomach</strong>)</p><p>

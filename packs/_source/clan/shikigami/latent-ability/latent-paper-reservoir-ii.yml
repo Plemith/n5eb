@@ -4,6 +4,7 @@ type: feat
 _id: wQJs0SrAecuJ7Iof
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>Beginning at 18th level, the cost reduction increases to -2.</p>
     chat: ''

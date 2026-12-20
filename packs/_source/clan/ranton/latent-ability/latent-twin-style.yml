@@ -4,6 +4,7 @@ type: feat
 _id: ty8qtmoqn9ge6KeX
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Being born with a fraction of storming chakra, you innately have the Storm Style. If/When you would learn

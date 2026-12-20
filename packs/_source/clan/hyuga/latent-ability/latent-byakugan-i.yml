@@ -4,6 +4,7 @@ type: feat
 _id: fog7EqfLDDdqHK9q
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Branch Family) </p><p>Beginning at 3rd Level, you can spend 10 chakra to activate your

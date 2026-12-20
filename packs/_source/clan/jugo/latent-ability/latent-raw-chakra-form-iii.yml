@@ -4,6 +4,7 @@ type: feat
 _id: GNwwLRrbUE51kAJb
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Raw Chakra Form II) </p><p>Beginning at 15th level you can enter the form an additional

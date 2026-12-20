@@ -4,6 +4,7 @@ type: feat
 _id: YYLYaNWcunszNdFo
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Starting at 11th Level, you may pay 8 additional Chakra when casting the Jutsu. It is upcast to B-Rank, as

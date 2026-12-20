@@ -4,6 +4,7 @@ type: feat
 _id: GykZcaxzu7Fj9x9W
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>At level 11, you can choose one technique from Savage Bite or Brutal Kick, using it as written in the Brutal

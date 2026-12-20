@@ -4,6 +4,7 @@ type: feat
 _id: wlR1Yc7D7MJI6VV1
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>Starting at 15th level, you gain the <strong>Enthralling Light</strong> clan feature, which cost 5 Chakra to

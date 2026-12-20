@@ -4,6 +4,7 @@ type: feat
 _id: xvvvS4pQcm7dFCdp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent Link to the Other Side I</strong></em> ) Beginning at 7th level, while

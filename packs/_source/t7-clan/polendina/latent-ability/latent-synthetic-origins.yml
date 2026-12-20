@@ -4,6 +4,7 @@ type: feat
 _id: ED9HVBNObGE4Tp6k
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Beginning at 1st level, you are partially synthetic shinobi, both human and machine. How your character winded

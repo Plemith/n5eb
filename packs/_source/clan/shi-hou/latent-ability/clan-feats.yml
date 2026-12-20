@@ -4,6 +4,7 @@ type: feat
 _id: pdEyD87nq3Cv6b9Q
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 7
   description:
     value: <p>You gain the ability to learn Clan Feats, with Shí Hóu Clan as a Prerequisite.</p>
     chat: ''

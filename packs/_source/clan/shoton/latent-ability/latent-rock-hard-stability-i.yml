@@ -4,6 +4,7 @@ type: feat
 _id: AGZN9d8uAgFPIN4h
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, while you are maintaining concentration on a ninjutsu with the Earth Release keyword,

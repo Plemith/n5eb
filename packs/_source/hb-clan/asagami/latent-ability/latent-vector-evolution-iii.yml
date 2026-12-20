@@ -4,6 +4,7 @@ type: feat
 _id: CD3NixSQV0EPrSkr
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <strong>Latent Vector Evolution II</strong>) </p><p>Beginning at 15th level, you gain a third

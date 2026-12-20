@@ -4,6 +4,7 @@ type: feat
 _id: CCtr471LJbKKqyc9
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>At 1st level you must designate one of your eyes to become your cursed eye, when you do this a permanent tattoo

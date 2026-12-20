@@ -4,6 +4,7 @@ type: feat
 _id: ixdmUM635RoLlGYW
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Fire with Fire I</strong>)</em> Beginning at 15th Level, you gain immunity to

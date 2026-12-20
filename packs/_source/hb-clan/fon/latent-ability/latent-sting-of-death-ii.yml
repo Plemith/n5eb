@@ -4,6 +4,7 @@ type: feat
 _id: HS1k55iPw34fB7U3
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Sting to Death I</strong></em> ) Beginning at 11th level, you gain the 7th

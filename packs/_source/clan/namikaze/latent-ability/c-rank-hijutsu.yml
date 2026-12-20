@@ -4,6 +4,7 @@ type: feat
 _id: QDg55jgDfDPQ71iq
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>(You must have D-Rank Hijutsu) </p><p>You gain the ability to learn C-Rank Namikaze Clan Hijutsu</p>
     chat: ''

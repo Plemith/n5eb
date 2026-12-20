@@ -4,6 +4,7 @@ type: feat
 _id: gQfa9Vrd3y0xVRaJ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <em><strong>Latent Manipulative Bloodline II</strong></em>) Beginning at 7th level, you now roll

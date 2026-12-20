@@ -4,6 +4,7 @@ type: feat
 _id: d9wrnaCfRhgzlCAf
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, when you are wearing Light or Medium Armor you can use Intelligence in place of

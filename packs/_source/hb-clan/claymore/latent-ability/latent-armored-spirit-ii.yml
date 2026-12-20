@@ -4,6 +4,7 @@ type: feat
 _id: LczgDyGDSwfQRnW8
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>You must have (<em><strong>Latent Armored Spirit I</strong></em>) While you are wearing light or medium armor

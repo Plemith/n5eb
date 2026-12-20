@@ -4,6 +4,7 @@ type: feat
 _id: r9fLOjXs9fQEHB3g
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Magnet Release I) Beginning at 15th level, Earth or Wind Release keywords you cast

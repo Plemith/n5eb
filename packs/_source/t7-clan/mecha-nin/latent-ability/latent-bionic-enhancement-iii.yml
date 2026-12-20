@@ -4,6 +4,7 @@ type: feat
 _id: 5lM2hqPPmdMLbPT2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent Bionic Enhancement II</strong></em> ) Beginning at 18th level, gain the 15th

@@ -4,6 +4,7 @@ type: feat
 _id: 3T7Hgor7Wy2ndZwp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Latent Shizukugan III</strong></em> ) </p><p>Beginning at 18th level, select one of

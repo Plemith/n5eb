@@ -4,6 +4,7 @@ type: feat
 _id: TSmQAtwdGGO0kiJC
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Starting at 7th level, you gain the 3rd level version of <strong>Sword Trance</strong>. Which can only be used

@@ -4,6 +4,7 @@ type: feat
 _id: r8effcRP9m9UG4AW
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>You gain a number of Inner Chi equal to your level with a maximum of 10. Inner Chi can be used as chakra for

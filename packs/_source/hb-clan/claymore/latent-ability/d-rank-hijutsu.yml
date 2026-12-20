@@ -4,6 +4,7 @@ type: feat
 _id: HvVNl0xQFVnQhzA5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Claymore Hijutsu.</p>
     chat: ''

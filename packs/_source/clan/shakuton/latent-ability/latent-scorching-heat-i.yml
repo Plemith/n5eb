@@ -4,6 +4,7 @@ type: feat
 _id: HYWzNYVoGSwdInrN
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7rd level, you gain 3 Scorch Die (d4). You can spend Scorch Die when you would deal fire damage,

@@ -4,6 +4,7 @@ type: feat
 _id: 5qEJ95fmtFJOeSwS
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Lightning Release Inability) </p><p>You gain the ability to learn D-Rank Hozuki Clan

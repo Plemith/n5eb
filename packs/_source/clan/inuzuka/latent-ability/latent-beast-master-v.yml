@@ -4,6 +4,7 @@ type: feat
 _id: Upi1wyxzZcsMdoEs
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>You must have Latent Beast Master IV) </p><p>Beginning at 18th level, you and your Nin-Dog have bonded in such

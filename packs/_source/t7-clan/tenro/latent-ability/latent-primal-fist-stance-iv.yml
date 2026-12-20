@@ -4,6 +4,7 @@ type: feat
 _id: NQJkoXFL8YHcMIwb
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Latent Primal Fist Stance III</strong></em> ) Beginning at 15th level, while in this

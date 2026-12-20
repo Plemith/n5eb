@@ -4,6 +4,7 @@ type: feat
 _id: 4dhyn31fQGJTEPVT
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 11th level, you gain 2 Crystallization die. These die can be spent when you would deal damage with

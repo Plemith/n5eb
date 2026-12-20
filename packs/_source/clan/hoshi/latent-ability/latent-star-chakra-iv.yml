@@ -4,6 +4,7 @@ type: feat
 _id: lv0Z1XiGJHUAD41K
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>You must have Latent Star Chakra III ) </p><p>Increase your Star Chakra maximum total by 10 to a new max of

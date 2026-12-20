@@ -4,6 +4,7 @@ type: feat
 _id: TeCptWxhBw4RgS12
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>(You must have Latent Master Tactician I) </p><p>Beginning at 15th level, the die size increases to a d6.</p>
     chat: ''

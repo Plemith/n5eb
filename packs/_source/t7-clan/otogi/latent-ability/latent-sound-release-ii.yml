@@ -4,6 +4,7 @@ type: feat
 _id: Xn5lFaio6C2Vlhmb
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Latent Sound Release I</strong></em> ) Beginning at 7th level, you develop the

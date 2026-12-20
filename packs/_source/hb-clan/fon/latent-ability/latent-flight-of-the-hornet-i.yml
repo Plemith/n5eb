@@ -4,6 +4,7 @@ type: feat
 _id: yr999vZMoBJlG3zM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 11th level, you gain the 7th level benefits of the <strong>Flight of the Hornet</strong> clan

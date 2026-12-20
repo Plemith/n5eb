@@ -4,6 +4,7 @@ type: feat
 _id: MbjSFu2IFShB4Gnu
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Dazzling Brilliance I</strong>) Starting at 11th level, creatures affected by

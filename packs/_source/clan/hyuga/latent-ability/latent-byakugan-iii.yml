@@ -4,6 +4,7 @@ type: feat
 _id: B2QJO80e8kM0ohES
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Byakugan II) </p><p>Beginning at 15th level, Select one of the following benefits from

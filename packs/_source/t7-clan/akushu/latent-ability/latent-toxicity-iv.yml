@@ -4,6 +4,7 @@ type: feat
 _id: 07JUOdoXrESTuls8
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Latent Toxicity III</strong></em> ) </p><p>Beginning at 15th level, you have

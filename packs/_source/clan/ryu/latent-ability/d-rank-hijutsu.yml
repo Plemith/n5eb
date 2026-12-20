@@ -4,6 +4,7 @@ type: feat
 _id: 4mzdU9YBASzd5gP7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Ryu Clan Hijutsu</p>
     chat: ''

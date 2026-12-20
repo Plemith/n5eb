@@ -4,6 +4,7 @@ type: feat
 _id: EHwWZGBwADBDMMQX
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Starting at 7th level, whenever you move 60ft or more on your turn, you gain a +2 to your AC until the start of

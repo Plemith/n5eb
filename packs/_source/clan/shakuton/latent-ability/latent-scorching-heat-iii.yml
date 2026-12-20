@@ -4,6 +4,7 @@ type: feat
 _id: kqe8dX7AZeY9W48b
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: <p>(You must have Scorching Heat II) </p><p>Beginning at 15rd level, you gain 2 additional Scorch Die</p>
     chat: ''

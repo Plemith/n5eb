@@ -4,6 +4,7 @@ type: feat
 _id: CXnktwfHNGgRBEVM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Accursed Existence I</strong>) </p><p>Startingt at 11th level, When you cast a

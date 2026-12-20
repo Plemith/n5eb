@@ -4,6 +4,7 @@ type: feat
 _id: jBMLji8rlwfw9lse
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>(You must have Latent Supernatural Speed VI) </p><p>Beginning at 18th level you gain a +5 bonus to your

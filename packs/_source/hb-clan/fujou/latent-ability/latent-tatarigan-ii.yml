@@ -4,6 +4,7 @@ type: feat
 _id: F3UvpcjOQzBV5Xo0
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Tatarigan I</strong>) </p><p>Starting at 11th level, the penalty granted by your

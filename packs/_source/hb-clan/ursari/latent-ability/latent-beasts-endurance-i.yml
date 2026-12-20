@@ -4,6 +4,7 @@ type: feat
 _id: 9VlJAV1ZT3yhSNHt
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, as a reaction when you take any damage except psychic, you can reduce that damage by

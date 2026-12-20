@@ -4,6 +4,7 @@ type: feat
 _id: BvjKpHGO96uMg3EE
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>(You must have <em><strong>Latent Mecha Protocol II</strong></em> ) Your Mecha Dice are equal to d6's.</p>
     chat: ''

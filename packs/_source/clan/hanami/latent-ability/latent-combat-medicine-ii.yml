@@ -4,6 +4,7 @@ type: feat
 _id: fSLWELWTA3DGaYHy
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Combat Medicine I) </p><p>At 7th level, you may use your Latent Combat Medicine feature

@@ -4,6 +4,7 @@ type: feat
 _id: kosXZH3CvII5CYck
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Starting at 18th level, when you enter your Sulong form, your unarmed damage die instead becomes 3d6, your AC

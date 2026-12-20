@@ -4,6 +4,7 @@ type: feat
 _id: QXa6ob4ThRGSkBMX
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Starting at 11th Level, Youi gain 2 Balld die die from the <em>Insiring Voice</em> Clan Featur. You may spend

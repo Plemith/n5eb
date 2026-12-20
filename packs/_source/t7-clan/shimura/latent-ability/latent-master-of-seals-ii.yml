@@ -4,6 +4,7 @@ type: feat
 _id: vvEqF0TIGgyM7aza
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Latent Master of Seals I</strong></em>) You gain two more options from the

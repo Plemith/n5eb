@@ -4,6 +4,7 @@ type: feat
 _id: cbY8j9oZ1qQZu9Fr
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, jutsu you cast with the Lightning or Water Release keyword, you can choose to

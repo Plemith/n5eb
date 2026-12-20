@@ -4,6 +4,7 @@ type: feat
 _id: oJc3bgAbSd11WSEE
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>Beginning at 1st level, when you take a long rest, you must spend at least six hours in an inactive, motionless

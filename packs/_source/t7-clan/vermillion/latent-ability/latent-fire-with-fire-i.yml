@@ -4,6 +4,7 @@ type: feat
 _id: g9613h071QnRqJ9B
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th Level, you gain resistance to Fire Damage and Immunity to environmental hazards that deal Fire

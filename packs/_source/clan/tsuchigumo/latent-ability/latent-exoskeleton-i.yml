@@ -4,6 +4,7 @@ type: feat
 _id: 8NyNlqS8hoPZ3DT5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, one per rest, as an action, you can conjure a thick coat of golden armor. You gain 5

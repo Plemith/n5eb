@@ -4,6 +4,7 @@ type: feat
 _id: FGxuPhrXyeZSr513
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: <p>Beginning at 1st level, you gain proficiency in either Deception or Persuasion.</p>
     chat: ''

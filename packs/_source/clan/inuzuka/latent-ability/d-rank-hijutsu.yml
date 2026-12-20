@@ -4,6 +4,7 @@ type: feat
 _id: KotdtFXH2tpjDtCL
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>(You must have Latent Beast Master I) </p><p>You gain the ability to learn D-Rank Inuzuka Clan Hijutsu</p>
     chat: ''

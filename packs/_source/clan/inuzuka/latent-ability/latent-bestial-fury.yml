@@ -4,6 +4,7 @@ type: feat
 _id: X4NChlmW0NJGSCAi
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 11th level, you have advantage on initiative checks. If you already have advantage on the check,

@@ -4,6 +4,7 @@ type: feat
 _id: waaIcwER50uA15NC
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Immaculate Precision I) </p><p>Beginning at 11th level, you add 1d4 to your shuriken's

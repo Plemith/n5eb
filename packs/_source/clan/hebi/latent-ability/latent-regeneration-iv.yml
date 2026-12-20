@@ -4,6 +4,7 @@ type: feat
 _id: u4E4n40n9jZSj8ub
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Regeneration III) </p><p>Beginning at 18th level, increase the number of Hit Points

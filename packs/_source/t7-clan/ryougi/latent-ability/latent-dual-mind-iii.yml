@@ -4,6 +4,7 @@ type: feat
 _id: L26zvmDN6Hz1MCz7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>Beginning at 11th level, You may spend a reaction to gain a 1d6 bonus to a saving throw you are not proficient

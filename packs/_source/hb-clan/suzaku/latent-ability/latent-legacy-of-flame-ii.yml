@@ -4,6 +4,7 @@ type: feat
 _id: MuyUhUmxzCF68scg
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em><strong>(You must have Latent Legacy of Flame I) </strong></em></p><p>Starting at 15th level When using a

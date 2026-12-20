@@ -4,6 +4,7 @@ type: feat
 _id: TStfqYosfepjYZ0C
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Raw Chakra I) </p><p>Beginning at 7th level you can enter your Raw Chakra Form. Entering

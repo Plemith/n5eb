@@ -4,6 +4,7 @@ type: feat
 _id: Dr2rMcRNVbgWY1UJ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Hakaiton Clan Hijutsu.</p>
     chat: ''

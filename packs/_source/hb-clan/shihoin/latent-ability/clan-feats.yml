@@ -4,6 +4,7 @@ type: feat
 _id: 4KpVLWH7OcsyWBn2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>You gain the ability to learn Clan Feats with Shihoin Clan as a prerequisit, except for 'Onmitsu Tradition

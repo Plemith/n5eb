@@ -4,6 +4,7 @@ type: feat
 _id: 13cLVQdcIoilAEeS
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p><em>(You must have <strong>Latent Shikai I</strong>)</em> Starting at 11th level, you gain 3 Shikai Points, you

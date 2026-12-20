@@ -4,6 +4,7 @@ type: feat
 _id: irJo0sLYiN03Agnt
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>You gain the <strong>Telekinetic Grip</strong> feature at 1st level. But do not gain a Vector Action, and this

@@ -4,6 +4,7 @@ type: feat
 _id: PF5vkOLWGJUYmNHl
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Starting at 3rd Level, you may cast the Forceful Bull, Graceful Cat, Rushing Lion and Wise Turtle as Bonus

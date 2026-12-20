@@ -4,6 +4,7 @@ type: feat
 _id: 7omN5aWQRchSnztz
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent White Chakra I) </p><p>Increase the maximum number of White Chakra you can have to

@@ -4,6 +4,7 @@ type: feat
 _id: M57Rzqcw4SKBm8Sc
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, when you deal damage with a Katana or Odachi using Strength or Dexterity, you add half

@@ -4,6 +4,7 @@ type: feat
 _id: 0O8oeiwGBWpZcXTT
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>C-Rank Hijutsu</strong>)</em> You gain the ability to learn B-Rank Kuzo Clan

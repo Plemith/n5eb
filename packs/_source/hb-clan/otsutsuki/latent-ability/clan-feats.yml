@@ -4,6 +4,7 @@ type: feat
 _id: j3ZjxMXkMdSDgGh5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with the Ōtsutsuki clan as a prerequisite</p>
     chat: ''

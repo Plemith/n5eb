@@ -4,6 +4,7 @@ type: feat
 _id: sGQhJPRTcQTdhLmG
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 11th level, all attacks you make that deal fire damage have their critical threat range increased

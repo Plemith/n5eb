@@ -4,6 +4,7 @@ type: feat
 _id: i0o12f3ahCoR2J1l
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Sharingan II) </p><p>Beginning at 15th level, you gain the 3-Tomoe Sharingan. While your

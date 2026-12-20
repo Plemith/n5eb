@@ -4,6 +4,7 @@ type: feat
 _id: dMspbAvZIuy50GR9
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Starting at 7th Level, Once per Long rest, whenever you make an attack roll, before you find out the result,

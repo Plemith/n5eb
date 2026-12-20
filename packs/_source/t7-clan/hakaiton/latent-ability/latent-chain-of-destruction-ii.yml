@@ -4,6 +4,7 @@ type: feat
 _id: Jzj7VjA35nNpZNMW
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Chain of Destruction I</strong>)</em> </p><p>Your maximum Chain Dice are now

@@ -4,6 +4,7 @@ type: feat
 _id: HbLw0O7KEGsmllkw
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Kyūtaigan III</strong></em> ) </p><p>Beginning at 15th level, while your

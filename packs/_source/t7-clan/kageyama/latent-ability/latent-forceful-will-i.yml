@@ -4,6 +4,7 @@ type: feat
 _id: G8nahpeVyI1ioAd2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>The bruised condition now benefits from force damage in the same way it applies to earth damage.</p>
     chat: ''

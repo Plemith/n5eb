@@ -4,6 +4,7 @@ type: feat
 _id: vMznMcquOwGOv9yA
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>You gain a number of Ki Die as detailed in the Battle Presence clan feature equal to half your Proficiency

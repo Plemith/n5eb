@@ -4,6 +4,7 @@ type: feat
 _id: oJFKuFe5bwCdOBLX
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Bright Unrivaled, Perfect Idol I ) </p><p>Beginning at 11th level, twice per rest when a

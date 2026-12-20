@@ -4,6 +4,7 @@ type: feat
 _id: dxGhT0F7v3Chd3eB
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>You have a 30ft Swimming Speed. This becomes 45ft at 11th level</p>
     chat: ''

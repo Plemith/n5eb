@@ -4,6 +4,7 @@ type: feat
 _id: h3kW2gkKkolllUdH
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Genwa Clan as a prerequisite.</p>
     chat: ''

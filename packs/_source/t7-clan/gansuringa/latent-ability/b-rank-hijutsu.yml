@@ -4,6 +4,7 @@ type: feat
 _id: 2jEEUvo6YkCwc6ip
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>C-Rank Hijutsu</strong>) You gain the ability to learn B-Rank Gansuringa Clan

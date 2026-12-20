@@ -4,6 +4,7 @@ type: feat
 _id: WBMlmmS4fQxj0Lk2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>Beginning at 7th level, Ninjutsu you cast with the Wind Release Keyword disperses vapors, gases, and fogs that

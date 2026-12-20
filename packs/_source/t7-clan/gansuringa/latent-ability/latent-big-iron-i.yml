@@ -4,6 +4,7 @@ type: feat
 _id: apak54hzjkKFKFpP
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Starting at 7th level, gain profiency with three of the following weapons: Matchlock Pistol, Matchlock Rifle,

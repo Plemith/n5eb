@@ -4,6 +4,7 @@ type: feat
 _id: 3Ssrchkr0cadb9ga
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>Beginning at 15th level, You gain the Divine Shikigami clan feature.</p>
     chat: ''

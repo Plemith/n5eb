@@ -4,6 +4,7 @@ type: feat
 _id: 7z0sX4K0wk4zfpmf
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>At level 3, you can inflict Hopeless ranks. For every 2 ranks, you gain +1 to attacks and damage with weapons

@@ -4,6 +4,7 @@ type: feat
 _id: 49zJ0vuEnSUGK1ev
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Beginning at 11th level, when you inflict one or more ranks of Charmed on a creature, they gain another rank,

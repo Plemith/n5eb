@@ -4,6 +4,7 @@ type: feat
 _id: kEMA3T6yzLBLgHqI
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, you count as one size category larger when determining your carrying capacity and the

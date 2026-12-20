@@ -4,6 +4,7 @@ type: feat
 _id: 1VuBuf9IZTKn8ayl
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Beginning at 3rd level, you gain the benefits of the <em><strong>Link to the Other Side</strong></em> clan

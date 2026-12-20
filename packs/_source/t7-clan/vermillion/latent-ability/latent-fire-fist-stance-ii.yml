@@ -4,6 +4,7 @@ type: feat
 _id: be1j3nRNiowfvBM2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Fire Fist Stance I &amp; D-Rank Hijutsu</strong>)</em> Beginning at 11th

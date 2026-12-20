@@ -4,6 +4,7 @@ type: feat
 _id: MvZfbkEJzq6m47Ue
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>Beginning at 1st level, you gain advantage on all checks or saving throws as a result of cold or warm

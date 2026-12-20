@@ -4,6 +4,7 @@ type: feat
 _id: qxua6if4AbasXl2g
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Bone Weapons II) </p><p>Beginning at 11th level, you can select one Martial weapon with

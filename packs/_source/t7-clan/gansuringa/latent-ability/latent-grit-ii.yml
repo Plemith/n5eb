@@ -4,6 +4,7 @@ type: feat
 _id: kam0IqnacpiInQi9
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Grit I</strong>) </p><p>You gain an additional Grit die at 7th level, 11th level,

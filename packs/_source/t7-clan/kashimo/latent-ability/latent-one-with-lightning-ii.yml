@@ -4,6 +4,7 @@ type: feat
 _id: OSAJc1BUWN5KNfJd
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent One with Lightning I</strong> &amp; <strong>Latent Accumulated Voltage

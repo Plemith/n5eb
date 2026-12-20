@@ -4,6 +4,7 @@ type: feat
 _id: tELP2AtHQ2HIQnK4
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Link to the Other Side I and Latent Shared Power I</strong></em> ) Beginning

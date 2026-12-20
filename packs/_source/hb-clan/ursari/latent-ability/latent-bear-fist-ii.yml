@@ -4,6 +4,7 @@ type: feat
 _id: 7rEJD5HYCrrOtOLS
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Bear Fist I</strong></em> ) </p><p>You gain access to the remaining traits of

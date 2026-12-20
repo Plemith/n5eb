@@ -4,6 +4,7 @@ type: feat
 _id: qiILWIUmksUdDyb9
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Shikotsumyaku Stance I) </p><p>Beginning at 11th level, when you make a Taijutsu attack

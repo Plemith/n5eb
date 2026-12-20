@@ -4,6 +4,7 @@ type: feat
 _id: j4LmUpUb5FeuH0qg
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, you gain the 1 Tomoe Sharingan. You can activate this Sharingan as a Bonus action and

@@ -4,6 +4,7 @@ type: feat
 _id: g4V3PWwxdOpuEQUj
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>You gain proficiency in weapons with the Versatile property. Beginning at 7th level, you always add at least

@@ -4,6 +4,7 @@ type: feat
 _id: EVLuS0M41ClkqLDM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Beginning at 1st level, as an action, you can place your palm on an object, that's not being held or worn by a

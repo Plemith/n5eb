@@ -4,6 +4,7 @@ type: feat
 _id: IrGku9Qy3Gcx6LzV
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Talented Blade I) </p><p>Starting at 15th level, you now add the full modifier instead of

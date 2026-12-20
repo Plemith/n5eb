@@ -4,6 +4,7 @@ type: feat
 _id: xbHC1JYraYqOI0wi
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Mach Speed Boost I</strong>)</em> </p><p>Beginning at 11th level, you may

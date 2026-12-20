@@ -4,6 +4,7 @@ type: feat
 _id: uo0amNCJNF2Z5k12
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Style With Substance I</strong>)</em></p><p> You gain the full Style with

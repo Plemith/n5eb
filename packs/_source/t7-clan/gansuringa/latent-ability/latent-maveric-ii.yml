@@ -4,6 +4,7 @@ type: feat
 _id: q3PR9isMTaN0601T
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <strong>Latent Maveric I</strong>) Starting at 11th level, damage you deal with a crossbow,

@@ -4,6 +4,7 @@ type: feat
 _id: DDvzvEoahAVzcHbp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>Beginning at 7th level, the DC of explosive tools become equal to your Ninjutsu save DC if your Ninjutsu save

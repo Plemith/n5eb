@@ -4,6 +4,7 @@ type: feat
 _id: dIg2xmgpfCoXYi5a
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Genjutsu Specialty I) </p><p>Beginning at 11th level, you instead reduce the cost to

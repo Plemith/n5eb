@@ -4,6 +4,7 @@ type: feat
 _id: PHCpS6evyyxVsb6w
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Myōboku Connections</strong>) </p><p>Once per Full Rest, you might summon a Toad from

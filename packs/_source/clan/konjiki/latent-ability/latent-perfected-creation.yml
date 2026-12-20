@@ -4,6 +4,7 @@ type: feat
 _id: p0bEAlJCpdgaZL7D
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 3rd level, you gain the Perfected Creation feature of the Konjiki Clan, as if you were 3rd

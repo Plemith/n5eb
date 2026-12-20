@@ -4,6 +4,7 @@ type: feat
 _id: NlXBazyNvovPYxKT
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Lava Release I) </p><p>Beginning at 15th level, the Damage reduction is increased to 10

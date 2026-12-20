@@ -4,6 +4,7 @@ type: feat
 _id: 3etAeb2g9hw45sH6
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Supernatural Speed IV)</p><p>Beginning at 15th level, you may select one ability from the

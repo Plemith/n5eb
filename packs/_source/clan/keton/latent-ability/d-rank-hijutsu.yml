@@ -4,6 +4,7 @@ type: feat
 _id: kvbD0iTk17eoGu0o
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Keton Clan Hijutsu.</p>
     chat: ''

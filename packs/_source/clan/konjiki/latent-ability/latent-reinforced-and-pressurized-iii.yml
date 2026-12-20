@@ -4,6 +4,7 @@ type: feat
 _id: 6bARjLMdej4IlRrt
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Reinforced and Pressurized II) </p><p>Beginning at 18th level you instead add your full

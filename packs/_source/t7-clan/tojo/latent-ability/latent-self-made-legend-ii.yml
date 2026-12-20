@@ -4,6 +4,7 @@ type: feat
 _id: MtY6MveqxK3e1OyF
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Self-Made Legend I</strong>)</em> At 3rd level, your <em><strong>Legend

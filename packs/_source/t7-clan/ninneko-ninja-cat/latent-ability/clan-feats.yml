@@ -4,6 +4,7 @@ type: feat
 _id: aouHYkFNTRhcEWtD
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p><em>(You must have <strong>Latent Feline Legacy</strong>)</em> You gain the ability to learn Clan Feats, with

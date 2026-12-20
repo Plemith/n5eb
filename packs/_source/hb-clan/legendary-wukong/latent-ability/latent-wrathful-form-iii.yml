@@ -4,6 +4,7 @@ type: feat
 _id: WIRpD5kp7bBtDgSC
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 6
   description:
     value: >-
       <p>(You must have have <em><strong>Latent Wrathful Form II</strong></em>) </p><p>Beginning at 15th level, you can

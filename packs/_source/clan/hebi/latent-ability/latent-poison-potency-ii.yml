@@ -4,6 +4,7 @@ type: feat
 _id: T63C3Ir0SDTTgk1C
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Poison Potency I) </p><p>Beginning at 15th level, once per turn, when you would deal 20

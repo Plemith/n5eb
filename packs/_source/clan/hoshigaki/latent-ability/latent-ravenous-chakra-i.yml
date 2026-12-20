@@ -4,6 +4,7 @@ type: feat
 _id: eacbt0DHjn6Banw9
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th level, when you cast a jutsu with the water release keyword that deals damage also deals

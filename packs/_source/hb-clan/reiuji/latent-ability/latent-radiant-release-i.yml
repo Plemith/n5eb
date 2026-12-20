@@ -4,6 +4,7 @@ type: feat
 _id: GJYvQ1Cfl6T6WMn5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Starting at 7th level, when casting a jutsu with Wind, Fire or Lightning Release keywords, you can change the

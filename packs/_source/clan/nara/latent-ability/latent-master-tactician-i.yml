@@ -4,6 +4,7 @@ type: feat
 _id: WtfyMd0ekk2irlNG
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th level, once per turn, as a bonus action, you can provide one allied creature a tactical die

@@ -4,6 +4,7 @@ type: feat
 _id: 5yoRUAaivEO1O3Cl
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Iburi Hijutsu.</p>
     chat: ''

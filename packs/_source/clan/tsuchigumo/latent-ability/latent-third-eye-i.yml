@@ -4,6 +4,7 @@ type: feat
 _id: OSoXi4FA6u1CFC0X
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, as an action, once per long rest, for 1 minute, you can open your third eye. For the

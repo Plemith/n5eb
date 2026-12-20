@@ -4,6 +4,7 @@ type: feat
 _id: mceDZ4xMExUfaBcF
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Over the course of a Long Rest, you can take two Whips and combine them into a Morningstar and you gain +1 to

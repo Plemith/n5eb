@@ -4,6 +4,7 @@ type: feat
 _id: WpmkgcWVP0Wrqjcv
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: <p>Beginning at 1st level, when you score a critical hit, you deal an additional 1d4 damage.</p>
     chat: ''

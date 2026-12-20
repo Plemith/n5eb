@@ -4,6 +4,7 @@ type: feat
 _id: 7FaIp0Mt5IISZgw4
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Analytic Eye I</strong>)</em> </p><p>Also at 7th level, when you would make a

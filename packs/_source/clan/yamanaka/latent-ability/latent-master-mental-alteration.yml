@@ -4,6 +4,7 @@ type: feat
 _id: AwtJltHsoXUjo12s
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>Beginning at 15th level, you gain the Master Mental Alteration clan feature.</p>
     chat: ''

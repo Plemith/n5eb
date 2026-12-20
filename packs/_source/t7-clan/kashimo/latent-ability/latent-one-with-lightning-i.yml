@@ -4,6 +4,7 @@ type: feat
 _id: qHGcmsX45Gxm3lYK
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, you reduce all Lightning Damage you take by an amount equal to your proficiency

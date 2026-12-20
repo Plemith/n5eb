@@ -4,6 +4,7 @@ type: feat
 _id: rBLKHZgbgBQailKC
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: <p>Beginning at 1st level, you may take the dash action as a bonus action.</p>
     chat: ''

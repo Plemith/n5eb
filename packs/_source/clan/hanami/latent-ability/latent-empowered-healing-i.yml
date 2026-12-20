@@ -4,6 +4,7 @@ type: feat
 _id: JiSYC96XRuDW35AT
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, twice per long rest when you would cast a jutsu with the Medical keyword that provides

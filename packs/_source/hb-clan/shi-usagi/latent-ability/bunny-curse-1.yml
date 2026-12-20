@@ -4,6 +4,7 @@ type: feat
 _id: vBF3FdtDwnANuxoA
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>You gain a bite and kick attack, dealing 1d8 piercing and 1d8 bludgeoning damage, respectively. Additionally,

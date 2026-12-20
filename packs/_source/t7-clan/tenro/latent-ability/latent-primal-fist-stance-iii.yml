@@ -4,6 +4,7 @@ type: feat
 _id: P6YPJTAiynrLV0Gr
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Latent Primal Fist Stance II</strong></em> ) Beginning at 11th level, when you cast

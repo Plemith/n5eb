@@ -4,6 +4,7 @@ type: feat
 _id: nNVlYduNSi4qqm2H
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Myōboku Connections I</strong>) </p><p>At 7th level, when you summon a toad, it gain

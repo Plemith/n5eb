@@ -4,6 +4,7 @@ type: feat
 _id: UF7RJV8k0TFuCa7L
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Constructed Form I</strong>)</em> Beginning at 7th level, you gain resistance

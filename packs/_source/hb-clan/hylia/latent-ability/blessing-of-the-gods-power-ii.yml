@@ -4,6 +4,7 @@ type: feat
 _id: vR4SSHDFXAkJNq59
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p><em>(You must have <strong>Latent Blessing of the Gods (Power) I</strong>)</em> </p><p>Beginning at 11th level,

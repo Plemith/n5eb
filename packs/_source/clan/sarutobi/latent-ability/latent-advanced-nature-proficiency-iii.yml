@@ -4,6 +4,7 @@ type: feat
 _id: e5eIuW3qMT2ehTeV
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Advanced Nature Proficiency II) </p><p>Beginning at 15th level, you may select 1 B-Rank

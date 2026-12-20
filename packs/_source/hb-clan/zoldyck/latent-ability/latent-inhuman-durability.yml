@@ -4,6 +4,7 @@ type: feat
 _id: M5aT3BbZ8CIyWm5b
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p><span style="font-family:Lexend,sans-serif">At 15th level, you can ignore the negative effects of up to 2 ranks

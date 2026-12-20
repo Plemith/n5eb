@@ -4,6 +4,7 @@ type: feat
 _id: iK42G0atMmxwp45V
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 7
   description:
     value: <p>You gain the ability to learn Clan Feats, with Hatake Clan as a Prerequisite</p>
     chat: ''

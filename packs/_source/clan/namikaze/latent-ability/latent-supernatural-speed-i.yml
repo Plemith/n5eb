@@ -4,6 +4,7 @@ type: feat
 _id: 68U3sox5QE0u0Xt5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: <p>Beginning at 3rd level you gain a +5 bonus to your speed.</p>
     chat: ''

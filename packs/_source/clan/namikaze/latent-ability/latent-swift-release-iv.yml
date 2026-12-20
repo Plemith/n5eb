@@ -4,6 +4,7 @@ type: feat
 _id: T2RHLLiBcrNm1XWy
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Swift Release III) </p><p>Beginning at 18th level, once per turn when you would deal wind

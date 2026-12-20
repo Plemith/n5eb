@@ -4,6 +4,7 @@ type: feat
 _id: 6ruPVQhTuAtfowsb
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent The Mightest of Blades I</strong></em>) </p><p>Starting at 1st level, you may

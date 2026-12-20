@@ -4,6 +4,7 @@ type: feat
 _id: kCaXICOn1FbcWz40
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Beyond Two Souls I</strong></em> ) Beginning at 11th level, once per round

@@ -4,6 +4,7 @@ type: feat
 _id: hQQGZ9PX9uRBEcXG
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>(You must have Latent Dragon Claws I) </p><p>Beginning at 7th level, your unarmed damage die becomes a d6.</p>
     chat: ''

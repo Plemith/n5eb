@@ -4,6 +4,7 @@ type: feat
 _id: 8tggSuuHtuL3ZYWH
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>At 3rd level, when you cast a Kōsoku hijutsu, you may change the damage type to Wind damage.</p>
     chat: ''

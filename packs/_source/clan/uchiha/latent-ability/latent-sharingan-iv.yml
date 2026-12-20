@@ -4,6 +4,7 @@ type: feat
 _id: xPfdu1ujBBBrJ2ec
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Sharingan III) </p><p>Beginning at 18th level, Select one Sharingan ability from any of

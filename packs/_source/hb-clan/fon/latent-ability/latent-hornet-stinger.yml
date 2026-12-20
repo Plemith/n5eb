@@ -4,6 +4,7 @@ type: feat
 _id: s6WvU3p8VPG3n7Rz
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>Beginning at 3rd level, you gain the benefits of the <strong>Hornet Stinger</strong> clan feature, but the

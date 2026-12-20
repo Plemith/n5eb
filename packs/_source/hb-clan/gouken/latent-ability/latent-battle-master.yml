@@ -4,6 +4,7 @@ type: feat
 _id: Sp1czuIy9QgChPZ7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>At 15th level, choose one technique from the Battle Master clan feature. You may choose a second feature at

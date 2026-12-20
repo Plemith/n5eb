@@ -4,6 +4,7 @@ type: feat
 _id: DmGjMwTZkFHrDnhB
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Synthetic Origins</strong>)</em> Beginning at 7th level, you gain a flight

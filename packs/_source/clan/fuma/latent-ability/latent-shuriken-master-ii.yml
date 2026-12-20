@@ -4,6 +4,7 @@ type: feat
 _id: C9LrKgzqJJiSBz4h
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Shuriken Master I) </p><p>Beginning at 18th level, the bonus damage increases to a

@@ -4,6 +4,7 @@ type: feat
 _id: 4JTYR4dslnWDPigC
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Supernatural Speed I) </p><p>Beginning at 7th level, your super speed materializes itself

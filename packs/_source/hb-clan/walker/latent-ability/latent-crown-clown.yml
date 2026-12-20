@@ -4,6 +4,7 @@ type: feat
 _id: A8iAYZFUgGY0fYa7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: "<p>(You must have\_Latent Innocence (Cross)) You gain the Crown Clown feature except Crown Clown's health is calculated as two times your level and you can only have it can be manifested for a total of 5 minutes per long rest.</p>"
     chat: ''

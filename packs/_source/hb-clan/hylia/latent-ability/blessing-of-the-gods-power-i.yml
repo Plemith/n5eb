@@ -4,6 +4,7 @@ type: feat
 _id: Gi7hmKWK8aRbC0ME
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p><em>(You must have <strong>Latent Fated Path</strong> for <strong>Path of Power</strong>)</em> </p><p>Beginning

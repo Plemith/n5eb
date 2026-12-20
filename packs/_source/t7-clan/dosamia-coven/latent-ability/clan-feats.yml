@@ -4,6 +4,7 @@ type: feat
 _id: w5FKKfx9HJvm35jj
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Dasomia Clan as a Prerequisite.</p>
     chat: ''

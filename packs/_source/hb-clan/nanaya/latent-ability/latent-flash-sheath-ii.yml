@@ -4,6 +4,7 @@ type: feat
 _id: Ja39OTWC5KG6Ipyz
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Flash Sheath I</strong>)</p><p> Beginning at 7th level, when you cast a Nanaya

@@ -4,6 +4,7 @@ type: feat
 _id: BpWIc9YbpmKdwn2g
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p><em><strong>(You must have Latent Spark I)</strong></em> </p><p>Starting at 7th level, You gain resistance to

@@ -4,6 +4,7 @@ type: feat
 _id: mLOYphQJyTG0jNLs
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>You can Disengage as a Free Action on your turn a number of times equal to your proficiency bonus per long

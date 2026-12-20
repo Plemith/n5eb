@@ -4,6 +4,7 @@ type: feat
 _id: EawseacsOQaTLEkD
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Forceful Will I</strong>)</em> </p><p>Beginning at 7th level, when you would

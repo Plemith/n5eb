@@ -4,6 +4,7 @@ type: feat
 _id: znkKMpzdKcvqTA9e
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Ashen Resilience I) </p><p>Beginning at 11th level, instead of reducing fire damage you

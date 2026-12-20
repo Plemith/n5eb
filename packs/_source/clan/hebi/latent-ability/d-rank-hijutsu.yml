@@ -4,6 +4,7 @@ type: feat
 _id: SS1DGcYZ5CLYcKCZ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Hebi Clan Hijutsu</p>
     chat: ''

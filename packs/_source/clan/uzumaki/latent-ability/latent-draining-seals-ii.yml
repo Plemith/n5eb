@@ -4,6 +4,7 @@ type: feat
 _id: M68v4VZwxt7d2Vwc
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Draining Seals I) </p><p>Beginning at 15th level, the chakra damage increases to twice

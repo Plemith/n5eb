@@ -4,6 +4,7 @@ type: feat
 _id: FjcSZ13CXJyc0Uh3
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, when you would make a Charisma check in an attempt to persuade or intimidate a hostile

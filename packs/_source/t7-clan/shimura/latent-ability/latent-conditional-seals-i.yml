@@ -4,6 +4,7 @@ type: feat
 _id: UtN1PRfyn7G0fghY
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 11th level, when you create a seal using a shimura clan jutsu that normally requires a bonus

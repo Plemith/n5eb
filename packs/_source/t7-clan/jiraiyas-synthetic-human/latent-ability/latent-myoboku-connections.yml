@@ -4,6 +4,7 @@ type: feat
 _id: qhzDtJbhwYMxEbzc
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: <p>You gain access to the Jutsu Summoning Technique, becoming capable to summoning toads</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: 2MSQTI7dA5FVaqAO
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th level, You gain 2 Boil points, which you can spend on either Latent Boiling Body, Latent

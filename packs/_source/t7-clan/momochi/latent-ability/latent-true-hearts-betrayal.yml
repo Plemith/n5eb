@@ -4,6 +4,7 @@ type: feat
 _id: fCf324zFKeycHz2L
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Inner Demon</strong></em> ) Starting at 18th level, you gain the <strong>True

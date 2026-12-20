@@ -4,6 +4,7 @@ type: feat
 _id: chzNgrHtHjck6GVV
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <em><strong>Latent Flash Footwork II</strong></em> ) Beginning at 11th level, while armored if

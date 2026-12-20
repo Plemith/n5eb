@@ -4,6 +4,7 @@ type: feat
 _id: R64GPLz2UoQZqdOL
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Keton Clan as a Prerequisite.</p>
     chat: ''

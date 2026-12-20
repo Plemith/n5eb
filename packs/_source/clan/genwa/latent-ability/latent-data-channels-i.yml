@@ -4,6 +4,7 @@ type: feat
 _id: gJT0CSHRsvA0lXHe
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>Beginning at 3rd level, you gain 1 Data Channel of your choice</p>
     chat: ''

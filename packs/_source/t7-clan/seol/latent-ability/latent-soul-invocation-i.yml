@@ -4,6 +4,7 @@ type: feat
 _id: twklzRJvixOORAha
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent Shared Power I</strong></em> ) Beginning at 7th level, your Ego Weapon gains

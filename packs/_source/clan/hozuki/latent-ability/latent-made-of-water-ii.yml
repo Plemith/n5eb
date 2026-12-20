@@ -4,6 +4,7 @@ type: feat
 _id: biFwDaEfcU99s6A6
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Made of Water I) </p><p>You can use Latent Made of Water I, effect a number of times

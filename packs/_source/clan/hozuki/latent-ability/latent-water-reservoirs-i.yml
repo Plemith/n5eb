@@ -4,6 +4,7 @@ type: feat
 _id: cUPqbVP57N6tAmwD
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Lightning Release Inability) </p><p>Beginning at 7th level, you can store extra water in

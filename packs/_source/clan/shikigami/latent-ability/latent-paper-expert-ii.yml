@@ -4,6 +4,7 @@ type: feat
 _id: U77g2UpOqAeDAZXu
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>You must have Latent Paper Expert I) </p><p>Beginning at 11th level, whenever you would use an explosive tool,

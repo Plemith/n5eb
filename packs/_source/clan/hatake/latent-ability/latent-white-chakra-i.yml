@@ -4,6 +4,7 @@ type: feat
 _id: b1F3ETPSl96H82by
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, you gain a number of White Chakra equal to your level, up to a maximum of 5. If you

@@ -4,6 +4,7 @@ type: feat
 _id: zzS56DYv18B6p22b
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Akushū Clan as a Prerequisite.</p>
     chat: ''

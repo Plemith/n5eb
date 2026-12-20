@@ -4,6 +4,7 @@ type: feat
 _id: NoYO0hiCpE6gzbBY
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Gentle Fist III) </p><p>Beginning at 18th level, Your Gentle Fist unarmed damage becomes

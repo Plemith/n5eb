@@ -4,6 +4,7 @@ type: feat
 _id: y3vIyjpLMto9dDJU
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent One with Lightning II</strong>)</em> </p><p>Beginning at 7th level, you gain

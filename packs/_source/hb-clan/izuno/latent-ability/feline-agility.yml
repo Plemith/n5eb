@@ -4,6 +4,7 @@ type: feat
 _id: kEeqjkYFJSxTXSg8
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Starting at level 5 you can dash, hide and disengage as a bonus action and gain 1d6 to dexterity saving

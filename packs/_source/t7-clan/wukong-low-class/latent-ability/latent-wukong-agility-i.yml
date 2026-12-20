@@ -4,6 +4,7 @@ type: feat
 _id: X0GJPWNnTK3cZCPh
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, you gain a climbing speed equal to your movement speed, and increase your movement

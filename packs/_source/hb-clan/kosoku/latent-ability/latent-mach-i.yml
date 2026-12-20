@@ -4,6 +4,7 @@ type: feat
 _id: JxoPwTQCu0Ig3kgk
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>At 11th level, your movement speed can't fall under 20 feet excluding the <em><strong>restrained</strong></em>

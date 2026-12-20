@@ -4,6 +4,7 @@ type: feat
 _id: dUv8Ba5hrTFE7El6
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Ranton Clan Hijutsu</p>
     chat: ''

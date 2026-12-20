@@ -4,6 +4,7 @@ type: feat
 _id: bDBYbxpzoFxspFcS
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, when you would benefit from a short or long rest, you can craft a single auditory ninja

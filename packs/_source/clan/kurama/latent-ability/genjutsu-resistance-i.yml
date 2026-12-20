@@ -4,6 +4,7 @@ type: feat
 _id: lJtFZQfl9X1OnVlS
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, when you are subjected to a Genjutsu that would force you to make an Intelligence

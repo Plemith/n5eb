@@ -4,6 +4,7 @@ type: feat
 _id: FJn2g9x0FJGxH6TQ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd Level, you can spend 10 chakra to activate your latent Byakugan. It remains active for up to

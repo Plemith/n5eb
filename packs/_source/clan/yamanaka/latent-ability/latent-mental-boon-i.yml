@@ -4,6 +4,7 @@ type: feat
 _id: xJSDERmqm5XeMsR6
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, you gain 1 Mental boon of your choice from the Yamanaka Boons table, that you qualify

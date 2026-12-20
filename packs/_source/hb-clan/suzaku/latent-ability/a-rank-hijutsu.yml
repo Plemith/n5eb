@@ -4,6 +4,7 @@ type: feat
 _id: bnYppQzVsIAa6LTr
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em><strong>(You must have B-Rank Hijutsu)</strong></em> You gain the ability to learn A-Rank Suzaku Clan

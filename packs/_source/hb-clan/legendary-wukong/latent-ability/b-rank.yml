@@ -4,6 +4,7 @@ type: feat
 _id: EDqsFhaskzmwdlsF
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>C-Rank Hijutsu</strong></em>) </p><p>You gain the ability to learn B-Rank Legendary

@@ -4,6 +4,7 @@ type: feat
 _id: 2B4y0Wiuv9lXNcOc
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>(You must have Latent Twin Style) </p><p>Beginning at 15th level, you gain the Galvanation clan feature.</p>
     chat: ''

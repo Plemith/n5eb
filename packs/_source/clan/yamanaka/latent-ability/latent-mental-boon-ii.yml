@@ -4,6 +4,7 @@ type: feat
 _id: oER3fAfBv7OSvxfh
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Mental Boon I) </p><p>Beginning at 11th level, you gain a second Mental boon, of which

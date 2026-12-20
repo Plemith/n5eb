@@ -4,6 +4,7 @@ type: feat
 _id: dTAvpPthuit35HVA
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p><span style="font-family:Lexend,sans-serif">At 1st level, you can spend your movement speed on your turn to add

@@ -4,6 +4,7 @@ type: feat
 _id: 6SblKcwHFM9NqHij
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>Katana and Tachi you wield gaining the blocking I property, if they dont have it.</p>
     chat: ''

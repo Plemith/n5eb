@@ -4,6 +4,7 @@ type: feat
 _id: LoIl8t3II9tdTIby
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Explosion Release I) </p><p>Beginning at 15th level, jutsu you cast with the Earth or Lightning

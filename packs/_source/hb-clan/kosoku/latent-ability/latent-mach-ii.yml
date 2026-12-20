@@ -4,6 +4,7 @@ type: feat
 _id: ZOx54u3Q1ONFWH6s
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Mach Σ I</strong>)</em></p><p> At 15th level, you gain immunity to the

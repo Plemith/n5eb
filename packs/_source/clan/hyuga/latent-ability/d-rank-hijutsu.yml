@@ -4,6 +4,7 @@ type: feat
 _id: 0gmgGzEEFfynsNsp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Branch Family &amp; Latent Byakugan I)</p><p>You gain the ability to learn D- Rank Hyuga

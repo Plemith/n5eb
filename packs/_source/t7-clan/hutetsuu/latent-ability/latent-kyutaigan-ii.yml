@@ -4,6 +4,7 @@ type: feat
 _id: bJpf3M2S3OKp0PyJ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent Kyūtaigan I </strong></em>) </p><p>Beginning at 7th level, select a color

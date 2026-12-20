@@ -4,6 +4,7 @@ type: feat
 _id: 4Z4nHVEmzOW3NfDt
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <em><strong>Latent Master of Fear I</strong></em> ) Starting at 11th level, you gain another

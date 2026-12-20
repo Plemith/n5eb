@@ -4,6 +4,7 @@ type: feat
 _id: jph45a7jycdutndR
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Beast Master II) </p><p>Your Nin-dog begins to grow accustomed to growing along-side you.

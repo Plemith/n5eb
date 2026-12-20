@@ -4,6 +4,7 @@ type: feat
 _id: SSEuTcJX5aSZBP2z
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th level, you may choose one Hymenoptera to specialize in and gain its feature from the

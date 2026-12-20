@@ -4,6 +4,7 @@ type: feat
 _id: JlqJZAm3WmHR5nnQ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Starting at level 11th, You may delay the effects of a condition 1 turn. You can do this an amount of times

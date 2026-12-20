@@ -4,6 +4,7 @@ type: feat
 _id: DNlxNM52XtwNXws6
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Starting at 3rd level, twice per round when you would take damage of from a hostile creature or an effect from

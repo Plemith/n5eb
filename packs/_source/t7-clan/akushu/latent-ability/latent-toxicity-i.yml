@@ -4,6 +4,7 @@ type: feat
 _id: vmxnJxKcKsMqcCtL
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>Beginning at 1st level, you reduce poison damage by 1/4th</p>
     chat: ''

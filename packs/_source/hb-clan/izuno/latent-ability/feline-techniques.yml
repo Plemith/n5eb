@@ -4,6 +4,7 @@ type: feat
 _id: XD0AiKTpMf90zBnx
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>Beginning at 5th level You can choose 1 technique from the "Feline Techniques" trait</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: uLsx7Egzz1lLr4gn
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p><em>(You must have <strong>D-Rank Hijutsu</strong>)</em> Beginning at 3rd level, when you cast a Mugen Clan

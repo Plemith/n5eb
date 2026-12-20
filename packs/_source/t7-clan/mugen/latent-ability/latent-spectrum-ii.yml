@@ -4,6 +4,7 @@ type: feat
 _id: J4SMgydFyKQleKAK
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p><em>(You must have <strong>Latent Spectrum I</strong>)</em> Beginning at 11th level, select another 1st level

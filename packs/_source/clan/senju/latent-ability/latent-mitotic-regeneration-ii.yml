@@ -4,6 +4,7 @@ type: feat
 _id: grZ2sBQRUBG0hk7v
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>Beginning at 11th level, your maximum number of Senju Cells increases to 10.</p>
     chat: ''

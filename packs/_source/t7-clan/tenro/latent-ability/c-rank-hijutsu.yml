@@ -4,6 +4,7 @@ type: feat
 _id: IHaGiW1wB0cn3Ya8
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>D-Rank Hijutsu</strong></em>) You gain the ability to learn C-Rank Tenrō Clan

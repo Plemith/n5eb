@@ -4,6 +4,7 @@ type: feat
 _id: erUiW3Vop5nXICgk
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: <p>(You must have Latent Chilled Body I) </p><p>Beginning at 15th level, You gain immunity to cold damage.</p>
     chat: ''

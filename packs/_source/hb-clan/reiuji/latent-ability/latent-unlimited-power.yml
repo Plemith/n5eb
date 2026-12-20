@@ -4,6 +4,7 @@ type: feat
 _id: ly2g4QIVeUcVDkcK
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th level, Once per rest, you can cast a Reiuji clan hijutsu that does not deal damage, without

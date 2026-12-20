@@ -4,6 +4,7 @@ type: feat
 _id: 4dZ4DPemfBLwb44u
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Third Eye II) </p><p>Beginning at 15rd level, ranged weapon or taijutsu attacks ignore

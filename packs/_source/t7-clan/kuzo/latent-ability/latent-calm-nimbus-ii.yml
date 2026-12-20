@@ -4,6 +4,7 @@ type: feat
 _id: IAbs6woesR0lNnnV
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Calm Nimbus I</strong>)</em> Beginning at 7th level, you reduce damage of the

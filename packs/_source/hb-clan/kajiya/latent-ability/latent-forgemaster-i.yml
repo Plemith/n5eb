@@ -4,6 +4,7 @@ type: feat
 _id: 1OAvF3Ie1anBYd40
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>You gain proficiency in either Armorsmith Kits or Weaponsmith Kits. As an action, you may spend a charge of a

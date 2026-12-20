@@ -4,6 +4,7 @@ type: feat
 _id: 9Vnbgdt6GbTN3UYS
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 8
   description:
     value: >-
       <p>Beginning at 15th level, you can transform into a shark like form gaining the benefits of the Shark Skinned

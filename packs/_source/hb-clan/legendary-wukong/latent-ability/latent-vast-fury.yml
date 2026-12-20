@@ -4,6 +4,7 @@ type: feat
 _id: bWOFQ0vxfJ9nNFgw
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>You can never gain Immunity to the Berserk condition and your Berserk permanently changes to <strong>Berserk

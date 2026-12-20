@@ -4,6 +4,7 @@ type: feat
 _id: 7GAOlUcf4FW3H5s4
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <em><strong>Latent Mechanical Resilience I</strong></em> ) You don't need to eat, drink, or

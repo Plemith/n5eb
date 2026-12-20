@@ -4,6 +4,7 @@ type: feat
 _id: Qbayaerbo8bakxW0
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Ice Release III) </p><p>Beginning at 15th level, you gain the 11th level effect of the

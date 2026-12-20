@@ -4,6 +4,7 @@ type: feat
 _id: 5XOjH8K8xN2Wyaut
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Auditory Weaponry II) </p><p>Starting at 11th level, when you would cast a Genjutsu with

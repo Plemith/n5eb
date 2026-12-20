@@ -4,6 +4,7 @@ type: feat
 _id: sm2SRsD4EX8Rfrt2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>Beginning at 1st level, you have either 60 feet of Darkvision or 30 feet of Tremorsense, pick one.</p>
     chat: ''

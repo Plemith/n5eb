@@ -4,6 +4,7 @@ type: feat
 _id: SqL99dq9vzfr0q65
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 11th level, when you cast a jutsu with the Earth Release keyword that creates a construct or gives

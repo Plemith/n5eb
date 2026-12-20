@@ -4,6 +4,7 @@ type: feat
 _id: 1E71PhfKjVrVZbvL
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p><em>(You must have <strong>Latent Children of the Sky III</strong>)</em> Beginning at 3rd level, you reduce all

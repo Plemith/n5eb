@@ -4,6 +4,7 @@ type: feat
 _id: qv6MxZbHv8yzweq5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Water Reservoirs I) </p><p>Beginning at 11th level, You can choose to instead spend your

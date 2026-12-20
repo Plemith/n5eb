@@ -4,6 +4,7 @@ type: feat
 _id: xUTMwVd9Xkkzm2DI
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <strong>Frog Stack II</strong>) </p><p>When you reach 18th level, Increase the range to 120ft,

@@ -4,6 +4,7 @@ type: feat
 _id: 2ZiNmPqsikanu5JJ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Space Bodies I) Beginning at 15th level, whenever you take damage, except for psychic,

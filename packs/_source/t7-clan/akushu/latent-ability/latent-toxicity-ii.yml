@@ -4,6 +4,7 @@ type: feat
 _id: 27QGpGWjNG92slCe
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Toxicity I</strong></em> ) </p><p>Beginning at 3rd level, you have resistance

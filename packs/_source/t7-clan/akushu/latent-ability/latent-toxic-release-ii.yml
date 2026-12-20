@@ -4,6 +4,7 @@ type: feat
 _id: UU7TpeUHKUoeMwg6
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Toxic Release II</strong></em> ) </p><p>Beginning at 7th level, when casting a

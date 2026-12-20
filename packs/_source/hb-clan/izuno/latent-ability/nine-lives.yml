@@ -4,6 +4,7 @@ type: feat
 _id: KPwCo5DwrOH0JdE4
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Starting at level 8 You can recover from a lethal blow that would bring you to 0 HP and go back to 1 HP

@@ -4,6 +4,7 @@ type: feat
 _id: K0VaoZu9en9iW97z
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have C-Rank Hijutsu) </p><p>You gain the ability to learn B-Rank Hozuki Clan Hijutsu</p>
     chat: ''

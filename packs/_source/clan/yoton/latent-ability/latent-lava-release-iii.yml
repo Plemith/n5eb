@@ -4,6 +4,7 @@ type: feat
 _id: CXWkeIYj1B2ywy00
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Lava Release I) </p><p>Beginning at 11th level, select two qualities from the Lava

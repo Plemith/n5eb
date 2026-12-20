@@ -4,6 +4,7 @@ type: feat
 _id: BuV4ipckGI5PPuRr
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Ōtsutsuki Talent I) </p><p>At 15th level select another option from Latent Ōtsutsuki

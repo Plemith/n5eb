@@ -4,6 +4,7 @@ type: feat
 _id: 5YEiWvny3C6fVduE
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p><span style="font-family:Lexend,sans-serif">You gain the ability to learn Clan Feats, with Zoldyck Clan as a

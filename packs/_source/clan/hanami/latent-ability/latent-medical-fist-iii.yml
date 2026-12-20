@@ -4,6 +4,7 @@ type: feat
 _id: EwdxEPXmj8rfX0e0
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Medical Fist II) </p><p>At 7th level, your bonus to range from the Medical Fist Stance

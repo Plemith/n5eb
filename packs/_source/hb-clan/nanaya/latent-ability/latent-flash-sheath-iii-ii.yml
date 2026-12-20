@@ -4,6 +4,7 @@ type: feat
 _id: dwvQGy5g2uGsnxqZ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <strong>Latent Flash Sheath II</strong>)</p><p> Starting at 15th level, Nanaya Clan Hijutsu add

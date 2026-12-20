@@ -4,6 +4,7 @@ type: feat
 _id: K8mzKT1QjRIZV3s7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Crystalline Stone I) </p><p>Beginning at 15rd level, the reduction transforms and becomes

@@ -4,6 +4,7 @@ type: feat
 _id: up5AQ4mgrIdli583
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Beast Master I) </p><p>Beginning at 7th level, when you and your Nin-Dog are on opposite

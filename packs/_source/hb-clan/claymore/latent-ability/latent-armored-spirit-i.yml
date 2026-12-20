@@ -4,6 +4,7 @@ type: feat
 _id: iLw8yfb97R74mBFj
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th level, while you are wearing light or medium armor your movement speed is increased by +10

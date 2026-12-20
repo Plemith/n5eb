@@ -4,6 +4,7 @@ type: feat
 _id: LhBrY32PQ55aPnLa
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Mental Clarity II) </p><p>Beginning at 18th level, as a bonus action you can target one

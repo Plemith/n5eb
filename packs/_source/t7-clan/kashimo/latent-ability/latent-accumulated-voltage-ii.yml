@@ -4,6 +4,7 @@ type: feat
 _id: DDUI4Y2LwW9aBF24
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, you gain access to the <em><strong>Accumulated Voltage</strong></em> feature of the

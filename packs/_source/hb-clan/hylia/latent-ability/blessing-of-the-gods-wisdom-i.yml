@@ -4,6 +4,7 @@ type: feat
 _id: 8K9vyk76Kr2ddgd8
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p><em>(You must have <strong>Latent Fated Path</strong> for <strong>Path of Wisdom</strong>)</em>

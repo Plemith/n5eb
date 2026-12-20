@@ -4,6 +4,7 @@ type: feat
 _id: 7qCYW72Z2GtWoXKj
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Space Bodies II) </p><p>Beginning at 18 th level, your flying speed no longer uses up a

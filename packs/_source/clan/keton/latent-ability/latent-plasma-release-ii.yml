@@ -4,6 +4,7 @@ type: feat
 _id: 1qlsUoVJQg9V7Q8S
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Plasma Release I) </p><p>Beginning at 15th level, you can use this feature three times

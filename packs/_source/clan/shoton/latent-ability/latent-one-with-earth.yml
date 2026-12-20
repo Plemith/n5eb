@@ -4,6 +4,7 @@ type: feat
 _id: CJuCNEw49CoqwKCS
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Beginning at 7th level, You may use Charisma as your Ninjutsu ability modifier for Ninjutsu with the Earth

@@ -4,6 +4,7 @@ type: feat
 _id: pyHKQnF3j4TezcKz
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Black Powder Ammunution</strong>) </p><p>You learn how to replace the Ammunition

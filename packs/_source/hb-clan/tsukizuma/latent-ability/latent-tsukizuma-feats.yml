@@ -4,6 +4,7 @@ type: feat
 _id: WzRMaSYlwE6OhJgT
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the Ability to learn Clan Feats with the Tsukizuma Clan as a prerequisite</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: y88qXCC9wtppQ5aX
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Starting at 3rd Level, when you succed a Charimsa Skill Check by 5 or more, the creature you made the check

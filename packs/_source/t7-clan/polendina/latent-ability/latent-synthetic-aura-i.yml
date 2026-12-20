@@ -4,6 +4,7 @@ type: feat
 _id: NaqDM6U4Oy4w377s
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p><em>(You must have <strong>Latent Synthetic Origins</strong>)</em> Beginning at 1st level, at the end of each

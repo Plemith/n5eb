@@ -4,6 +4,7 @@ type: feat
 _id: sFSTGhfh3VGc5dYi
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Naibugan I</strong>) Beginning at 7th level, you gain access to the second

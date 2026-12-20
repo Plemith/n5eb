@@ -4,6 +4,7 @@ type: feat
 _id: NzoOZtLK9lxtWYXg
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Star Chakra II ) Beginning at 7th level, when you cast a jutsu -- except Hoshi hijutsu --

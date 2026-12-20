@@ -4,6 +4,7 @@ type: feat
 _id: qLuqrj2n15bvIBoc
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th level, select one weapon with which you have proficiency with. This weapon can be manifested

@@ -4,6 +4,7 @@ type: feat
 _id: z9McfEIksE8Kac49
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em><strong>(You must have Latent Spark I)</strong></em> </p><p>Starting at 11th level You gain access to the

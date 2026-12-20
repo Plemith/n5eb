@@ -4,6 +4,7 @@ type: feat
 _id: Q2Coo6tXGn3TBYzX
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Kaguya Clan as a Prerequisite</p>
     chat: ''

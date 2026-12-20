@@ -4,6 +4,7 @@ type: feat
 _id: dCddxvG1ebkRB1z3
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Storm Release III) </p><p>Beginning at 18th level, the bonus damage increases to 2 damage

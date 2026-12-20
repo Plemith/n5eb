@@ -4,6 +4,7 @@ type: feat
 _id: ztu6CozGvDEdWK40
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Immaculate Precision I)</p><p>Beginning at 1st level, ranged attacks with shuriken gain a

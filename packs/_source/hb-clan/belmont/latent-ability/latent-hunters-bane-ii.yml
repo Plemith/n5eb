@@ -4,6 +4,7 @@ type: feat
 _id: 1lBJRyBK36KzXny2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent Hunter's Bane I</strong></em>) </p><p>Beginning at 7th level, you can pick

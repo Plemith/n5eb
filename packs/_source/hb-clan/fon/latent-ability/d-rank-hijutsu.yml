@@ -4,6 +4,7 @@ type: feat
 _id: TpldOQN89dRq7r6W
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Onmitsukidō Hijutsu.</p>
     chat: ''

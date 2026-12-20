@@ -4,6 +4,7 @@ type: feat
 _id: gCMr3LYvobQoruxM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Immaculate Precision IV) </p><p>Beginning at 18st level, ranged attacks with shuriken

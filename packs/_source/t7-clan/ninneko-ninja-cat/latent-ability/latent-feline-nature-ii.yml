@@ -4,6 +4,7 @@ type: feat
 _id: aGzjLdvJdrI21jt4
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Feline Nature I</strong>)</em> Beginning at 7th level, select another option

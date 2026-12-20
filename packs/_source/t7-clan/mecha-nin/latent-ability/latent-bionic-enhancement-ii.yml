@@ -4,6 +4,7 @@ type: feat
 _id: jH5ZXlsauAe45n7T
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>Latent Bionic Enhancement I</strong></em> ) You select another option from the

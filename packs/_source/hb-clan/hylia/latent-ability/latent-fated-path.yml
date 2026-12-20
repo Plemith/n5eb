@@ -4,6 +4,7 @@ type: feat
 _id: SzrME8fDNnjGWthq
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>You gain the <em><strong>Path of Fate</strong></em> feature, choosing between the <strong>Path of

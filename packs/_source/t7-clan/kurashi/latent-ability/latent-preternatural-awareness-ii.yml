@@ -4,6 +4,7 @@ type: feat
 _id: I2BqIcxhkGm3WNWx
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Preternatural Awareness I</strong>)</em> Beginning at 15th level, you regain one

@@ -4,6 +4,7 @@ type: feat
 _id: vrjj8QLCDSfplLza
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Razor-Sharp Senses I)</p><p> Beginning at 11rd level, you can now remake the attack roll,

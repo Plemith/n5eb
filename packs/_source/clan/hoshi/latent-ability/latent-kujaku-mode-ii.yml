@@ -4,6 +4,7 @@ type: feat
 _id: bwjG9VKNdzVrfMsb
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Kujaku Mode I ) </p><p>Beginning at 11th level, you gain any 11th level advancements you

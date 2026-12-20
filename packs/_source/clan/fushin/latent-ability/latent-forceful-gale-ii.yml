@@ -4,6 +4,7 @@ type: feat
 _id: o3z8lSJmlW9bJM8S
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>(You must have Latent Forceful Gale I) </p><p>Beginning at 7th level, your wind damage ignores resistance.</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: w0FtIk2wrT9D1iKA
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Wood Release I) </p><p>Beginning at 15th level, the temporary hit points gained increases

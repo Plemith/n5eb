@@ -4,6 +4,7 @@ type: feat
 _id: i5dkl3PrKoAnnaDU
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Starting At 11th Level, You can spend an Action and 6 Chakra to end any one mental condition on an ally within

@@ -4,6 +4,7 @@ type: feat
 _id: 4VRqcSGMbCPqM6s5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th, level you can use Beastlike Appearance. Entering this form cost an action and you can enter

@@ -4,6 +4,7 @@ type: feat
 _id: SYdzoma7DaGJDfTe
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, when looking at an item, you can view its craftsmanship. You're able to tell whether it

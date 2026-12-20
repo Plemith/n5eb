@@ -4,6 +4,7 @@ type: feat
 _id: OHk1v2jhjWCOtujT
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Latent Radiant Release I</strong>) </p><p>Starting at 11th level, Reduce the cost

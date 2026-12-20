@@ -4,6 +4,7 @@ type: feat
 _id: 31MVyyhfta7kQXtC
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>The Sacred Weapon</strong></em>) </p><p>Choose one monster adversary type,

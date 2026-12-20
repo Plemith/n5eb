@@ -4,6 +4,7 @@ type: feat
 _id: 7XXWRu8DLMNyRkwO
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>Startingt at 7th level, When you cast a Fujou clan hijutsu, you heal 2 Hit Points.</p>
     chat: ''

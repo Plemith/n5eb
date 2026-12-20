@@ -4,6 +4,7 @@ type: feat
 _id: SkDczb9T5dmS2Q7R
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent Bearding I</strong></em>) </p><p>Whenever you would be attempting to make an

@@ -4,6 +4,7 @@ type: feat
 _id: pdFZPDYMwA4qOMda
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Feline Legacy</strong>)</em> Beginning at 3rd level, you gain a bonus to

@@ -4,6 +4,7 @@ type: feat
 _id: dJAMojKnDux8tcLd
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p><em>(You must have <strong>Latent Adaptability III</strong>)</em> Beginning at 15th level, you increase your

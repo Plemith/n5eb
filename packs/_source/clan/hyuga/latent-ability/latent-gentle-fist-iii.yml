@@ -4,6 +4,7 @@ type: feat
 _id: zTyVFFlnXBXNd4Z3
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Gentle Fist II) </p><p>Beginning at 11th level, Your Gentle Fist unarmed damage becomes

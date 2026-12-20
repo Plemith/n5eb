@@ -4,6 +4,7 @@ type: feat
 _id: kDYZyfvG7xuf03Uy
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>At 11th level, when a creature would fail a saving throw against a Reiuji clan hijutsu you cast, that deals

@@ -4,6 +4,7 @@ type: feat
 _id: 8cq39NWrzYv4XRUa
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Food Pill II) </p><p>Beginning at 15th level, you can take the Red Chili Pill as a bonus

@@ -4,6 +4,7 @@ type: feat
 _id: 6xLmWaBFFw14Od4f
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Revelation</strong>)</em> At 11th level, you gain the <strong>Feel the

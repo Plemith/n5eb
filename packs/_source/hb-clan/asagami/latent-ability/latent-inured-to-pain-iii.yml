@@ -4,6 +4,7 @@ type: feat
 _id: 3xMJgskh1m1cc7qb
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <strong>Latent Inured to Pain II</strong>) Starting at level 18th, You ignore the first rank of

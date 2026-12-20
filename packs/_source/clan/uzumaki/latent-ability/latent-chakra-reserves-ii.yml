@@ -4,6 +4,7 @@ type: feat
 _id: GKarTF9NNWX0XZvE
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Chakra Reserves I) </p><p>Beginning at 11th level, your maximum number of Reserve Cells

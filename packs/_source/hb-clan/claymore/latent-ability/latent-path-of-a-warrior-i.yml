@@ -4,6 +4,7 @@ type: feat
 _id: A05spWr5HtYznWvQ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Beginning at 18th level, choose either Defensive Type or Offensive Type. You gain the first and third bullet of

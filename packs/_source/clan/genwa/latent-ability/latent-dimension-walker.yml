@@ -4,6 +4,7 @@ type: feat
 _id: Hs7e2t4g0nBx5rz6
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: <p>Beginning at 1st level, you gain the ability to communicate with machines</p>
     chat: ''

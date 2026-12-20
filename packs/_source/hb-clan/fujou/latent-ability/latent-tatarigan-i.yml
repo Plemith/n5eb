@@ -4,6 +4,7 @@ type: feat
 _id: 3ICzt6AGt6jjfMIN
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>You may spend a bonus action and 10 chakra to activate your <strong>Tatarigan</strong> for 1 minute. While your

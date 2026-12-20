@@ -4,6 +4,7 @@ type: feat
 _id: xAngIhLQcHZTGBgN
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 11th level, as long as you are equipped with your Auditory Ninja Tool, when you would cast a

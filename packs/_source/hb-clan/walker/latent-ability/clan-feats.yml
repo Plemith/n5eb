@@ -4,6 +4,7 @@ type: feat
 _id: 6qZggzWrnRNWV9rd
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>You gain the ability to learn Clan Feats, with Walker Clan as a Prerequisite</p>
     chat: ''

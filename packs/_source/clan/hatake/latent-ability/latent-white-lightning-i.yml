@@ -4,6 +4,7 @@ type: feat
 _id: ak311goEwh7rfq75
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent White Chakra I) </p><p>Beginning at 11th level, jutsu you cast with the Lightning Release

@@ -4,6 +4,7 @@ type: feat
 _id: BPGlWEBPFLG5I5dB
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Fujou Clan as a Prerequisite</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: AfP7swvJIWar9XRe
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Third Eye I) </p><p>Beginning at 7th level, the bonus to weapon attacks now also apply to

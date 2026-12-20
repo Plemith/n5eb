@@ -4,6 +4,7 @@ type: feat
 _id: 3YgghNXNO4fEZPn5
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Natural Magick I</strong>)</p><p> Beginning at 11th level, you instead gain a

@@ -4,6 +4,7 @@ type: feat
 _id: tOno8LPPzM1iNIF7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>Beginning at 3rd level, you can deal double damage to structures, constructs and objects.</p>
     chat: ''

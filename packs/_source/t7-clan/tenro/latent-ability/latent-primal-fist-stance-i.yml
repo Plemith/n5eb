@@ -4,6 +4,7 @@ type: feat
 _id: IUmVDjXfXpaUxoin
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, your unarmed attacks deal 1d6 bludgeoning or slashing damage (your choice). While in

@@ -4,6 +4,7 @@ type: feat
 _id: ueJufX8Rt54j0XNa
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>Beginning at 7th level, you gain 1 <strong>Talent</strong> from the <em><strong>Prideful Focus</strong></em>

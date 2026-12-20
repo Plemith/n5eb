@@ -4,6 +4,7 @@ type: feat
 _id: UfUtk1CM8aaMVqXa
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, you gain the 3rd level version of the <strong>Luminosity</strong> feature, with Lumen

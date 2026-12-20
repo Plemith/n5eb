@@ -4,6 +4,7 @@ type: feat
 _id: 1aR78gzsESwLf7xa
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <strong>Myōboku Connections II</strong>) </p><p>At 11th level you can add another Role to any

@@ -4,6 +4,7 @@ type: feat
 _id: 08cofulnckt7qakb
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, Select one nature release keyword from that you have access to. Jutsu you cast with the

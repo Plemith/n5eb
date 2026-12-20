@@ -4,6 +4,7 @@ type: feat
 _id: 9Awc6jEpNohAeN0R
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Will-O-Wisps I) </p><p>Beginning at 15th level, the range of this feature increases to 10

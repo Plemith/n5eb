@@ -4,6 +4,7 @@ type: feat
 _id: 43HlrHtn7DC1vsWG
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: <p>(You must have Latent Food Insolation I) </p><p>You can spend your calories in this way, as a Bonus Action</p>
     chat: ''

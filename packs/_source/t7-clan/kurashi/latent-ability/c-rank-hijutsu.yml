@@ -4,6 +4,7 @@ type: feat
 _id: O22vEzRWDL3ZeJyp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>D-Rank Hijutsu</strong>)</em> You gain the ability to learn C-Rank Kurashi

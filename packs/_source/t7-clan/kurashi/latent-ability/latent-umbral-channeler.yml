@@ -4,6 +4,7 @@ type: feat
 _id: uBzuO5OwkVbySJp9
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent School of Academia I</strong>)</em> </p><p>You may cast Kurashi Hijutsu using

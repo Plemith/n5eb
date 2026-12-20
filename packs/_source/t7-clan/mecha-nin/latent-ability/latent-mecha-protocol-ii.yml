@@ -4,6 +4,7 @@ type: feat
 _id: qAgNaEYrNTe4iVnj
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent Mecha Protocol I</strong></em> ) Beginning at 11th level, you can spend any

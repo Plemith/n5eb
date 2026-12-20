@@ -4,6 +4,7 @@ type: feat
 _id: lop5SBPyQP22Lu9D
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Dragon Claws II) </p><p>Beginning at 15th level, your unarmed damage die becomes a

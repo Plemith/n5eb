@@ -4,6 +4,7 @@ type: feat
 _id: wTRKsI1puYbAfnKM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, As a bonus action, you can take the Green Spinach Pill. When you do, you lose 2

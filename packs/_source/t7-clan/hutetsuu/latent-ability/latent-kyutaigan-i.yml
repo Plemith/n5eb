@@ -4,6 +4,7 @@ type: feat
 _id: 7WuXUzp9c71ga2Pg
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, you can spend 10 Chakra to activate the Kyūtaigan as a bonus action. The Kyūtaigan

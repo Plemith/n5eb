@@ -4,6 +4,7 @@ type: feat
 _id: i2keGFEju1D5bSwC
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Star Chakra I ) </p><p>Your pool of Star Chakra is equal to your Con mod + your level. To

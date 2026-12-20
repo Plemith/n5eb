@@ -4,6 +4,7 @@ type: feat
 _id: E8FNeSLauDDdY3Vd
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th level, you may use Constitution in place of Intelligence for Ninjutsu you cast with the

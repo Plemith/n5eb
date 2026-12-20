@@ -4,6 +4,7 @@ type: feat
 _id: TZyO8pfyB3KuO4h1
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <em><strong>B-Rank Hijutsu</strong></em>) You gain the ability to learn A-Rank Mecha-nin Clan

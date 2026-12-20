@@ -4,6 +4,7 @@ type: feat
 _id: nOJoOF5zG9piu5qe
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Advanced Chakra Control II) </p><p>Beginning at 15th level, select one additional keyword

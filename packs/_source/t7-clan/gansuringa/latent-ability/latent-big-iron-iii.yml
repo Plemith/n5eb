@@ -4,6 +4,7 @@ type: feat
 _id: 2MP4LUzQ7atuvIrw
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <strong>Latent Big Iron II</strong> and <strong>Latent Grit I</strong>) </p><p>Starting at 7th

@@ -4,6 +4,7 @@ type: feat
 _id: XKmfBsn31sucDrX4
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent Manipulative Bloodline I</strong></em>) You add an extra 1d4 to checks made

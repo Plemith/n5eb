@@ -4,6 +4,7 @@ type: feat
 _id: LbQ0MNlRWPpmoko7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Bright Unrivaled, Perfect Idol II ) Beginning at 15th level, you may now inflict

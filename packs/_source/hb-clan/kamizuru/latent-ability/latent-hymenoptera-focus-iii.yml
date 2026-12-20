@@ -4,6 +4,7 @@ type: feat
 _id: C0NkH3B4wCWd8Xg2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Latent Hymenoptera Focus II</strong></em>) </p><p>Beginning at 15th level, you may

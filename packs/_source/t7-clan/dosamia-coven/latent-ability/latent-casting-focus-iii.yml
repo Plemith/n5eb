@@ -4,6 +4,7 @@ type: feat
 _id: sfJDweWmsR0cEziN
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <strong>Latent Casting Focus II</strong>)</p><p>Starting at 3rd level, while wielded by you,

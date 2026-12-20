@@ -4,6 +4,7 @@ type: feat
 _id: qteQYJHWpmo3ITXo
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Vector Evolution I</strong>) </p><p>Beginning at 11th level, you gain a second

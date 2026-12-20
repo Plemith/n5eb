@@ -4,6 +4,7 @@ type: feat
 _id: BSoKNig7DeGTk6An
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <strong>Myōboku Connections</strong>) </p><p>While you are within 30ft of a Toad that you

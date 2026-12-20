@@ -4,6 +4,7 @@ type: feat
 _id: 9D53t3RfqCbwJ2Iy
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Inured to Pain I</strong>) </p><p>Begining at 15th level, you may use

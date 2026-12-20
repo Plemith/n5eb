@@ -4,6 +4,7 @@ type: feat
 _id: 6zD99KculTt2gWcO
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Designated Existence) </p><p>Beginning at 7th level, you can enter your Corrupted Chakra

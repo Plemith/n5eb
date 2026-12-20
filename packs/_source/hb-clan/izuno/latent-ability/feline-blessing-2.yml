@@ -4,6 +4,7 @@ type: feat
 _id: QYIPYC4Tqe4kUeW8
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(Requires Felines Blessing 1) </p><p>You gain cat eyes and cat ears, giving you 30 ft. of darkvision and

@@ -4,6 +4,7 @@ type: feat
 _id: vFU2rwJEwC53wtvz
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>Beginning at 1st level, Futton Clan Hijutsu you cast that doesn't add your ability modifier to damage, gains a

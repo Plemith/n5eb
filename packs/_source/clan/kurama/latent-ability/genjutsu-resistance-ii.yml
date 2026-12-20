@@ -4,6 +4,7 @@ type: feat
 _id: 6MddL0mxDuz6qKPG
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>You must have Latent Genjutsu Resistance I) Beginning at 7th level, when you are subjected to a Genjutsu that

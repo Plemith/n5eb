@@ -4,6 +4,7 @@ type: feat
 _id: nuFKe09WsrH2iG1C
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent Beast Blooded II</strong></em> )</p><p> Beginning at 11th level, you count as

@@ -4,6 +4,7 @@ type: feat
 _id: yxZvWLtNdP6mEqSc
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>At 3rd level, Whenever you are falling, you may ignore damage from falling equal to 5 x your level.</p>
     chat: ''

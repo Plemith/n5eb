@@ -4,6 +4,7 @@ type: feat
 _id: YcSlBLe06rb4wmvw
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, as a bonus action after casting a jutsu with the Fire Release keyword, you can morph

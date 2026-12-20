@@ -4,6 +4,7 @@ type: feat
 _id: 00rrrQHxmIBqktdU
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Luminocity I</strong>) Starting at 11th level, you gain the 7th level version of

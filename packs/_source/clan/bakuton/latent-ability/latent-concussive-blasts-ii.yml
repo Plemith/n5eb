@@ -4,6 +4,7 @@ type: feat
 _id: 0Vbs7j86o2WJo5Oe
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Concussive Blasts I)</p><p>Beginning at 11th level, when you would cast a Bakuton clan

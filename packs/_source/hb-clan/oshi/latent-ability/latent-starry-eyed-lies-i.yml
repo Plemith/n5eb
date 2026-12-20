@@ -4,6 +4,7 @@ type: feat
 _id: zePLEDZO9ONLMVhN
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, you manifest a single starry eye of a color of your choosing. You can gain the active

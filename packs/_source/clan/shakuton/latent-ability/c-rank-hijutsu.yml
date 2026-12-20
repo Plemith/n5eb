@@ -4,6 +4,7 @@ type: feat
 _id: 3mi79mnpw1XgNVEw
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>(You must have D-Rank Hijutsu) </p><p>You gain the ability to learn C-Rank Shakuton Clan Hijutsu</p>
     chat: ''

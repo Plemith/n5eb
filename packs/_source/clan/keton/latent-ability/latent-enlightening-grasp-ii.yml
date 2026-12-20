@@ -4,6 +4,7 @@ type: feat
 _id: 40OLK2MvLVCseeFK
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>(You must have Latent Enlightening Grasp I) </p><p>You can now target objects being held or worn. If you target

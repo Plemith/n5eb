@@ -4,6 +4,7 @@ type: feat
 _id: sDQiBNdPBO4ZS3KO
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You Must have <strong>Latent Regeneration I</strong>)</p><p>Beginning at 7th level you may instead spend any

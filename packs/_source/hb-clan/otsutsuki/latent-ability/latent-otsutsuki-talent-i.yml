@@ -4,6 +4,7 @@ type: feat
 _id: xtH8aJCFxs7OEoq8
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Byakugan) Beginning at 7th level, you gain one of the following:</p><ul data-start="90"

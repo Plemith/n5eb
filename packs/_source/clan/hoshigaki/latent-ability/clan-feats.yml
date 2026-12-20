@@ -4,6 +4,7 @@ type: feat
 _id: NtMXEK6rYNZeFBfY
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 7
   description:
     value: <p>You gain the ability to learn Clan Feats, with Hoshigaki Clan as a Prerequisite</p>
     chat: ''

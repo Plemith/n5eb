@@ -4,6 +4,7 @@ type: feat
 _id: L99NLTOfdACedwIi
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Weapon Formation I) </p><p>Beginning at 7th level, select another damage type between

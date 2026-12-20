@@ -4,6 +4,7 @@ type: feat
 _id: ASvTCQSLewGvyJrs
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Single-Swing Style I) </p><p>At 15th level, when you cast a Bukijutsu that uses a Katana

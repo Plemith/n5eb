@@ -4,6 +4,7 @@ type: feat
 _id: 6tYU64Ag3GnZQ3cp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Frigid Cold II) </p><p>Beginning at 15th level, the inflicted penalty now also applied to

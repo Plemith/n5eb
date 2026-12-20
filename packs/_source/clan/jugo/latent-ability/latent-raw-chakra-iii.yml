@@ -4,6 +4,7 @@ type: feat
 _id: FJC99G0EAC6vRJpI
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Raw Chakra I) </p><p>Beginning at 11th level, you can select one additional Raw chakra

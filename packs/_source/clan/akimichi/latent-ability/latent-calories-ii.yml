@@ -4,6 +4,7 @@ type: feat
 _id: at53RN9MjO5NFLKL
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>(You must have Latent Calories I) </p><p>Increase the maximum number of calories you can have to 10.</p>
     chat: ''

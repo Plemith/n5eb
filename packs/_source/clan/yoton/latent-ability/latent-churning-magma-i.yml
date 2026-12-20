@@ -4,6 +4,7 @@ type: feat
 _id: fMIKl1GXxLizr8QN
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>Beginning at 7th level, fire damage you deal, deals 1d4 additional damage.</p>
     chat: ''

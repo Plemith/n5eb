@@ -4,6 +4,7 @@ type: feat
 _id: 8v60uD2MQrq4ryOz
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Battle Junkie II</strong>)</em> </p><p>Beginning at 15th level, when a

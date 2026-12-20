@@ -4,6 +4,7 @@ type: feat
 _id: hCbkdcvgkUAz78jp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Lightning Release Inability) </p><p>Beginning at 18th level, whenever you cast a Ninjutsu

@@ -4,6 +4,7 @@ type: feat
 _id: as9GWzchk2Alo1Kz
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, you do not need to breathe, you can remain awake for 72 hours before any negative

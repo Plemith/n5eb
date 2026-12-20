@@ -4,6 +4,7 @@ type: feat
 _id: Gp38dOqx7s3JTxAK
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Beginning at 11th level, when you would make a saving throw against a jutsu with the medical keyword, you gain

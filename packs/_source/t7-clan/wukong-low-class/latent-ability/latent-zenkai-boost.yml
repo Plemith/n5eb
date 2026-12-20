@@ -4,6 +4,7 @@ type: feat
 _id: xKFvDyob21kYRXQP
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Beginning at 7th level, once per long rest, when you would be reduced to 0 hit points and are healed for at

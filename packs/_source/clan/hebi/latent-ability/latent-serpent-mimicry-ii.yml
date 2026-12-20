@@ -4,6 +4,7 @@ type: feat
 _id: XSgujUrs9tKhgtqW
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Serpent Mimicry I) </p><p>Beginning at 7th level, you gain the second special sense you

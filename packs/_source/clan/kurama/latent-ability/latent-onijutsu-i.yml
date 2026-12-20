@@ -4,6 +4,7 @@ type: feat
 _id: maboLEdKivZnTyt8
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>Beginning at 7th level, you gain a number of Onijutsu coils equal to your proficiency bonus per long rest. You

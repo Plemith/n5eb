@@ -4,6 +4,7 @@ type: feat
 _id: 1g47HnrVi7ytZbAb
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Iburi Clan as a prerequisite.</p>
     chat: ''

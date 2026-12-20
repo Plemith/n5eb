@@ -4,6 +4,7 @@ type: feat
 _id: Y7F0Eppyc8PSgSpF
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><span style="font-family:Lexend,sans-serif">Beginning at 11th level, you gain a feat associated with one of the

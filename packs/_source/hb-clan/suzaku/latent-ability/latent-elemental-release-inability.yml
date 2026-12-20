@@ -4,6 +4,7 @@ type: feat
 _id: 05HuaBqPORhIwM8O
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Starting at 1st level, You cannot cast or learn ninjutsu with the Water Release, Wind Release, Earth Release,

@@ -4,6 +4,7 @@ type: feat
 _id: zQQxJk4OjBR5UqZZ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have <strong>Latent Beastlike Appearance I</strong>)</p><p> Beginning at 11th level, you can enter

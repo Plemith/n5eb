@@ -4,6 +4,7 @@ type: feat
 _id: SoEGfudThNQLoxBq
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>You gain a swarm of Nano-Insects. As an Action you can use the following;</p><p></p><p>Nano-Insect Swarm.

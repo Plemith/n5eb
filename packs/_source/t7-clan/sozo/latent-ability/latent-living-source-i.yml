@@ -4,6 +4,7 @@ type: feat
 _id: hTPdKZezSg37X5N6
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Increase your chakra point total by 1 for every level you character has, thereafter, each time you gain a

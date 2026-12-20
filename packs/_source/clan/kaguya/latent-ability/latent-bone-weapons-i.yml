@@ -4,6 +4,7 @@ type: feat
 _id: jpUUZDsiYwPc8mMI
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, select one type of simple weapon. As a bonus action you can conjure this weapon and it

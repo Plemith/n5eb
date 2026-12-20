@@ -4,6 +4,7 @@ type: feat
 _id: iMMFmg8IGxHQCOkk
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have C-Rank Hijutsu) </p><p>You gain the ability to learn B-Rank Fuma Clan Hijutsu</p>
     chat: ''

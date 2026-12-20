@@ -4,6 +4,7 @@ type: feat
 _id: TVi9SRPG3058Uflg
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>You may pick either a <em><strong>Dagger</strong></em> or <em><strong>Staff</strong></em> as your Latent

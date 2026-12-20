@@ -4,6 +4,7 @@ type: feat
 _id: vdI6OcNeUWkG1uHU
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Empowered Healing I) </p><p>Beginning at 11th level, alternatively, if you use this

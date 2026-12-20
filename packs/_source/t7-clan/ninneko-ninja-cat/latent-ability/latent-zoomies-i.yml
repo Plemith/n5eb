@@ -4,6 +4,7 @@ type: feat
 _id: wjimywxAVowt8AFG
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning At 1st level, when you move on your turn, you can double your speed until the end of the turn. Once

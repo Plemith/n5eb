@@ -4,6 +4,7 @@ type: feat
 _id: 1uiLpTKLC7MpM7Ab
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Storm Release I) </p><p>Beginning at 15th level, This limit is increased to three times

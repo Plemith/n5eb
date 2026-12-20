@@ -4,6 +4,7 @@ type: feat
 _id: 8CVPTV6Eb8UTO297
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>Beginning at 1st level, twice per long rest, you can add 1d4 to any constitution saving throw.</p>
     chat: ''

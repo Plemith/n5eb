@@ -4,6 +4,7 @@ type: feat
 _id: cLY0re7XBMpwaGCQ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Disorientation I) Beginning at 15th level, the save DC to remove ranks of Disorientation

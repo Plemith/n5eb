@@ -4,6 +4,7 @@ type: feat
 _id: uusrq9Swy6EArSw1
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <em><strong>Latent Hunter's Bane I</strong></em>) </p><p>When you roll initiative against your

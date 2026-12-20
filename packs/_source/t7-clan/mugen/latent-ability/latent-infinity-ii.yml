@@ -4,6 +4,7 @@ type: feat
 _id: ytQGN1sSxA86eWNg
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p><em>(You must have <strong>Latent Infinity I </strong>)</em> Beginning at 15th level, you roll a 1d6 instead of

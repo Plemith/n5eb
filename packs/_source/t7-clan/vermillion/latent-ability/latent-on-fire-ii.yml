@@ -4,6 +4,7 @@ type: feat
 _id: TaYui9NYEkmkTshg
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent On Fire I</strong>)</em> Beginning at 7th level you can select one additional

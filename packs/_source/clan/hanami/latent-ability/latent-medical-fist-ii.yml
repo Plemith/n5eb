@@ -4,6 +4,7 @@ type: feat
 _id: RuLGszJO9SXz84Pe
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Medical Fist I) </p><p>At 3rd level, while in the Medical Fist Stance, Ninjutsu you cast

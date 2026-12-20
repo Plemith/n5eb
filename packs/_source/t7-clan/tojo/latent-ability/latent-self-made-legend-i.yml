@@ -4,6 +4,7 @@ type: feat
 _id: BT0VphRu0r1DkS8O
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Beginning at 1st level, select one Taijutsu Fighting Stance that you know. This stance becomes known as your

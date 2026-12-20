@@ -4,6 +4,7 @@ type: feat
 _id: KjEESFRkXJErG6le
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Latent Beast Blooded III</strong></em> ) At 15th level, you can spend a action and

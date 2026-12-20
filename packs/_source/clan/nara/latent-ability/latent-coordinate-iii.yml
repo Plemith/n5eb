@@ -4,6 +4,7 @@ type: feat
 _id: e5c26pkbPbJ1hirE
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have Latent Coordinate II) </p><p>Beginning at 11th level, the bonus increases to a +3.</p>
     chat: ''

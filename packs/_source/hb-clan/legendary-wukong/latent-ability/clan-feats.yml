@@ -4,6 +4,7 @@ type: feat
 _id: PIAgPLrAYRE7WhG2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Legendary Wukong Clan as a Prerequesite</p>
     chat: ''

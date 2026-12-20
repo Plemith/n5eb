@@ -4,6 +4,7 @@ type: feat
 _id: V7RKsWsc2f9kjy1i
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, when you cast a jutsu with the Earth Release keyword, you can, once per casting, choose

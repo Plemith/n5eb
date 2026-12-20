@@ -4,6 +4,7 @@ type: feat
 _id: iy2pDMO2Pg9l22rf
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, you gain a +2 bonus to initiative checks, and while in combat, gain a +2 bonus to

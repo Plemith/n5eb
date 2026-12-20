@@ -4,6 +4,7 @@ type: feat
 _id: NbxKZlBCt7jiDjr7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Select one weapon between the following; Shuriken, Fuma Shuriken, Monster Shuriken. All Latent features that

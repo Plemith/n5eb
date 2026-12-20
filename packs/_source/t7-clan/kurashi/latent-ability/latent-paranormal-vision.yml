@@ -4,6 +4,7 @@ type: feat
 _id: ElTCIdIV8cUyz4XP
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p><em>(You must have <strong>Latent School of Academia I</strong>)</em> Beginning at 11th level, you gain 45 feet

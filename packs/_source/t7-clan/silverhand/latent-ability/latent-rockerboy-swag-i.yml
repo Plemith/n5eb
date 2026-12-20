@@ -4,6 +4,7 @@ type: feat
 _id: 1OSEDwEMByZehMnN
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 7th level, you gain expertise in Performance and gain the <em><strong>Rockerboy Swag</strong></em>

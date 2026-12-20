@@ -4,6 +4,7 @@ type: feat
 _id: Ap7hL6TR3rrm2Ven
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><span style="font-family:Lexend,sans-serif">(You must have D-Rank Hijutsu) </span></p><p><span

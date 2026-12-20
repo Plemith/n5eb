@@ -4,6 +4,7 @@ type: feat
 _id: v0NN9U7j5vqIu7R4
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>Beginning at 1st level, you gain access to the Medical Fist Stance. While in this stance, jutsu you gain that

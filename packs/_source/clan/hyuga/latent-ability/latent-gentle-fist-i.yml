@@ -4,6 +4,7 @@ type: feat
 _id: Z9wI3r9BICFaeqne
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Branch Family &amp; Latent Byakugan I) </p><p>Beginning at 3rd level, you have been

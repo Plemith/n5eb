@@ -4,6 +4,7 @@ type: feat
 _id: jOqC18FqhWTDkZxI
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p><span style="font-family:Lexend,sans-serif">Beginning at 1st level, your unarmed strikes gain the

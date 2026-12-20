@@ -4,6 +4,7 @@ type: feat
 _id: K7eHChERkwFZrGDN
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Beginning at 1st level, you may use hit points instead of chakra points to cast jutsu with the Fire Release

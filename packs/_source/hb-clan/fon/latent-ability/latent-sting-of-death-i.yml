@@ -4,6 +4,7 @@ type: feat
 _id: oA4jsHpJ3jZ4zCuh
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, you gain the 3rd level benefits of the <strong>Sting to Death</strong> clan feature,

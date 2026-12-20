@@ -4,6 +4,7 @@ type: feat
 _id: t8F25xrlOc0YxZzr
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, you have a pool of Star Chakra equal to half your Con mod + half level to a max total

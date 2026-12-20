@@ -4,6 +4,7 @@ type: feat
 _id: hvKOBOVV75XRYPrO
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p><em>(You must have <strong>Latent Children of the Sky IV</strong>)</em> Beginning at 18th level, your high jump

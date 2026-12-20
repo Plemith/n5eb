@@ -4,6 +4,7 @@ type: feat
 _id: 8UklyjrOAiMiVPyt
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p><em>(You must have <strong>Latent Spectrum II </strong>)</em> Beginning at 18th level, you can select another

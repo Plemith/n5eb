@@ -4,6 +4,7 @@ type: feat
 _id: Qaq0q979FvEHiKne
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>(You must have Latent Weapon Formation I) </p><p>You gain the ability to learn D-Rank Konjiki Clan Hijutsu.</p>
     chat: ''

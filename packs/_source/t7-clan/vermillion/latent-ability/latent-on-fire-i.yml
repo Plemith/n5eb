@@ -4,6 +4,7 @@ type: feat
 _id: NEAP9tPHUVPx0bx6
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 3rd level, you gain flame die, which are d6's. You can gain a flame die if you deal fire damage or

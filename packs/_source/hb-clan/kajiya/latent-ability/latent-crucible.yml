@@ -4,6 +4,7 @@ type: feat
 _id: klFtUqYXdRBhygZS
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>Beginning at 7th level, once per long rest, you can change any saving throw made against a jutsu containing the

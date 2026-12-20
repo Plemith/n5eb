@@ -4,6 +4,7 @@ type: feat
 _id: grTs27DSigO8idTq
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 10
   description:
     value: <p>You gain the ability to learn Clan Feats, with Kajiya Clan as a Prerequisite.</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: HzGwGk7KXRjF8efx
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><span style="font-family:Lexend,sans-serif">At 3rd level, choose between the

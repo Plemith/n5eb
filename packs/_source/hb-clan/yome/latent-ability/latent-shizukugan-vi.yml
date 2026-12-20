@@ -4,6 +4,7 @@ type: feat
 _id: XeT0nftGcDiwKjVZ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <em><strong>Latent Shizukugan I</strong></em> ) </p><p>Beginning at 7th level, you can activate

@@ -4,6 +4,7 @@ type: feat
 _id: MjdcrhEpbjYQL6r3
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Starting at 11th level, Once per long Rest, you may spend 10 Chakra, to enter you Half-Sulong State as a Bonus

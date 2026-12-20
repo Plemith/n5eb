@@ -4,6 +4,7 @@ type: feat
 _id: s0pNURhIjWLTyYHs
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Chain of Destruction III</strong>)</em> </p><p>Beginning at 18th level, a

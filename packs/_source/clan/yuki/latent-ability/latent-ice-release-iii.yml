@@ -4,6 +4,7 @@ type: feat
 _id: e2LPdNDfv9uFLujP
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Ice Release II) </p><p>Beginning at 11th level, each time you deal damage to a creature

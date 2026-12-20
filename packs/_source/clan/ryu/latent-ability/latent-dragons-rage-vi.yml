@@ -4,6 +4,7 @@ type: feat
 _id: x1smpv0Qn1CDYmuo
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Dragon's Rage V) </p><p>Beginning at 18th level, while within your Dragon's Rage

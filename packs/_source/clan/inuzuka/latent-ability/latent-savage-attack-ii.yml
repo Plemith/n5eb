@@ -4,6 +4,7 @@ type: feat
 _id: FpcmrNZdhsvRWbpp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Savage Attack I) </p><p>Beginning at 11th level, when either yourself or your Nin-Dog

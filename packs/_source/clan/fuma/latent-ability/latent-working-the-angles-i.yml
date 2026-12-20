@@ -4,6 +4,7 @@ type: feat
 _id: f7c096OzxWOQcdLj
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Immaculate Precision I) </p><p>Beginning at 11th level, When you would make a weapon

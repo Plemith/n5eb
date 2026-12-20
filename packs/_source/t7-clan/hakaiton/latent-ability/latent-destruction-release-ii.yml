@@ -4,6 +4,7 @@ type: feat
 _id: 26BTed0UQOhuXLwc
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p><em>(You must have <strong>Latent Destruction Release I</strong>)</em> </p><p>Beginning at 15th level, this

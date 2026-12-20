@@ -4,6 +4,7 @@ type: feat
 _id: X4wj2wi62jTFYplo
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Hutetsuu Clan as a Prerequisite.</p>
     chat: ''

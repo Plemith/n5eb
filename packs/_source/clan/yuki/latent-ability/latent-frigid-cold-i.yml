@@ -4,6 +4,7 @@ type: feat
 _id: wh0EtcZtgwE2Ncoh
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>Beginning at 3rd level, when you would attempt to water walk you create a 5 by 5 patch of ice that you can walk

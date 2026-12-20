@@ -4,6 +4,7 @@ type: feat
 _id: gv3sBP88ByaXG4nK
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>You gain resistance to Sensory Conditions while mantaining concentration on a Jutsu. At level 11th, you no

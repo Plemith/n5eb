@@ -4,6 +4,7 @@ type: feat
 _id: M0bHRTOvL3lX4f3E
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Nara Clan Hijutsu</p>
     chat: ''

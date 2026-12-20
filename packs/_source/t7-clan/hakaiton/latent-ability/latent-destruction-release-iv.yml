@@ -4,6 +4,7 @@ type: feat
 _id: UvsxkeY2yJ6BNI9x
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 15th level, whenever you use your Chain Die and change the damage type to necrotic, the creature's

@@ -4,6 +4,7 @@ type: feat
 _id: cKzJPVlA7b0mNwHH
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have Latent Chakra Sense I) </p><p>Beginning at 11th level, The range increases to 1 mile.</p>
     chat: ''

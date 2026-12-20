@@ -4,6 +4,7 @@ type: feat
 _id: Ok09eN57IehQmm0o
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: <p>Increase your movement speed by +5 feet.</p>
     chat: ''

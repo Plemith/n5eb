@@ -4,6 +4,7 @@ type: feat
 _id: xMGT2IGR1I6TRCXu
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>You may select one of the two options under the two paths feature however you must meet the prerequisites for

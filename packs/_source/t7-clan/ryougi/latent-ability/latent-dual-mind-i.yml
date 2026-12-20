@@ -4,6 +4,7 @@ type: feat
 _id: XozII3VFMqn9GF7m
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 3rd level, choose one savig throw you are not proficient in, when you take a long rest, you can

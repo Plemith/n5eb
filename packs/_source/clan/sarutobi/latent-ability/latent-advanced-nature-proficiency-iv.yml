@@ -4,6 +4,7 @@ type: feat
 _id: te0ahtaQnVC9klyZ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Advanced Nature Proficiency III) </p><p>Beginning at 18th level, you may select 1 A-Rank

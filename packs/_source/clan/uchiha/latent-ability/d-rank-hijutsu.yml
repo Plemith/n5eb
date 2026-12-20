@@ -4,6 +4,7 @@ type: feat
 _id: dQYYOslq9m58rh8W
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Uchiha Clan Hijutsu</p>
     chat: ''

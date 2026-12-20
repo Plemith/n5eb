@@ -4,6 +4,7 @@ type: feat
 _id: rjvgwVgFSsqblt7O
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Advanced Nature Proficiency I) </p><p>Beginning at 7th level, you may select 1 C-Rank

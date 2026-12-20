@@ -4,6 +4,7 @@ type: feat
 _id: 9mAhuvFK6CMUBYfJ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>You must have Latent 72 Transformations I) </p><p>Starting at 11th level, you gain access to one of the

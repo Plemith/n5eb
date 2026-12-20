@@ -4,6 +4,7 @@ type: feat
 _id: H41aKxzR6OdOnZf4
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>Beginning at 15th level, you gain the benefit of the <em><strong>Apitoxin</strong></em> clan feature.</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: wHeAZSAAjQMvOBFh
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>You must have Latent Advanced Adaptation III &amp; Latent Sharingan II)</p><p> Beginning at 18th level, you

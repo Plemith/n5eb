@@ -4,6 +4,7 @@ type: feat
 _id: wNakW5ixGSBYU4hv
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Star Chakra IV ) </p><p>Beginning at 11th level, once per turn, when you cast a Hoshi

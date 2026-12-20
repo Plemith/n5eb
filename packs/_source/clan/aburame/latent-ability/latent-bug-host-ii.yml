@@ -4,6 +4,7 @@ type: feat
 _id: 8OpGEL9aU10abU6B
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>(You must have Latent Bug Host I) </p><p>Beginning at 7th level, the bonus increases to a d6.</p>
     chat: ''

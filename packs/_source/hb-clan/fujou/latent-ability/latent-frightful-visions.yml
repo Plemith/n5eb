@@ -4,6 +4,7 @@ type: feat
 _id: nRPZ9oXNWHNtKEs6
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>Beginning at 18th level, when a creature fails a saving throw against a Fujou clan hijutsu you cast, you can

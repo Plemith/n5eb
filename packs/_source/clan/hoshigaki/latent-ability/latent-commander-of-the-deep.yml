@@ -4,6 +4,7 @@ type: feat
 _id: hYggS7PrHfP3BLs7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>You can communicate with beasts that can breathe water. Beginning at 11th level, you learn the Summoning

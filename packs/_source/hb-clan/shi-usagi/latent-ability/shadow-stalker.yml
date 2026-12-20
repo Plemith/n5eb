@@ -4,6 +4,7 @@ type: feat
 _id: GQ64PElRhUZahvOD
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>At level 7, you can teleport behind a creature within your movement speed as a bonus action, inflicting 1 rank

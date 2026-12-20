@@ -4,6 +4,7 @@ type: feat
 _id: I8lAjesUl3GeSYXa
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Blood of the Earth I) </p><p>Beginning at 15th level, you gain 30 feet of tremor

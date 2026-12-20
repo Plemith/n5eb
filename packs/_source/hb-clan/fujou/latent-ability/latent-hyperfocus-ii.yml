@@ -4,6 +4,7 @@ type: feat
 _id: iVhQogvGkZ6nPJnK
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <strong>Latent Hyperfocus I</strong>)</p><p> Beginning at 11th level, you gain the full benefits

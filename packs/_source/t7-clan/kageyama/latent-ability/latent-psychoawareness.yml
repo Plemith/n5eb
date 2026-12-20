@@ -4,6 +4,7 @@ type: feat
 _id: 0f1kFJbIOxm4FJFK
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Starting at 11th level you gain 15 feet of blindsight and if a creature is within your blindsight range they

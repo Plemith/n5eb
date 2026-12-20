@@ -4,6 +4,7 @@ type: feat
 _id: MmgG1GsGWgi7f7v3
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have <em><strong>Latent Sonic Gadgets I</strong></em> ) Beginning at 15th level, you can craft up to

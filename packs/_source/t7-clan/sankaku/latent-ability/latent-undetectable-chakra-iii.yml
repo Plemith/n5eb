@@ -4,6 +4,7 @@ type: feat
 _id: b0BheZZmpMv2usyS
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Undetectable Chakra II</strong>)</em> Beginning at 11th level, you are

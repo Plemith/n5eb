@@ -4,6 +4,7 @@ type: feat
 _id: IKPGIVF5PErDKmBp
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>You gain access to a number of Fates equal to your proficiency bonus, being able to re-roll only single dices,

@@ -4,6 +4,7 @@ type: feat
 _id: qZV11gZAF95etNzy
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, you gain a weapon that is the manifestation of your chakra, called a Zanpakuto, which

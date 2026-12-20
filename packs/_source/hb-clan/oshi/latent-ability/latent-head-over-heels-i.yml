@@ -4,6 +4,7 @@ type: feat
 _id: VSfguNdoptH2V6kP
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Beginning at 1st level, you gain proficiency in Deception or Performance. If you select a skill you are already

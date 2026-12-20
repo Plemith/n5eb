@@ -4,6 +4,7 @@ type: feat
 _id: XM7yOTm61aJcYhEt
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have <strong>Latent Nanaya Style I</strong> and <strong>Latent Flash Sheath III/III</strong>)

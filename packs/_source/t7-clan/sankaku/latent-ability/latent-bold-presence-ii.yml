@@ -4,6 +4,7 @@ type: feat
 _id: 2wc5r7l5OcMp6xfl
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Bold Presence I</strong>)</em> Beginning at 7th level, when you cast a

@@ -4,6 +4,7 @@ type: feat
 _id: lbFog7MBdBjNWSBU
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Dragon's Rage I) </p><p>Beginning at 11th level, while in Dragon's Rage, your speed

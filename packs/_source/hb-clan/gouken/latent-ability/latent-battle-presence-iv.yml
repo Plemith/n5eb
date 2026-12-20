@@ -4,6 +4,7 @@ type: feat
 _id: pFG5b3zeetqmbUCF
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Battle Presence III) </p><p>At 15th level, your Ki Die becomes a D10, and your number of

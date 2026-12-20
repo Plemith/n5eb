@@ -4,6 +4,7 @@ type: feat
 _id: 3ovfEWBzVf8L4mvZ
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Cerealian Hijutsu.</p>
     chat: ''

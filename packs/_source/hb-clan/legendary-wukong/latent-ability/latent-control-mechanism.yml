@@ -4,6 +4,7 @@ type: feat
 _id: 9AJNTOoXuNgYKkDg
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have have <em><strong>Latent Vast Fury</strong></em>) </p><p>You gain full access to the

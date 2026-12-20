@@ -4,6 +4,7 @@ type: feat
 _id: joXQoOqL5Euhw3i9
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>(You must have Latent Battle Presence I)</p><p> At 7th level, your Ki Die becomes a D6.</p>
     chat: ''

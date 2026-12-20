@@ -4,6 +4,7 @@ type: feat
 _id: BPdoDlFYhnmQVrmr
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 15th level, twice per long rest you may make a Strength saving throw in place of a Dexterity or

@@ -4,6 +4,7 @@ type: feat
 _id: 6JNWc0K7eNapa7TI
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>You are unable to learn or use jutsu with the Earth, Wind Fire Water or Lightning Release keywords. Any jutsu

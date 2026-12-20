@@ -4,6 +4,7 @@ type: feat
 _id: XNTm7v44qKaxN53M
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Immaculate Precision II)</p><p>You may select a second weapon, that you did not select

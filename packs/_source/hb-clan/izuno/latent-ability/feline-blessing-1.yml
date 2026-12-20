@@ -4,6 +4,7 @@ type: feat
 _id: cqiWN2ZuiYc7jB8s
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>You can use your dexterity for your unarmed attacks and taijutsu/bukijutsu and your unarmed attacks become claw

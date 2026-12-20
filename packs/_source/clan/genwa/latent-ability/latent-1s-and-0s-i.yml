@@ -4,6 +4,7 @@ type: feat
 _id: xeufUnZhK651bfja
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 1st level, you gain proficiency in either the Hackers or Security Kit (pick one). You also always

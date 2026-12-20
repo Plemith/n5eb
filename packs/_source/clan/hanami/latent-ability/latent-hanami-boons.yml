@@ -4,6 +4,7 @@ type: feat
 _id: fMNB6zoUN3xlleec
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, select two of the listed Hanami Boons from the Hanami Clan. You gain access to these

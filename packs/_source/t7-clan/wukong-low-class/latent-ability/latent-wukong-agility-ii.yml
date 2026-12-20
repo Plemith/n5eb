@@ -4,6 +4,7 @@ type: feat
 _id: M4x6x3ZKrJQs8oil
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p><em>(You must have <strong>Latent Wukong Agility I</strong>)</em> Beginning at 7th level, you have advantage on

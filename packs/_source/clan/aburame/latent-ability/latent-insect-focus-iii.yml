@@ -4,6 +4,7 @@ type: feat
 _id: CFBJWCmSSkrojg9S
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Insect Focus II) </p><p>Beginning at 15th level, your Nano-Insect Swarm counts as an

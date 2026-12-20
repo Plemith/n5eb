@@ -4,6 +4,7 @@ type: feat
 _id: eP8QfbzrOUgXBJY2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>You treat all Crossbows as any weapon with the Ranged or Thrown weapon property to interact and qualify for

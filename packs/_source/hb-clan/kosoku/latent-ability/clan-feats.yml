@@ -4,6 +4,7 @@ type: feat
 _id: uZL7nSNjSvf0ndEX
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Kōsoku Clan as a prerequisite</p>
     chat: ''

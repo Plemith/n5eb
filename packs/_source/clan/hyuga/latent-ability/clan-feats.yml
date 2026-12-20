@@ -4,6 +4,7 @@ type: feat
 _id: ZOr9N5TFKQ1k5nB0
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Hyuga Clan as a Prerequisite</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: eCf6EqHTtrsBhJFM
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Corrupted Chakra Mode III) </p><p>Beginning at 18th level, you gain the benefits of

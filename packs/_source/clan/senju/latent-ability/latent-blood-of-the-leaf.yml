@@ -4,6 +4,7 @@ type: feat
 _id: Kg6QLOp9Ei9XZkxy
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Beginning at 15th level, When you would make a charisma check to intimidate or persuade a hostile or unfriendly

@@ -4,6 +4,7 @@ type: feat
 _id: EibqcYftRb4bVl8m
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: <p>Starting at 15th level, you can, as a reaction, pay 5 Charka to change this Feature</p>
     chat: ''

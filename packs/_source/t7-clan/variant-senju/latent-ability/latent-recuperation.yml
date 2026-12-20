@@ -4,6 +4,7 @@ type: feat
 _id: UTc9wYmAwpYXYApa
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>Beginning at 15th level, when you complete a long rest you regain additonal Hit Points equal to your level.</p>
     chat: ''

@@ -4,6 +4,7 @@ type: feat
 _id: g5WRdcQhIwBEfY9V
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>(You must have Latent Smoke Release I) </p><p>Beginning at 15th level, once per rest, when you cast a jutsu

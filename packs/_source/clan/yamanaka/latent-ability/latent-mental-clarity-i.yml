@@ -4,6 +4,7 @@ type: feat
 _id: u7qtBtkmTup0vTpT
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>Beginning at 11th level, you gain a 1d4 bonus to saving throws against Genjutsu with the Unaware keyword.</p>
     chat: ''

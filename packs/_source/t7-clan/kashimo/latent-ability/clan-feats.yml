@@ -4,6 +4,7 @@ type: feat
 _id: 0FaBKmUmIOJ74Kjh
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 7
   description:
     value: <p>You gain the ability to learn Clan Feats, with Kashimo as a prerequisite.</p>
     chat: ''

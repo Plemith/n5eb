@@ -4,6 +4,7 @@ type: feat
 _id: fSCQOqhw4GsXUE4K
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have <strong>Myōboku Connections</strong>) </p><p>You gain access to the Gerotora Clan feature,

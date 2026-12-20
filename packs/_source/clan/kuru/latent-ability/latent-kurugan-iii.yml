@@ -4,6 +4,7 @@ type: feat
 _id: odkKu8cpJrmTSZtC
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>(You must have Latent Kurugan II) </p><p>Beginning at 15th level, increase the number of times you can use the

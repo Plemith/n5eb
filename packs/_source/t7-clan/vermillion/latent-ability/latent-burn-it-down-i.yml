@@ -4,6 +4,7 @@ type: feat
 _id: uUo3i1HTMudveGdf
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Fire with Fire II</strong>)</em> Beginning at 18th Level choose one of the

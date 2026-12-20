@@ -4,6 +4,7 @@ type: feat
 _id: e4gsv2fefR3pOZmh
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p>At 7th level, you gain a number of Fury Die equal to your proficiency bonus, these dice are d4's. You regain

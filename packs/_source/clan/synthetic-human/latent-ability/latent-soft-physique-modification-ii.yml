@@ -4,6 +4,7 @@ type: feat
 _id: 0fetAkIM7gOX1LWl
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Soft Physique Modification I) </p><p>Beginning at 11th level, you increase the range

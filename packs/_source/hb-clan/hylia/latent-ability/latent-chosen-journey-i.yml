@@ -4,6 +4,7 @@ type: feat
 _id: 53Y2ZVpfMwM6WZDD
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p><em>(You must have <strong>Latent Fated Path</strong>)</em> </p><p>Beginning at 1st level, select one of the

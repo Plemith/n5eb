@@ -4,6 +4,7 @@ type: feat
 _id: zU2htNXvV8JiguG3
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Being born with only a fraction of the Hyūga blood, you are treated as a Side Branch. If/When you would learn

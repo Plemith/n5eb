@@ -4,6 +4,7 @@ type: feat
 _id: zbbORBahKD2C4SaW
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent 1s and 0s II) </p><p>Beginning at 11th level, you can attempt to make a keycard of a

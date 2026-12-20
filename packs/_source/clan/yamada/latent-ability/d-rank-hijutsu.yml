@@ -4,6 +4,7 @@ type: feat
 _id: o5QnX6ZpZ647jvRR
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Yamada Clan Hijutsu</p>
     chat: ''

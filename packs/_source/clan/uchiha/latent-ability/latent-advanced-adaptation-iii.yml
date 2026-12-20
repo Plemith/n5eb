@@ -4,6 +4,7 @@ type: feat
 _id: zR89kovGxhXULuYK
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Advanced Adaptation II) </p><p>Beginning at 18th level, select one ability from the

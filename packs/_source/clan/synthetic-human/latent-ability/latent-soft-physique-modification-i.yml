@@ -4,6 +4,7 @@ type: feat
 _id: x4TsGY3enLwrak9O
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>(You must have Latent Designated Existence) </p><p>Beginning at 1st level, you can spend 2 chakra to dislocate

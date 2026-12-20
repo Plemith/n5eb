@@ -4,6 +4,7 @@ type: feat
 _id: 8FfwMxgQYIl7O8t4
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: "<p>(You must have\_D-Rank Hijutsu) You gain the ability to learn C-Rank Walker Clan Hijutsu</p>"
     chat: ''

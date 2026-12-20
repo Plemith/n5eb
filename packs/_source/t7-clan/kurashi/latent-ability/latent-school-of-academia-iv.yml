@@ -4,6 +4,7 @@ type: feat
 _id: JgP7Q7TIgVlh0GJV
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 4
   description:
     value: >-
       <p><em>(You must have <strong>Latent School of Academia II</strong>)</em> </p><p>Beginning at 11th level, you gain

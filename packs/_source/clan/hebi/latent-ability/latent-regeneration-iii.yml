@@ -4,6 +4,7 @@ type: feat
 _id: V34FvBD0YMau1OCT
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Regeneration II) </p><p>Beginning at 11th level, increase the Hit Points regained to

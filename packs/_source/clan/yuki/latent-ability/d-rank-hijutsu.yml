@@ -4,6 +4,7 @@ type: feat
 _id: dZ58mFun01xQY6Sr
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: <p>You gain the ability to learn D-Rank Yuki Clan Hijutsu</p>
     chat: ''

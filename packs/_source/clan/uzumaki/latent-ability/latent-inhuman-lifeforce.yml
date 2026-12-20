@@ -4,6 +4,7 @@ type: feat
 _id: c9028Kf39qtVsytk
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p>Beginning at 15th level, you gain proficiency in Constitution saving throws. If you are already proficiency,

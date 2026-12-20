@@ -4,6 +4,7 @@ type: feat
 _id: uPCBNVOloqQ6Tdr7
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>(You must have Latent Boil Over II) </p><p>Beginning at 15th level, Futton Clan Hijutsu you cast that doesn't

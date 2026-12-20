@@ -4,6 +4,7 @@ type: feat
 _id: wiXsh5WLQKwrFmhg
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>(You must have Latent Beast Master I) </p><p>Your Nin-dog begins to learn to grow along side you. Your Nin dog

@@ -4,6 +4,7 @@ type: feat
 _id: UlRC9L4TgXQdDNI2
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 3
   description:
     value: >-
       <p>Select one Algorithm from the <em><strong>Sōzō Algorithm</strong></em> Clan feature, you gain access to that

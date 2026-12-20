@@ -4,6 +4,7 @@ type: feat
 _id: tfj8NiNzY7cevMWF
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: <p>You gain the ability to learn Clan Feats, with Shimura Clan as a prerequisite</p>
     chat: ''

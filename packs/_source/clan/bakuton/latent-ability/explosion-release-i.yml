@@ -4,6 +4,7 @@ type: feat
 _id: Ctu8uGfrp5eLgaVC
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 2
   description:
     value: >-
       <p>Beginning at 7th level, if you have jutsu with either the Earth or Lightning Release keywords, you can change

@@ -4,6 +4,7 @@ type: feat
 _id: 4V1DKpS7PKtTplZr
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 0
   description:
     value: >-
       <p>Beginning at 1st level, you learn of your roots to the Kurashi Clan and seek to educate yourself on their ways

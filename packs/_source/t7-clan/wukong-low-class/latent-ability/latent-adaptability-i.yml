@@ -4,6 +4,7 @@ type: feat
 _id: jj556jWsgDFvvvAh
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 1
   description:
     value: >-
       <p>Beginning at 3rd level, you gain access to <strong>Adaptability Die</strong>, which are d4s. You start with 0

@@ -4,6 +4,7 @@ type: feat
 _id: lbuIaJzChJSiwSWT
 img: icons/magic/symbols/triangle-glow-purple.webp
 system:
+  bloodlinePointCost: 5
   description:
     value: >-
       <p><em>(You must have <strong>Latent Fated Path</strong>)</em> </p><p>You gain the ability to learn Clan Feats,
