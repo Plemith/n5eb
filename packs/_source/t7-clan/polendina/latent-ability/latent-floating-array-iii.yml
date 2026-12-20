@@ -69,7 +69,7 @@ system:
     formula: 1d8
     charged: false
   type:
-    value: ''
+    value: latentAbility
     subtype: ''
     nestedsubtype: ''
   prerequisites:
