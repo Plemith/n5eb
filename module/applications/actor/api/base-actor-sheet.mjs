@@ -204,6 +204,41 @@ export default class BaseActorSheet extends PrimarySheetMixin(
 
   /* -------------------------------------------- */
 
+  /** Saved expansion preferences, scoped to the current user's actor sheet. */
+  #expandedSectionsLoaded = false;
+  #expandedSectionWrites = Promise.resolve();
+
+  get _expandedSectionsKeyPath() {
+    return `sheetPrefs.actorSections.${this.actor.uuid.replaceAll(".", "_")}`;
+  }
+
+  /** @override */
+  get expandedSections() {
+    const sections = super.expandedSections;
+    if ( !this.#expandedSectionsLoaded ) {
+      this.#expandedSectionsLoaded = true;
+      const saved = game.user.getFlag("n5eb", this._expandedSectionsKeyPath) ?? {};
+      for ( const [id, expanded] of Object.entries(saved) ) {
+        if ( typeof expanded === "boolean" ) sections.set(decodeURIComponent(id), expanded);
+      }
+    }
+    return sections;
+  }
+
+  /** @override */
+  _setExpandedSection(id, expanded) {
+    super._setExpandedSection(id, expanded);
+    if ( id === undefined ) return;
+    const key = encodeURIComponent(id).replaceAll(".", "%2E");
+    const path = `${this._expandedSectionsKeyPath}.${key}`;
+    // Serialize rapid toggles so the last interaction is the last persisted value.
+    this.#expandedSectionWrites = this.#expandedSectionWrites.then(() => game.user.setFlag("n5eb", path, expanded))
+      .catch(error => console.error("N5eB | Unable to save sheet expansion preference", error));
+    return this.#expandedSectionWrites;
+  }
+
+  /* -------------------------------------------- */
+
   /**
    * The cached concentration information for the character.
    * @type {{ items: Set<Item5e>, effects: Set<ActiveEffect5e> }}
@@ -1258,6 +1293,18 @@ export default class BaseActorSheet extends PrimarySheetMixin(
 
     // Apply attribution & reference tooltips
     this.element.querySelectorAll("[data-attribution],[data-reference-tooltip]").forEach(e => this._applyTooltips(e));
+
+    // Restore native details controls using stable identifiers rather than their DOM positions.
+    for ( const details of this.element.querySelectorAll("details[data-persist-expand-id]") ) {
+      const id = details.dataset.persistExpandId;
+      if ( this.expandedSections.has(id) ) details.open = this.expandedSections.get(id);
+      let current = details.open;
+      details.ontoggle = () => {
+        if ( current === details.open ) return;
+        current = details.open;
+        this._setExpandedSection(id, current);
+      };
+    }
 
     // Collapse sidebar
     if ( this.tabGroups.primary ) {

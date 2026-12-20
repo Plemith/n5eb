@@ -107,7 +107,7 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     // Both vertical columns fill from the top.
     context.death.success.reverse();
     context.compactAbilities = this._prepareAbilities(context);
-    context.exhaustionOpen = this._portraitExhaustionOpen ?? false;
+    context.exhaustionOpen = this.expandedSections.get("portrait:exhaustion") === true;
     return context;
   }
 
@@ -123,8 +123,6 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     this._layoutInventory();
     this._layoutItemSections();
     this._syncDeathOverlay();
-    const exhaustion = this.element.querySelector(".portrait-exhaustion");
-    if ( exhaustion ) exhaustion.ontoggle = () => { this._portraitExhaustionOpen = exhaustion.open; };
   }
 
   /** The compact inventory omits the counter. Item attunement actions remain available. */
@@ -222,9 +220,8 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     if ( top ) inventory.prepend(top);
   }
 
-  /** Keep Jutsu and Feature sections independently collapsed when the sheet re-renders. */
+  /** Restore independent Jutsu and Feature section states from the saved sheet preferences. */
   _layoutItemSections() {
-    this._collapsedItemSections ??= new Set();
     const sections = this.element.querySelectorAll(
       '.tab[data-tab="spells"] .items-section[data-rank], .tab[data-tab="features"] .items-section'
     );
@@ -246,7 +243,7 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
       heading.append(button);
 
       const update = () => {
-        const collapsed = this._collapsedItemSections.has(key);
+        const collapsed = this.expandedSections.get(key) === false;
         list.hidden = collapsed;
         button.setAttribute("aria-expanded", String(!collapsed));
         icon.classList.toggle("fa-caret-right", collapsed);
@@ -254,8 +251,7 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
       };
       button.addEventListener("click", event => {
         event.stopPropagation();
-        if ( this._collapsedItemSections.has(key) ) this._collapsedItemSections.delete(key);
-        else this._collapsedItemSections.add(key);
+        this._setExpandedSection(key, this.expandedSections.get(key) === false);
         update();
       });
       update();

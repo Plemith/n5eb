@@ -51,6 +51,11 @@ export default function ApplicationV2Mixin(Base, { handlebars=true }={}) {
       return this.#expandedSections;
     }
 
+    /** Record a section's expanded state. Actor sheets additionally save it to user preferences. */
+    _setExpandedSection(id, expanded) {
+      if ( id !== undefined ) this.expandedSections.set(id, expanded);
+    }
+
     /* -------------------------------------------- */
 
     /**
@@ -207,7 +212,7 @@ export default function ApplicationV2Mixin(Base, { handlebars=true }={}) {
       for ( const part of Object.values(result) ) {
         for ( const element of part.querySelectorAll("[data-expand-id]") ) {
           element.querySelector(".collapsible")?.classList
-            .toggle("collapsed", !this.#expandedSections.get(element.dataset.expandId));
+            .toggle("collapsed", !this.expandedSections.get(element.dataset.expandId));
         }
       }
       super._replaceHTML(result, content, options);
@@ -376,7 +381,7 @@ export default function ApplicationV2Mixin(Base, { handlebars=true }={}) {
       const collapsible = target.closest(".collapsible");
       if ( !collapsible || event.target.closest(".collapsible-content") ) return;
       collapsible.classList.toggle("collapsed");
-      this.#expandedSections.set(
+      this._setExpandedSection(
         target.closest("[data-expand-id]")?.dataset.expandId,
         !collapsible.classList.contains("collapsed")
       );

@@ -807,7 +807,6 @@ export default class InventoryElement extends (foundry.applications.elements.Ado
       summary.parentElement.addEventListener("transitionend", () => {
         if ( row.classList.contains("collapsed") ) summary.querySelector(".item-summary")?.remove();
       }, { once: true });
-      this.app.expandedSections.set(item.id, false);
     } else {
       const context = await item.getChatData({ secrets: item.isOwner });
       const template = "systems/n5eb/templates/items/parts/item-summary.hbs";
@@ -815,8 +814,10 @@ export default class InventoryElement extends (foundry.applications.elements.Ado
       summary.querySelectorAll(".item-summary").forEach(el => el.remove());
       summary.insertAdjacentHTML("beforeend", content);
       await new Promise(resolve => requestAnimationFrame(resolve));
-      this.app.expandedSections.set(item.id, true);
     }
+
+    if ( this.app._setExpandedSection ) this.app._setExpandedSection(item.id, !expanded);
+    else this.app.expandedSections.set(item.id, !expanded);
 
     row.classList.toggle("collapsed", expanded);
     icon.classList.toggle("fa-compress", !expanded);

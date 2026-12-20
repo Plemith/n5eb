@@ -64,7 +64,7 @@
             {{else}}
                 {{#if exhaustion}}
                 <div class="portrait-exhaustion-mask">
-                <details class="portrait-exhaustion" {{#if exhaustionOpen}}open{{/if}}>
+                <details class="portrait-exhaustion" data-persist-expand-id="portrait:exhaustion" {{#if exhaustionOpen}}open{{/if}}>
                     <summary class="exhaustion-toggle always-interactive" data-tooltip="DND5E.Exhaustion"
                              aria-label="{{ localize 'DND5E.Exhaustion' }}">
                         <i class="fas fa-caret-up" inert></i>
