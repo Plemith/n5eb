@@ -59,6 +59,8 @@
   nav.tabs {
     top: 64px;
 
+    &:not(:has(> .item)) { display: none; }
+
     > .item {
       --icon-size: 20px;
       height: 44px;

@@ -1222,18 +1222,20 @@ export default class Item5e extends SystemDocumentMixin(Item) {
 
   /** @inheritDoc */
   async deleteDialog({ sheet, ...dialogOptions }={}, operation={}) {
-    // If item has advancement, handle it separately
-    if ( this.actor?.system.metadata?.supportsAdvancement && !game.settings.get("n5eb", "disableAdvancements") ) {
-      const manager = AdvancementManager.forDeletedItem(this.actor, this.id);
-      if ( manager.steps.length ) {
+    // Bloodline overviews use the same confirmation even before they have advancement grants.
+    const latentBloodline = this.type === "feat" && this.getFlag("n5eb", "latentBloodline") === true;
+    if ( this.actor?.system.metadata?.supportsAdvancement ) {
+      const advancementsEnabled = !game.settings.get("n5eb", "disableAdvancements");
+      const manager = advancementsEnabled ? AdvancementManager.forDeletedItem(this.actor, this.id) : null;
+      if ( latentBloodline || manager?.steps.length ) {
         try {
           const shouldRemoveAdvancements = await AdvancementConfirmationDialog.forDelete(this, { sheet });
-          if ( shouldRemoveAdvancements ) {
+          if ( shouldRemoveAdvancements && manager?.steps.length ) {
             if ( sheet ) sheet._renderChild(manager);
             else manager.render({ force: true });
             return;
           }
-          return this.delete({ shouldRemoveAdvancements });
+          return this.delete({ ...operation, shouldRemoveAdvancements });
         } catch(err) {
           return;
         }
