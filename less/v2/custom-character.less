@@ -791,10 +791,26 @@
 }
 
 .dnd5e2.latent-bloodline-manager {
-  .window-content {
+  border: var(--dnd5e-border-gold);
+
+  &:not(.minimized)::before {
+    content: var(--dnd5e-item-header-content, none);
+    background: var(--dnd5e-item-header-image) no-repeat top center / cover;
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 150px;
+    border-radius: 5px 5px 0 0;
+    opacity: .2;
+    mask-image: linear-gradient(to bottom, black, transparent);
+    pointer-events: none;
+  }
+
+  &:not(.minimized) .window-content {
+    position: relative;
+    background: transparent;
     display: flex;
     flex-direction: column;
-    padding: 8px;
+    padding: 0 12px 8px;
     min-height: 0;
     overflow: hidden;
   }
@@ -806,6 +822,8 @@
     min-height: 0;
     gap: 8px;
   }
+
+  hr.ampersand { flex: 0 0 20px; }
 
   .bloodline-manager-header {
     display: flex;

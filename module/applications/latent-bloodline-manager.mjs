@@ -1,5 +1,6 @@
 import Application5e from "./api/application.mjs";
 import CompendiumBrowser from "./compendium-browser.mjs";
+import ContextMenu5e from "./context-menu.mjs";
 
 /** Manage the owned latent abilities and points of one selected bloodline. */
 export default class LatentBloodlineManager extends Application5e {
@@ -44,6 +45,24 @@ export default class LatentBloodlineManager extends Application5e {
     const state = this.#state;
     return { ...context, ...state, name: this.bloodline?.name, canAdd: this.actor.isOwner
       && !!this.bloodline && state.remaining > 0 };
+  }
+
+  /** @override */
+  _attachFrameListeners() {
+    super._attachFrameListeners();
+    new ContextMenu5e(this.element, ".bloodline-feature[data-item-id]", [{
+      name: "Delete",
+      icon: '<i class="fas fa-trash"></i>',
+      condition: target => this.actor.isOwner && !!this.#ownedPurchase(target),
+      callback: target => {
+        if ( !this.actor.isOwner ) return;
+        return this.#ownedPurchase(target)?.deleteDialog({ sheet: this });
+      }
+    }], { jQuery: false });
+  }
+
+  #ownedPurchase(target) {
+    return this.#state.items.find(item => item.id === target.dataset.itemId);
   }
 
   async _onRender(context, options) {
