@@ -67008,12 +67008,16 @@ class BaseActorSheet extends PrimarySheetMixin(
 
   /* -------------------------------------------- */
 
-  /** Saved expansion preferences, scoped to the current user's actor sheet. */
+  /** Saved expansion preferences, scoped to the current world, user and actor. */
   #expandedSectionsLoaded = false;
   #expandedSectionWrites = Promise.resolve();
 
-  get _expandedSectionsKeyPath() {
-    return `sheetPrefs.actorSections.${this.actor.uuid.replaceAll(".", "_")}`;
+  get _expandedSectionsFlag() {
+    return `actorSheetSections_${this.actor.uuid.replaceAll(".", "_")}`;
+  }
+
+  get _expandedSectionsStorageKey() {
+    return `n5eb.actorSections:${game.world.id}:${game.user.id}:${this.actor.uuid}`;
   }
 
   /** @override */
@@ -67021,9 +67025,21 @@ class BaseActorSheet extends PrimarySheetMixin(
     const sections = super.expandedSections;
     if ( !this.#expandedSectionsLoaded ) {
       this.#expandedSectionsLoaded = true;
-      const saved = game.user.getFlag("n5eb", this._expandedSectionsKeyPath) ?? {};
-      for ( const [id, expanded] of Object.entries(saved) ) {
-        if ( typeof expanded === "boolean" ) sections.set(decodeURIComponent(id), expanded);
+      let saved;
+      try {
+        saved = JSON.parse(globalThis.localStorage.getItem(this._expandedSectionsStorageKey));
+      } catch ( error ) {
+        console.warn("N5eB | Unable to read local sheet expansion preferences", error);
+      }
+      if ( !Array.isArray(saved) ) saved = game.user.getFlag("n5eb", this._expandedSectionsFlag);
+      if ( !Array.isArray(saved) ) {
+        const legacy = game.user.getFlag("n5eb", `sheetPrefs.actorSections.${this.actor.uuid.replaceAll(".", "_")}`) ?? {};
+        saved = Object.entries(legacy).map(([id, expanded]) => [decodeURIComponent(id), expanded]);
+      }
+      for ( const entry of saved ) {
+        if ( !Array.isArray(entry) ) continue;
+        const [id, expanded] = entry;
+        if ( typeof id === "string" && typeof expanded === "boolean" ) sections.set(id, expanded);
       }
     }
     return sections;
@@ -67033,11 +67049,17 @@ class BaseActorSheet extends PrimarySheetMixin(
   _setExpandedSection(id, expanded) {
     super._setExpandedSection(id, expanded);
     if ( id === undefined ) return;
-    const key = encodeURIComponent(id).replaceAll(".", "%2E");
-    const path = `${this._expandedSectionsKeyPath}.${key}`;
-    // Serialize rapid toggles so the last interaction is the last persisted value.
-    this.#expandedSectionWrites = this.#expandedSectionWrites.then(() => game.user.setFlag("n5eb", path, expanded))
-      .catch(error => console.error("N5eB | Unable to save sheet expansion preference", error));
+    const saved = [...this.expandedSections];
+    // Save synchronously so closing the game immediately after a toggle cannot lose it.
+    try {
+      globalThis.localStorage.setItem(this._expandedSectionsStorageKey, JSON.stringify(saved));
+    } catch ( error ) {
+      console.warn("N5eB | Unable to save local sheet expansion preferences", error);
+    }
+    // Use one complete flag value, avoiding nested flag paths and encoded section keys.
+    this.#expandedSectionWrites = this.#expandedSectionWrites
+      .then(() => game.user.setFlag("n5eb", this._expandedSectionsFlag, saved))
+      .catch(error => console.error("N5eB | Unable to save sheet expansion preferences", error));
     return this.#expandedSectionWrites;
   }
 
