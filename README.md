@@ -23,8 +23,3 @@ https://raw.githubusercontent.com/Plemith/n5eb/foundry-test/system.json
 Use **Check for Update** on this system after a successful [test build](https://github.com/Plemith/n5eb/actions/workflows/test-build.yml). Each push to main rebuilds the [compiled package](https://github.com/Plemith/n5eb/archive/refs/heads/foundry-test.zip). The source branch is for development. Use the manifest above for installation and updates.
 
 Custom character sheet portrait cloud artwork adapted from [Dropoo 83 on Vecteezy](https://www.vecteezy.com/vector-art/71173517-handpainted-collection-of-auspicious-clouds-and-moire-patterns-in-chinese-style), under the Vecteezy Free License.
-
-## Modified Modules
-
-There are currently 3 Modified Modules that has been made for this system. It is Midi-QOL, DAE and Vision5e.
-The installation for those can be found within the N5e Discord, inside the foundry-systems channel pins.
