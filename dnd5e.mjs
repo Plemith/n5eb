@@ -95810,6 +95810,10 @@ class FeatData extends ItemDataModel$1.mixin(
   /** @inheritDoc */
   static defineSchema() {
     return this.mergeSchema(super.defineSchema(), {
+      bloodlinePointCost: new NumberField$7({
+        required: true, nullable: true, integer: true, min: 0, initial: null,
+        label: "N5EB.LatentBloodline.PointCost"
+      }),
       cover: new NumberField$7({ min: 0, max: 1 }),
       crewed: new BooleanField$5(),
       enchant: new SchemaField$8({
