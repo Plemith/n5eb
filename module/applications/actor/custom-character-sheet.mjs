@@ -1,4 +1,5 @@
 import CharacterActorSheet from "./character-sheet.mjs";
+import CompendiumBrowser from "../compendium-browser.mjs";
 
 /** Opt-in compact layout. All rolls and resource edits use the existing sheet actions. */
 export default class N5eCustomCharacterSheet extends CharacterActorSheet {
@@ -6,7 +7,8 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   static GROUP_N5E_FEATURE_TYPES = true;
 
   static DEFAULT_OPTIONS = {
-    classes: ["n5eb-custom-character"]
+    classes: ["n5eb-custom-character"],
+    actions: { findLatentBloodline: N5eCustomCharacterSheet.#findLatentBloodline }
   };
 
   /** @override */
@@ -25,7 +27,65 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   async _prepareDetailsContext(context, options) {
     context = await super._prepareDetailsContext(context, options);
     context.showLatentBloodlineSlot = !this.actor.limited;
+    if ( context.showLatentBloodlineSlot ) context.latentBloodline = this._latentBloodline;
     return context;
+  }
+
+  /** The bloodline overview is an owned Feature, identified separately from its purchasable abilities. */
+  get _latentBloodline() {
+    return this.actor.itemTypes.feat.find(N5eCustomCharacterSheet.#isLatentBloodline);
+  }
+
+  static #isLatentBloodline(item) {
+    return item?.type === "feat" && item.flags?.n5eb?.latentBloodline === true
+      && (item.system?.bloodlinePointCost == null);
+  }
+
+  static async #findLatentBloodline(event) {
+    if ( !this.isEditable || this.actor.limited || this._latentBloodline ) return;
+    const filters = { locked: { types: new Set(["feat"]), arbitrary: [
+      { k: "flags.n5eb.latentBloodline", v: true },
+      { k: "system.bloodlinePointCost", o: "in", v: [null, undefined] }
+    ] } };
+    const result = await CompendiumBrowser.selectOne({ filters }, this._detachOptions());
+    if ( result ) await this.#addLatentBloodline(event, await fromUuid(result));
+  }
+
+  async #addLatentBloodline(event, item) {
+    if ( !this.isEditable || this.actor.limited || this._latentBloodline || this._addingLatentBloodline ) return;
+    if ( !N5eCustomCharacterSheet.#isLatentBloodline(item) ) {
+      ui.notifications.warn("N5EB.LatentBloodline.Invalid", { localize: true });
+      return;
+    }
+    this._addingLatentBloodline = true;
+    try {
+      const source = item.pack ? game.items.fromCompendium(item, { keepId: true }) : item;
+      return await this._onDropCreateItems(event, [source], "copy");
+    } finally {
+      this._addingLatentBloodline = false;
+    }
+  }
+
+  /** @override */
+  async _onDrop(event) {
+    if ( event.target.closest(".latent-bloodline") ) {
+      const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
+      if ( data.type !== "Item" ) {
+        event.preventDefault();
+        ui.notifications.warn("N5EB.LatentBloodline.Invalid", { localize: true });
+        return;
+      }
+    }
+    return super._onDrop(event);
+  }
+
+  /** @override */
+  async _onDropItem(event, item) {
+    if ( event.target.closest(".latent-bloodline") ) {
+      if ( event._behavior === "none" ) return;
+      return this.#addLatentBloodline(event, item);
+    }
+    return super._onDropItem(event, item);
   }
 
   /** @override */

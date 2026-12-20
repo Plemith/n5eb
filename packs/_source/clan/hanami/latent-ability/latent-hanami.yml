@@ -94,6 +94,7 @@ flags:
     itemCondition: ''
     effectCondition: ''
   n5eb:
+    latentBloodline: true
     legacyImport:
       sourceSystem: n5eb_old - Copy
       sourcePack: clan
