@@ -37,6 +37,11 @@
     > .items-list, > .bottom { grid-column: 1 / -1; min-width: 0; }
   }
 
+  // With Class Mod Arts, use balanced two-column casting rows.
+  .tab[data-tab="spells"] .jutsu-casting-row:has(> .classmod-arts) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .tab:is([data-tab="spells"], [data-tab="features"]) .items-list > .items-section {
     > .items-header .item-section-toggle {
       display: flex;
