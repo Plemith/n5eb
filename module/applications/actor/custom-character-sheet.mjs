@@ -3,6 +3,7 @@ import CharacterActorSheet from "./character-sheet.mjs";
 /** Opt-in compact layout. All rolls and resource edits use the existing sheet actions. */
 export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   static SEPARATE_SUBCLASS_FEATURES = true;
+  static GROUP_N5E_FEATURE_TYPES = true;
 
   static DEFAULT_OPTIONS = {
     classes: ["n5eb-custom-character"]

@@ -7181,6 +7181,8 @@
 "N5EB.Feature.Summon.TypeDefinition": "Type Definition",
 "N5EB.Feature.Summon.Variant": "Variant Feature",
 "N5EB.FeaturesClassmod": "{classmod} Features",
+"N5EB.FeaturesClassmodUnassigned": "Class Mod Features",
+"N5EB.FeaturesLatent": "Latent Features",
 "N5EB.FeaturesSubclass": "{subclass} Features",
 "N5EB.SenseChakrasight": "Chakra Sight",
 "SIDEBAR.SortModePriority": "Sort by priority",
