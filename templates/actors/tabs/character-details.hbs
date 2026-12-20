@@ -131,6 +131,12 @@
                         <i class="fas fa-trash" inert></i>
                     </button>
                     {{/if}}
+                    {{#if actor.isOwner}}
+                    <button type="button" class="gold-button bloodline-manage" data-action="manageLatentBloodline"
+                            data-tooltip="N5EB.LatentBloodline.Manage" aria-label="{{ localize 'N5EB.LatentBloodline.Manage' }}">
+                        <i class="fas fa-plus" inert></i>
+                    </button>
+                    {{/if}}
                 </div>
                 {{else if actor.isOwner}}
                 <div class="pill-lg empty roboto-upper latent-bloodline" data-action="findLatentBloodline">

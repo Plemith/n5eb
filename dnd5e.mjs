@@ -9804,6 +9804,18 @@ class AdvancementManager extends Application5e {
       return manager.createLevelChangeSteps(clonedItem, clonedItem.system.levels * -1);
     }
 
+    // Purchased latent abilities belong to this specific bloodline overview.
+    if ( clonedItem.type === "feat" && clonedItem.getFlag("n5eb", "latentBloodline") === true ) {
+      const purchases = manager.clone.items.filter(item => item.getFlag("n5eb", "latentBloodlineOwner") === itemId);
+      for ( const item of purchases ) {
+        Array.fromRange(this.currentLevel(item, manager.clone) + 1)
+          .flatMap(level => this.flowsForLevel(item, level))
+          .reverse()
+          .forEach(flow => manager.steps.push({ type: "reverse", flow, automatic: true }));
+        manager.steps.push({ type: "delete", item, automatic: true });
+      }
+    }
+
     // All other items, just create some flows down from current character level
     Array.fromRange(this.currentLevel(clonedItem, manager.clone) + 1)
       .flatMap(l => this.flowsForLevel(clonedItem, l))
@@ -30152,7 +30164,7 @@ class Item5e extends SystemDocumentMixin(Item) {
     const latentBloodline = this.type === "feat" && this.getFlag("n5eb", "latentBloodline") === true;
     if ( this.actor?.system.metadata?.supportsAdvancement ) {
       const advancementsEnabled = !game.settings.get("n5eb", "disableAdvancements");
-      const manager = advancementsEnabled ? AdvancementManager.forDeletedItem(this.actor, this.id) : null;
+      const manager = (advancementsEnabled || latentBloodline) ? AdvancementManager.forDeletedItem(this.actor, this.id) : null;
       if ( latentBloodline || manager?.steps.length ) {
         try {
           const shouldRemoveAdvancements = await AdvancementConfirmationDialog.forDelete(this, { sheet });
@@ -39768,6 +39780,7 @@ class CompendiumBrowser extends Application5e {
    * @type {Set<string>}
    */
   #selected = new Set();
+  #validatingSelection = false;
 
   get selected() {
     return this.#selected;
@@ -39886,6 +39899,7 @@ class CompendiumBrowser extends Application5e {
     const { max, min } = this.options.selection;
 
     context.displaySelection = this.displaySelection;
+    context.selectionLabel = this.options.selection.label ?? "DND5E.CompendiumBrowser.Selection.Select";
     context.invalid = (value < (min || -Infinity)) || (value > (max || Infinity));
     const suffix = this.#selectionLocalizationSuffix;
     context.summary = suffix ? game.i18n.format(
@@ -40426,6 +40440,27 @@ class CompendiumBrowser extends Application5e {
       }));
     }
 
+    const validate = this.options.selection.validate;
+    if ( validate ) {
+      if ( this.#validatingSelection ) return;
+      this.#validatingSelection = true;
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        if ( !await validate(this.#selected) ) {
+          button.animate([
+            { backgroundColor: "#9f2929", borderColor: "#ec6666" },
+            { backgroundColor: "#9f2929", borderColor: "#ec6666", offset: 0.3 },
+            { backgroundColor: "", borderColor: "" }
+          ], { duration: 600 });
+          return;
+        }
+      } finally {
+        this.#validatingSelection = false;
+        button.disabled = false;
+      }
+    }
+
     /**
      * Hook event that fires when a compendium browser is submitted with selected items.
      * @function dnd5e.compendiumBrowserSelection
@@ -40434,6 +40469,7 @@ class CompendiumBrowser extends Application5e {
      * @param {Set<string>} selected       Set of document UUIDs that are selected.
      */
     Hooks.callAll("dnd5e.compendiumBrowserSelection", this, this.#selected);
+    if ( validate ) await this.close();
   }
 
   /* -------------------------------------------- */
@@ -40549,6 +40585,7 @@ class CompendiumBrowser extends Application5e {
 
     // Do not attempt to index derived fields as this will throw an error server-side.
     indexFields.delete("system.source.slug");
+    indexFields.delete("uuid");
 
     // Collate compendium sources.
     const sources = CompendiumBrowserSettingsConfig.collateSources();
@@ -72193,6 +72230,158 @@ function escapeHTML(value) {
   return Handlebars.escapeExpression(value ?? "");
 }
 
+/** Manage the owned latent abilities and points of one selected bloodline. */
+class LatentBloodlineManager extends Application5e {
+  static DEFAULT_OPTIONS = {
+    classes: ["latent-bloodline-manager"],
+    actor: null,
+    bloodlineId: null,
+    position: { width: 500, height: 440 },
+    window: { title: "", icon: "", resizable: true },
+    actions: {
+      addBloodlineFeature: LatentBloodlineManager.#addFeature,
+      showBloodlineFeature: LatentBloodlineManager.#showFeature
+    }
+  };
+
+  static PARTS = {
+    content: {
+      template: "systems/n5eb/templates/apps/latent-bloodline-manager.hbs",
+      scrollable: [".bloodline-features"]
+    }
+  };
+
+  static #purchasing = new Set();
+  #itemHooks = [];
+  #selecting = false;
+
+  get actor() { return this.options.actor; }
+
+  get bloodline() { return this.actor?.items.get(this.options.bloodlineId); }
+
+  get #state() {
+    const feats = this.actor.itemTypes.feat;
+    const items = feats.filter(item => item.getFlag("n5eb", "latentBloodlineOwner") === this.options.bloodlineId);
+    const max = 10 * feats.filter(item => item.system.identifier === "bloodline-latent"
+      || item.name.trim().toLowerCase() === "bloodline, latent").length;
+    const spent = items.reduce((sum, item) => sum + (item.system.bloodlinePointCost ?? 0), 0);
+    return { items, max, spent, remaining: Math.max(0, max - spent) };
+  }
+
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    const state = this.#state;
+    return { ...context, ...state, name: this.bloodline?.name, canAdd: this.actor.isOwner
+      && !!this.bloodline && state.remaining > 0 };
+  }
+
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    if ( this.#itemHooks.length ) return;
+    const refresh = item => {
+      if ( item.parent?.uuid !== this.actor.uuid ) return;
+      if ( !this.bloodline ) this.close();
+      else this.render();
+    };
+    for ( const hook of ["createItem", "updateItem", "deleteItem"] ) {
+      this.#itemHooks.push({ hook, id: Hooks.on(hook, refresh) });
+    }
+  }
+
+  async _onClose(options) {
+    for ( const { hook, id } of this.#itemHooks ) Hooks.off(hook, id);
+    this.#itemHooks = [];
+    await super._onClose(options);
+  }
+
+  /**
+   * Resolve the exact source overview, including characters created before explicit source tracking.
+   */
+  async #sourceOverview() {
+    const overview = this.bloodline;
+    if ( !overview?.getFlag("n5eb", "latentBloodline") ) return null;
+    const uuid = overview.getFlag("n5eb", "latentBloodlineSource")
+      ?? overview._stats?.compendiumSource ?? overview.flags?.core?.sourceId;
+    let source = uuid ? await fromUuid(uuid) : null;
+    if ( !source?.pack || source.getFlag("n5eb", "latentBloodline") !== true ) {
+      const legacy = overview.getFlag("n5eb", "legacyImport");
+      if ( legacy?.sourcePack && legacy?.sourceId ) {
+        const pack = game.packs.get(`n5eb.${legacy.sourcePack}`);
+        if ( pack?.visible ) source = await pack.getDocument(legacy.sourceId);
+      }
+    }
+    if ( source?.pack && source.getFlag("n5eb", "latentBloodline") === true && source.folder?.id ) return source;
+    return null;
+  }
+
+  static #eligibleFeature(item) {
+    const cost = item?.system?.bloodlinePointCost;
+    return item?.type === "feat" && item.system.type?.value === "latentAbility"
+      && Number.isInteger(cost) && cost >= 0;
+  }
+
+  static async #addFeature() {
+    if ( this.#selecting || !this.actor.isOwner || !this.bloodline || this.#state.remaining <= 0 ) return;
+    this.#selecting = true;
+    try {
+      const source = await this.#sourceOverview();
+      if ( !source ) {
+        ui.notifications.warn("N5EB.LatentBloodline.SourceMissing", { localize: true });
+        return;
+      }
+      const pack = game.packs.get(source.pack);
+      if ( !pack?.visible ) return;
+      const folderId = source.folder.id;
+      const index = await pack.getIndex({ fields: [
+        "folder", "system.type.value", "system.bloodlinePointCost", "system.prerequisites.repeatable"
+      ] });
+      const owned = new Set(this.#state.items.map(item => item.getFlag("n5eb", "latentBloodlinePurchaseSource")));
+      const allowed = new Set(index.filter(entry => (entry.folder?.id ?? entry.folder?._id ?? entry.folder) === folderId
+        && LatentBloodlineManager.#eligibleFeature(entry)
+        && (entry.system.prerequisites?.repeatable || !owned.has(entry.uuid))).map(entry => entry.uuid));
+      if ( !allowed.size ) {
+        ui.notifications.info("N5EB.LatentBloodline.NoFeatures", { localize: true });
+        return;
+      }
+      await CompendiumBrowser.selectOne({
+        filters: { locked: { types: new Set(["feat"]), arbitrary: [{ k: "uuid", o: "in", v: allowed }] } },
+        form: { closeOnSubmit: false },
+        selection: { label: "N5EB.LatentBloodline.AddFeatureButton",
+          validate: selected => this.#purchase(selected.first(), allowed, source) }
+      });
+    } finally {
+      this.#selecting = false;
+    }
+  }
+
+  async #purchase(uuid, allowed, source) {
+    const lock = this.actor.uuid;
+    if ( LatentBloodlineManager.#purchasing.has(lock) ) return false;
+    LatentBloodlineManager.#purchasing.add(lock);
+    try {
+      if ( !allowed.has(uuid) || !this.actor.isOwner || !this.bloodline ) return false;
+      const item = await fromUuid(uuid);
+      if ( !LatentBloodlineManager.#eligibleFeature(item) || item.pack !== source.pack
+        || item.folder?.id !== source.folder.id ) return false;
+      const state = this.#state;
+      if ( !this.bloodline || state.remaining <= 0 || item.system.bloodlinePointCost > state.remaining ) return false;
+      if ( !item.system.prerequisites?.repeatable
+        && state.items.some(owned => owned.getFlag("n5eb", "latentBloodlinePurchaseSource") === uuid) ) return false;
+      const data = game.items.fromCompendium(item);
+      foundry.utils.setProperty(data, "flags.n5eb.latentBloodlineOwner", this.bloodline.id);
+      foundry.utils.setProperty(data, "flags.n5eb.latentBloodlinePurchaseSource", uuid);
+      const created = await this.actor.createEmbeddedDocuments("Item", [data]);
+      return created.length === 1;
+    } finally {
+      LatentBloodlineManager.#purchasing.delete(lock);
+    }
+  }
+
+  static #showFeature(event, target) {
+    this.actor.items.get(target.dataset.itemId)?.sheet.render(true);
+  }
+}
+
 /** Opt-in compact layout. All rolls and resource edits use the existing sheet actions. */
 class N5eCustomCharacterSheet extends CharacterActorSheet {
   static SEPARATE_SUBCLASS_FEATURES = true;
@@ -72200,7 +72389,10 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
 
   static DEFAULT_OPTIONS = {
     classes: ["n5eb-custom-character"],
-    actions: { findLatentBloodline: N5eCustomCharacterSheet.#findLatentBloodline }
+    actions: {
+      findLatentBloodline: N5eCustomCharacterSheet.#findLatentBloodline,
+      manageLatentBloodline: N5eCustomCharacterSheet.#manageLatentBloodline
+    }
   };
 
   /** @override */
@@ -72243,6 +72435,11 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     if ( result ) await this.#addLatentBloodline(event, await fromUuid(result));
   }
 
+  static #manageLatentBloodline(event) {
+    if ( !this.actor.isOwner || this.actor.limited || !this._latentBloodline ) return;
+    this._renderChild(new LatentBloodlineManager({ actor: this.actor, bloodlineId: this._latentBloodline.id }));
+  }
+
   async #addLatentBloodline(event, item) {
     if ( !this.isEditable || this.actor.limited || this._latentBloodline || this._addingLatentBloodline ) return;
     if ( !N5eCustomCharacterSheet.#isLatentBloodline(item) ) {
@@ -72252,6 +72449,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     this._addingLatentBloodline = true;
     try {
       const source = item.pack ? game.items.fromCompendium(item, { keepId: true }) : item;
+      if ( item.pack ) foundry.utils.setProperty(source, "flags.n5eb.latentBloodlineSource", item.uuid);
       return await this._onDropCreateItems(event, [source], "copy");
     } finally {
       this._addingLatentBloodline = false;

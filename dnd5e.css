@@ -20294,4 +20294,87 @@ document-embed.spells ul li {
   margin-left: 3px;
   color: var(--trim);
 }
+/* Latent bloodline purchase manager */
+.dnd5e2.sheet.actor.character.n5eb-custom-character .latent-bloodline .bloodline-manage {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  color: var(--dnd5e-color-gold);
+}
+.dnd5e2.latent-bloodline-manager .window-content {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+.dnd5e2.latent-bloodline-manager .bloodline-manager-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 8px;
+}
+.dnd5e2.latent-bloodline-manager .bloodline-manager-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px;
+  border-bottom: var(--dnd5e-border-gold);
+  font-family: var(--dnd5e-font-roboto-condensed);
+  color: var(--dnd5e-color-gold);
+}
+.dnd5e2.latent-bloodline-manager .bloodline-manager-header h2 {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--font-size-18);
+  color: var(--color-text-title);
+  font-family: var(--dnd5e-font-roboto-slab);
+  border: none;
+}
+.dnd5e2.latent-bloodline-manager .bloodline-manager-header .bloodline-points {
+  flex-shrink: 0;
+  font-size: var(--font-size-14);
+  white-space: nowrap;
+}
+.dnd5e2.latent-bloodline-manager .bloodline-manager-header .bloodline-points strong {
+  color: var(--color-text-primary);
+}
+.dnd5e2.latent-bloodline-manager .bloodline-features {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--dnd5e-background-card);
+}
+.dnd5e2.latent-bloodline-manager .bloodline-features .pill-lg {
+  width: 100%;
+  max-width: none;
+  flex: 0 0 50px;
+  min-height: 50px;
+}
+.dnd5e2.latent-bloodline-manager .bloodline-features .pill-lg.empty {
+  box-shadow: none;
+}
+.dnd5e2.latent-bloodline-manager .bloodline-features .pill-lg.bloodline-feature {
+  cursor: var(--cursor-pointer);
+}
+.dnd5e2.latent-bloodline-manager .bloodline-features .pill-lg .name {
+  font-family: var(--dnd5e-font-roboto-slab);
+  font-weight: bold;
+  color: var(--color-text-title);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dnd5e2.latent-bloodline-manager .bloodline-features .pill-lg .bloodline-cost {
+  min-width: 30px;
+  text-align: center;
+  color: var(--dnd5e-color-gold);
+}
 /*# sourceMappingURL=dnd5e.css.map */
