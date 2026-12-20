@@ -69753,10 +69753,12 @@ class CharacterActorSheet extends BaseActorSheet {
             label: game.i18n.format("DND5E.FeaturesClass", { class: cls.name })
           };
         }),
-      this.constructor.SEPARATE_SUBCLASS_FEATURES && this.actor.itemTypes.subclass?.length ? {
-        columns, id: "subclass:features", label: "N5EB.FeaturesSubclass", order: 499,
-        groups: { origin: "subclass:features" }
-      } : null,
+      ...(this.constructor.SEPARATE_SUBCLASS_FEATURES ? this.actor.itemTypes.subclass ?? [] : [])
+        .map(subclass => ({
+          columns, id: `subclass:${subclass.id}`, order: 499,
+          groups: { origin: `subclass:${subclass.id}` },
+          label: game.i18n.format("N5EB.FeaturesSubclass", { subclass: subclass.name })
+        })),
       ...Object.values(this.actor.classmods ?? {})
         .sort((a, b) => b.system.levels - a.system.levels)
         .map((classmod, i) => {
@@ -70220,7 +70222,8 @@ class CharacterActorSheet extends BaseActorSheet {
       case "background": ctx.groups.origin = "background"; break;
       case "class": ctx.groups.origin = group.identifier; break;
       case "subclass":
-        ctx.groups.origin = this.constructor.SEPARATE_SUBCLASS_FEATURES ? "subclass:features" : group.class?.identifier ?? "other";
+        ctx.groups.origin = this.constructor.SEPARATE_SUBCLASS_FEATURES
+          ? `subclass:${group.id}` : group.class?.identifier ?? "other";
         break;
       case "classmod": ctx.groups.origin = group.identifier; break;
     }
