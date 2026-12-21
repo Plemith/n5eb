@@ -10356,6 +10356,243 @@ body.detached .activity.sheet {
   padding: 0;
   line-height: 1.5;
 }
+/* Quadrone item layout: Tidy items.css, tabs.css, pills.css and filigrees.css (MIT).
+ * Native ApplicationV2 places each tab and header in separate parts rather than a single main node.
+ */
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu {
+  --quadrone-gold: #9f9275;
+  --sidebar-width: clamp(172px, 27%, 216px);
+  --quadrone-header-height: 44px;
+  border: 1px solid var(--quadrone-gold);
+  border-radius: 6px;
+  background: #1a1b20;
+  font-family: "Roboto Condensed", Roboto, Arial, sans-serif;
+  color: #fff;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu:not(.minimized) > .window-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--quadrone-header-height);
+  z-index: 3;
+  background: transparent;
+  border: none;
+  padding-inline: 12px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu:not(.minimized) > .window-header::before {
+  content: "Jutsu";
+  position: absolute;
+  left: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 400 18px "Modesto Condensed", serif;
+  color: #cfd2da;
+  pointer-events: none;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu:not(.minimized) > .window-header .source-book {
+  position: absolute;
+  left: calc(var(--sidebar-width) + 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu:not(.minimized) > .window-content {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  margin-top: 0;
+  padding: 0 28px 0 0;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  column-gap: 28px;
+  row-gap: 0;
+  background: #1a1b20;
+  color: #fff;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar {
+  padding: calc(var(--quadrone-header-height) + 8px) 16px 12px;
+  background: url("templates/items/jutsu/sidebar-item-sheet.webp") top center / auto no-repeat, #16181d;
+  background-attachment: scroll, local;
+  background-blend-mode: luminosity;
+  border-right: 1px solid var(--quadrone-gold);
+  gap: 22px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .sidebar-image.item-image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 112 / 107;
+  flex-shrink: 0;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .sidebar-image.item-image-container .document-image {
+  display: block;
+  margin: 2px;
+  width: calc(100% - 4px);
+  height: auto;
+  aspect-ratio: 112 / 107;
+  object-fit: cover;
+  object-position: top center;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .sidebar-image.item-image-container .item-image-border {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .sidebar-image.item-image-container .item-image-border svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .item-summary-group {
+  font-family: "Roboto Condensed", Roboto, Arial, sans-serif;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .item-summary-group h4 {
+  color: #f0f0e1;
+  font: 500 18px/1.35 "Roboto Condensed", Roboto, Arial, sans-serif;
+  margin: 0 0 6px;
+  text-transform: none;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .sidebar-summary {
+  gap: 6px;
+  font: 400 14px/1.45 "Roboto Condensed", Roboto, Arial, sans-serif;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .sidebar-summary strong {
+  color: #cfd2da;
+  font-weight: 400;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .sidebar-summary span {
+  color: #fff;
+  font-weight: 500;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .sidebar-values {
+  gap: 5px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .item-sheet-sidebar .sidebar-values li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 30px;
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid #4b4a44;
+  border-radius: 3px;
+  background: #252830;
+  color: #fff;
+  font: 500 14px/1.3 "Roboto Condensed", Roboto, Arial, sans-serif;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sheet-header {
+  padding: calc(var(--quadrone-header-height) + 12px) 0 0;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sheet-header > .middle {
+  gap: 3px;
+  align-items: flex-start;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sheet-header .document-name {
+  font: 400 32px/1.2 "Modesto Condensed", serif;
+  color: #fff;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sheet-header .document-name:is(input):focus {
+  background: #252830;
+  outline: 1px solid #4b4a44;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sheet-header .subtitle {
+  font: 400 20px/1.3 "Modesto Condensed", serif;
+  color: #cfd2da;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sidebar-item-tabs {
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(to right, #9f9275aa, #9f927544, transparent) bottom / 100% 1px no-repeat;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sidebar-item-tabs nav.tabs {
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: clamp(12px, 3vw, 32px);
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sidebar-item-tabs nav.tabs a,
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sidebar-item-tabs nav.tabs button {
+  width: auto;
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 6px 0;
+  margin: 0;
+  color: #cfd2da;
+  font: 500 16px/1.2 "Roboto Condensed", Roboto, Arial, sans-serif;
+  text-transform: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sidebar-item-tabs nav.tabs a.active,
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sidebar-item-tabs nav.tabs button.active {
+  color: #fff;
+  background: linear-gradient(#c0ad81, #9f9275) bottom / 100% 3px no-repeat;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sidebar-item-tabs nav.tabs a > span,
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .sidebar-item-tabs nav.tabs button > span {
+  border: 0;
+  padding: 0;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .window-content > .tab {
+  padding: 18px 0 20px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions {
+  gap: 20px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description > .header {
+  border: 0;
+  padding: 0;
+  gap: 6px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description > .header > span {
+  font: 400 20px/1.3 "Modesto Condensed", serif;
+  color: #cfd2da;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description > .header::before {
+  font-size: 12px;
+  order: 1;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description > .header > button {
+  order: 2;
+  margin-left: auto;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description .gold-header-underline {
+  --line-color: var(--quadrone-gold);
+  display: flex;
+  align-items: center;
+  height: 6px;
+  margin-bottom: 12px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description .gold-header-underline svg {
+  flex: 0 0 auto;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description .gold-header-underline .middle {
+  flex-grow: 1;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description .editor {
+  color: #fff;
+  font: 400 16px/1.55 "Signika Negative", "Signika", Roboto, Arial, sans-serif;
+  padding: 0;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description .editor p {
+  margin: 0 0 12px;
+}
 /* ---------------------------------- */
 /*  Basic Structure                   */
 /* ---------------------------------- */
