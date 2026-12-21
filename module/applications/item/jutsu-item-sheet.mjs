@@ -5,9 +5,15 @@ import { formatNumber } from "../../utils.mjs";
  * Compact Jutsu sheet with a persistent, item-specific casting and properties summary.
  */
 export default class JutsuItemSheet extends SidebarItemSheet {
+  static DEFAULT_OPTIONS = {
+    classes: ["quadrone-jutsu"],
+    position: { width: 800, height: 740 }
+  };
+
   static PARTS = {
     ...SidebarItemSheet.PARTS,
     header: { template: "systems/n5eb/templates/items/jutsu/header.hbs" },
+    description: { ...SidebarItemSheet.PARTS.description, template: "systems/n5eb/templates/items/jutsu/description.hbs" },
     sidebar: { template: "systems/n5eb/templates/items/jutsu/sidebar.hbs", scrollable: [""] }
   };
 
