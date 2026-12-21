@@ -20460,32 +20460,35 @@ document-embed.spells ul li {
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card {
   padding: 10px;
+  container-type: inline-size;
+  --ninja-gap: max(8px, 1.3cqw);
   color: var(--color-text-primary, #e2dfd5);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(220px, 1fr);
-  align-items: stretch;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ninja-gap);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-left {
   display: grid;
   grid-template-rows: auto auto;
   align-content: start;
-  gap: 10px;
+  gap: var(--ninja-gap);
   min-width: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-upper,
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-lower {
   display: grid;
-  gap: 8px;
+  gap: calc(var(--ninja-gap) * 0.8);
   min-width: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-upper {
-  grid-template-columns: minmax(0, 1.5fr) minmax(108px, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-lower {
-  grid-template-columns: minmax(0, 1fr) 112px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: start;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .card {
   box-sizing: border-box;
@@ -20497,13 +20500,15 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-chart {
   display: grid;
   place-items: center;
+  aspect-ratio: 27 / 26;
+  min-height: 0;
   padding: 7px 3px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-graph {
   display: block;
   width: 100%;
-  max-width: 280px;
-  height: auto;
+  height: 100%;
+  min-height: 0;
   overflow: visible;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-graph polygon {
@@ -20520,6 +20525,7 @@ document-embed.spells ul li {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  min-height: 0;
   padding: 8px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-label {
@@ -20556,12 +20562,13 @@ document-embed.spells ul li {
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-label.note-field {
   flex: 1;
+  min-height: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-label.note-field > textarea,
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-label.note-field > .ninja-info-field {
   flex: 1;
-  min-height: 85px;
-  resize: vertical;
+  min-height: 0;
+  resize: none;
   overflow: auto;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card fieldset {
@@ -20572,17 +20579,45 @@ document-embed.spells ul li {
   font: 700 12px var(--dnd5e-font-roboto-condensed), sans-serif;
   text-transform: uppercase;
 }
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-team-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-add-team {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #bfa27b;
+  border-radius: 2px;
+  color: #e6cfad;
+  background: #202126;
+  font-size: 10px;
+  line-height: 1;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-add-team:hover,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-add-team:focus-visible {
+  color: #fff7e8;
+  border-color: #f4cf91;
+}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-team-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  --team-gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--team-gap);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-teammate {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 4px;
-  width: 100%;
+  flex: 0 0 calc((100% - 2 * var(--team-gap)) / 3);
+  width: calc((100% - 2 * var(--team-gap)) / 3);
   min-width: 0;
   height: auto;
   padding: 0;
@@ -20635,12 +20670,16 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-missions {
   display: flex;
   flex-direction: column;
+  aspect-ratio: 112 / 180;
+  min-height: 180px;
   gap: 3px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-mission-row {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
+  grid-template-columns: minmax(18px, 22%) minmax(0, 1fr);
   align-items: center;
+  flex: 1 1 0;
+  min-height: 27px;
   gap: 5px;
   font: 700 13px var(--dnd5e-font-roboto-condensed), sans-serif;
 }
@@ -20653,7 +20692,8 @@ document-embed.spells ul li {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  height: 27px;
+  height: 100%;
+  min-height: 27px;
   padding: 2px 4px;
   border: 1px solid rgba(191, 162, 123, 0.35);
   border-radius: 2px;
@@ -20668,9 +20708,9 @@ document-embed.spells ul li {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
-  padding: 9px;
+  padding: 3.2cqw 1.2cqw;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-portrait {
   display: grid;
@@ -20690,21 +20730,28 @@ document-embed.spells ul li {
   place-items: center;
   width: 44px;
   height: 44px;
-  padding: 7px;
+  box-sizing: border-box;
+  padding: 0;
   border: 1px solid #bfa27b;
   border-radius: 50%;
   background: #572c35;
   color: #e6cfad;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-village img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 28px;
+  height: 28px;
+  margin: 0;
   object-fit: contain;
   border: 0;
   filter: invert(85%) sepia(30%) saturate(540%) hue-rotate(350deg) brightness(95%) contrast(92%);
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-village.text-only {
+  padding: 7px;
   width: auto;
   max-width: 130px;
   height: auto;

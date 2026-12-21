@@ -3983,7 +3983,9 @@
     "Team": "Team",
     "Missions": "Missions",
     "ChooseTeammate": "Choose Teammate",
-    "Unassigned": "Unassigned"
+    "Unassigned": "Unassigned",
+    "AddTeamSlot": "Add Team Slot",
+    "RemoveTeamSlot": "Delete Empty Team Slot"
   },
   "Bulk": "Bulk",
   "BulkAbbr": "Bulk",

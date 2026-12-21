@@ -72580,8 +72580,9 @@ class LatentBloodlineManager extends Application5e {
 
 /** Ninja Info Card presentation and persistent actor flag paths. */
 const NINJA_INFO_DATA = "ninjaInfoCardData";
-const NINJA_MISSION_RANKS = ["a", "b", "c", "d"];
-const NINJA_TEAM_SLOTS = ["slot1", "slot2", "slot3"];
+const NINJA_MISSION_RANKS = ["s", "a", "b", "c", "d"];
+const NINJA_TEAM_SLOTS = ["slot1", "slot2", "slot3", "slot4", "slot5", "slot6"];
+const BASE_TEAM_SIZE = 3;
 
 const VILLAGE_EMBLEMS = {
   "hidden-leaf": "konohagakure",
@@ -72599,14 +72600,32 @@ function ninjaInfoCardData(actor) {
   return actor.getFlag("n5eb", NINJA_INFO_DATA) ?? {};
 }
 
+/** Keep the original three slots and append only explicitly added or assigned extras. */
+function ninjaTeamSlots(actor) {
+  const data = ninjaInfoCardData(actor);
+  const extras = NINJA_TEAM_SLOTS.slice(BASE_TEAM_SIZE);
+  const stored = Array.isArray(data.extraTeamSlots) ? data.extraTeamSlots : [];
+  const added = stored.filter(slot => extras.includes(slot));
+  const assigned = extras.filter(slot => data.team?.[slot]?.id);
+  return [...NINJA_TEAM_SLOTS.slice(0, BASE_TEAM_SIZE), ...new Set([...added, ...assigned])];
+}
+
+function ninjaTeamSlotCanRemove(actor, slot) {
+  return NINJA_TEAM_SLOTS.slice(BASE_TEAM_SIZE).includes(slot)
+    && ninjaTeamSlots(actor).includes(slot) && !ninjaInfoCardData(actor).team?.[slot]?.id;
+}
+
 function portraitData(actor) {
   const img = actor.img || "icons/svg/mystery-man.svg";
   return { name: actor.name, img, isVideo: foundry.helpers.media.VideoHelper.hasVideoExtension(img) };
 }
 
 /** Resolve an owned clan's actual Village of Origin and the GM-selected team. */
-function prepareNinjaInfoCard(actor, { editable=false }={}) {
+function prepareNinjaInfoCard(actor, { editable=false, editMode=false }={}) {
   const data = ninjaInfoCardData(actor);
+  const slots = ninjaTeamSlots(actor);
+  const canManage = editable && game.user.isGM;
+  const canEditTeam = canManage && editMode;
   const origin = actor.system.details.race?.system?.origin?.village;
   const villageName = CONFIG.DND5E.clanOriginVillages[origin]?.label;
   const emblem = VILLAGE_EMBLEMS[origin];
@@ -72616,7 +72635,8 @@ function prepareNinjaInfoCard(actor, { editable=false }={}) {
       name: game.i18n.localize(villageName),
       icon: emblem ? `systems/n5eb/ui/villages/${emblem}.svg` : null
     } : null,
-    canManage: editable && game.user.isGM,
+    canManage,
+    canAddTeamSlot: canEditTeam && slots.length < NINJA_TEAM_SLOTS.length,
     canEdit: editable,
     speciality: typeof data.speciality === "string" ? data.speciality : "",
     notes: typeof data.notes === "string" ? data.notes : "",
@@ -72624,13 +72644,13 @@ function prepareNinjaInfoCard(actor, { editable=false }={}) {
       const count = data.missions?.[key];
       return { key, rank: key.toUpperCase(), count: Number.isSafeInteger(count) && (count >= 0) ? count : 0 };
     }),
-    team: NINJA_TEAM_SLOTS.map(slot => {
+    team: slots.map(slot => {
       const saved = data.team?.[slot];
       const member = saved?.id ? game.actors.get(saved.id) : null;
       // The GM-selected name and art are available to the card's viewers even if the actor itself is hidden.
       const portrait = member?.type === "character" ? portraitData(member)
         : saved?.id && saved.name ? portraitData(saved) : null;
-      return { slot, portrait };
+      return { slot, portrait, removable: canManage && ninjaTeamSlotCanRemove(actor, slot) };
     })
   };
 }
@@ -72659,7 +72679,8 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
       findLatentBloodline: N5eCustomCharacterSheet.#findLatentBloodline,
       manageLatentBloodline: N5eCustomCharacterSheet.#manageLatentBloodline,
       openSpecialTraits: N5eCustomCharacterSheet.#openSpecialTraits,
-      chooseNinjaTeammate: N5eCustomCharacterSheet.#chooseNinjaTeammate
+      chooseNinjaTeammate: N5eCustomCharacterSheet.#chooseNinjaTeammate,
+      addNinjaTeamSlot: N5eCustomCharacterSheet.#addNinjaTeamSlot
     }
   };
 
@@ -72700,7 +72721,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
     if ( partId === "ninjaInfoCard" ) {
-      context.infoCard = prepareNinjaInfoCard(this.actor, { editable: this.isEditable });
+      context.infoCard = prepareNinjaInfoCard(this.actor, { editable: this.isEditable, editMode: this.isEditMode });
     }
     return context;
   }
@@ -72728,7 +72749,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
   static async #chooseNinjaTeammate(event, target) {
     if ( !game.user.isGM || !this.isEditable || !ninjaInfoCardEnabled(this.actor) ) return;
     const slot = target.dataset.slot;
-    if ( !NINJA_TEAM_SLOTS.includes(slot) ) return;
+    if ( !ninjaTeamSlots(this.actor).includes(slot) ) return;
     const actors = game.actors.filter(actor => actor.type === "character")
       .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
     const current = ninjaInfoCardData(this.actor).team?.[slot]?.id ?? "";
@@ -72749,10 +72770,51 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
       renderOptions: this._detachOptions()
     });
     if ( !result || !game.user.isGM || !this.isEditable || !ninjaInfoCardEnabled(this.actor) ) return;
+    if ( !ninjaTeamSlots(this.actor).includes(slot) ) return;
     const chosen = result.actorId ? game.actors.get(result.actorId) : null;
     if ( result.actorId && chosen?.type !== "character" ) return;
     const member = chosen ? { id: chosen.id, name: chosen.name, img: chosen.img } : null;
     return this.actor.update({ [`flags.n5eb.${NINJA_INFO_DATA}.team.${slot}`]: member });
+  }
+
+  /** @override */
+  _attachFrameListeners() {
+    super._attachFrameListeners();
+    new ContextMenu5e(this.element, ".ninja-info-teammate[data-removable-slot]", [{
+      name: "N5EB.InfoCard.RemoveTeamSlot",
+      icon: '<i class="fas fa-trash"></i>',
+      condition: target => this._canManageNinjaTeamSlots() && ninjaTeamSlotCanRemove(this.actor, target.dataset.slot),
+      callback: target => this._updateNinjaTeamSlots(target.dataset.slot)
+    }], { jQuery: false });
+  }
+
+  _canManageNinjaTeamSlots() {
+    return game.user.isGM && this.isEditable && ninjaInfoCardEnabled(this.actor);
+  }
+
+  static #addNinjaTeamSlot() {
+    return this._updateNinjaTeamSlots();
+  }
+
+  /** Expand or remove empty extra team slots without altering saved member assignments. */
+  async _updateNinjaTeamSlots(removeSlot) {
+    if ( !this._canManageNinjaTeamSlots() || (!removeSlot && !this.isEditMode) || this._changingNinjaTeamSlots ) return;
+    const slots = ninjaTeamSlots(this.actor);
+    let extras = slots.slice(3);
+    if ( removeSlot ) {
+      if ( !ninjaTeamSlotCanRemove(this.actor, removeSlot) ) return;
+      extras = extras.filter(slot => slot !== removeSlot);
+    } else {
+      const next = NINJA_TEAM_SLOTS.find(slot => !slots.includes(slot));
+      if ( !next ) return;
+      extras.push(next);
+    }
+    this._changingNinjaTeamSlots = true;
+    try {
+      return await this.actor.update({ [`flags.n5eb.${NINJA_INFO_DATA}.extraTeamSlots`]: extras });
+    } finally {
+      this._changingNinjaTeamSlots = false;
+    }
   }
 
   /** @override */
