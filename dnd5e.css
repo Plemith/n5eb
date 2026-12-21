@@ -20193,7 +20193,15 @@ document-embed.spells ul li {
   color: #fff7e8;
   border-color: #ffda94;
 }
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector:has(> .village-selected) {
+  top: -0.5px;
+  width: 30px;
+}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button.village-selected {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
   background: transparent;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button.village-selected:is(button):enabled:is(:hover, :focus-visible) {
