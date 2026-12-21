@@ -16,6 +16,15 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   };
 
   /** @override */
+  _configureRenderOptions(options) {
+    // Open at the existing minimum size, even if a larger size was previously saved.
+    if ( options.isFirstRender && !this.actor.limited ) {
+      options.position = { width: 800, height: 700, ...options.position };
+    }
+    return super._configureRenderOptions(options);
+  }
+
+  /** @override */
   _configureRenderParts(options) {
     const parts = super._configureRenderParts(options);
     if ( this.actor.limited ) return parts;
