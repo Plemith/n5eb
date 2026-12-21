@@ -3973,6 +3973,10 @@
   }
 },
 "N5EB": {
+  "InfoCard": {
+    "Label": "Info Card",
+    "Enable": "Enable Ninja Info Card"
+  },
   "Bulk": "Bulk",
   "BulkAbbr": "Bulk",
   "BulkCounted": {

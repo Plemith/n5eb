@@ -5397,6 +5397,11 @@ preLocalize("traitModes", { keys: ["label", "hint"] });
  * @enum {CharacterFlagConfiguration}
  */
 DND5E.characterFlags = {
+  ninjaInfoCard: {
+    name: "N5EB.InfoCard.Enable",
+    section: "N5EB.InfoCard.Label",
+    type: Boolean
+  },
   diamondSoul: {
     name: "DND5E.FlagsDiamondSoul",
     hint: "DND5E.FlagsDiamondSoulHint",
