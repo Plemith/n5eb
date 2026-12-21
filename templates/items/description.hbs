@@ -7,7 +7,7 @@
                   document-uuid="{{ item.uuid }}" class="sized" compact></prose-mirror>
     {{else}}
 
-    {{#if (eq item.type "spell")}}
+    {{#if (and (eq item.type "spell") (not sidebarLayout))}}
         {{> "dnd5e.spell-block" activation=system.activation fullWidth=true }}
     {{/if}}
 
@@ -80,7 +80,7 @@
 
     {{/if}}
 
-    {{#if (or isIdentified user.isGM)}}
+    {{#if (and (or isIdentified user.isGM) (not sidebarLayout))}}
     <ul class="pills">
         {{#each properties.active}}
         <li class="pill transparent">

@@ -380,7 +380,21 @@ Hooks.once("init", function() {
     makeDefault: true,
     label: "DND5E.SheetClass.Item"
   });
-  DocumentSheetConfig.unregisterSheet(Item, "n5eb", applications.item.ItemSheet5e, { types: ["container"] });
+  DocumentSheetConfig.unregisterSheet(Item, "n5eb", applications.item.ItemSheet5e, { types: ["spell", "container"] });
+  DocumentSheetConfig.registerSheet(Item, "n5eb", applications.item.ItemSheet5e, {
+    types: ["spell"],
+    makeDefault: false,
+    canConfigure: true,
+    canBeDefault: true,
+    label: "N5eB Original Jutsu Sheet"
+  });
+  DocumentSheetConfig.registerSheet(Item, "n5eb", applications.item.JutsuItemSheet, {
+    types: ["spell"],
+    makeDefault: true,
+    canConfigure: true,
+    canBeDefault: true,
+    label: "N5eB Jutsu Sheet"
+  });
   DocumentSheetConfig.registerSheet(Item, "n5eb", applications.item.ContainerSheet, {
     makeDefault: true,
     types: ["container"],
