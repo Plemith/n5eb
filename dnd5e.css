@@ -20612,44 +20612,20 @@ document-embed.spells ul li {
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-team-grid {
   --team-gap: 6px;
-  --team-grid-height: max(150px, 20cqw);
-  --team-row-height: var(--team-grid-height);
-  --team-name-height: 16px;
-  --team-image-height: calc(var(--team-row-height) - var(--team-name-height) - 4px);
-  --team-card-width: min(calc((100% - 2 * var(--team-gap)) / 3), calc(var(--team-image-height) * .75));
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, calc((var(--team-card-width) - var(--team-gap)) / 2)));
-  grid-auto-rows: var(--team-row-height);
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  align-content: start;
   gap: var(--team-gap);
-  height: var(--team-grid-height);
-  min-height: 0;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-team-grid:has( > :nth-child(4)) {
-  --team-row-height: calc((var(--team-grid-height) - var(--team-gap)) / 2);
-  --team-name-height: 14px;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-team-grid:has( > :nth-child(4):last-child) > :nth-child(4) {
-  grid-column: 3 / span 2;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-team-grid:has( > :nth-child(5):last-child) > :nth-child(4) {
-  grid-column: 2 / span 2;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-team-grid:has( > :nth-child(5):last-child) > :nth-child(5) {
-  grid-column: 4 / span 2;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-teammate {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 4px;
-  grid-column: span 2;
-  box-sizing: border-box;
-  width: 100%;
+  flex: 0 0 calc((100% - 2 * var(--team-gap)) / 3);
+  width: calc((100% - 2 * var(--team-gap)) / 3);
   min-width: 0;
-  height: var(--team-row-height);
-  min-height: 0;
+  height: auto;
   padding: 0;
   border: 0;
   background: transparent;
@@ -20668,11 +20644,8 @@ document-embed.spells ul li {
   place-items: center;
   aspect-ratio: 3 / 4;
   box-sizing: border-box;
-  flex: 0 0 var(--team-image-height);
-  height: var(--team-image-height);
   width: 100%;
   min-width: 0;
-  min-height: 0;
   overflow: hidden;
   border: 1px solid #9f8965;
   background: #14151a;
@@ -20699,12 +20672,7 @@ document-embed.spells ul li {
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: center;
-  flex: 0 0 var(--team-name-height);
-  height: var(--team-name-height);
-  font: 700 12px/var(--team-name-height) var(--dnd5e-font-roboto-condensed), sans-serif;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-team-grid:has( > :nth-child(4)) .ninja-info-team-name {
-  font-size: 11px;
+  font: 700 12px var(--dnd5e-font-roboto-condensed), sans-serif;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card .ninja-info-missions {
   display: flex;
