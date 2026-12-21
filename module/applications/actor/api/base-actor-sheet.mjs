@@ -14,7 +14,6 @@ import ApplicationV2Mixin from "../../api/application-v2-mixin.mjs";
 import PrimarySheetMixin from "../../api/primary-sheet-mixin.mjs";
 import EffectsElement from "../../components/effects.mjs";
 import * as Conditions from "../../../conditions.mjs";
-import { createCheckboxInput } from "../../fields.mjs";
 import CreatureTypeConfig from "../../shared/creature-type-config.mjs";
 import MovementSensesConfig from "../../shared/movement-senses-config.mjs";
 import SourceConfig from "../../shared/source-config.mjs";
@@ -31,6 +30,7 @@ import HitPointsConfig from "../config/hit-points-config.mjs";
 import InitiativeConfig from "../config/initiative-config.mjs";
 import LanguagesConfig from "../config/languages-config.mjs";
 import SkillsConfig from "../config/skills-config.mjs";
+import { cleanActorFlagUpdates, prepareSpecialTraitsContext } from "../config/special-traits-config.mjs";
 import SkillToolConfig from "../config/skill-tool-config.mjs";
 import SpellSlotsConfig from "../config/spell-slots-config.mjs";
 import ToolsConfig from "../config/tools-config.mjs";
@@ -40,7 +40,6 @@ import TransformDialog from "../transform-dialog.mjs";
 import ItemListControlsElement from "../../components/item-list-controls.mjs";
 import JutsuLookup from "../../jutsu-lookup.mjs";
 
-const { BooleanField, NumberField, SchemaField, StringField } = foundry.data.fields;
 const SKILL_ABILITY_SORT_ORDER = ["str", "dex", "con", "wis", "int", "cha"];
 const SKILL_ABILITY_SORT_INDEX = Object.fromEntries(SKILL_ABILITY_SORT_ORDER.map((key, index) => [key, index]));
 
@@ -469,45 +468,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
    * @protected
    */
   async _prepareSpecialTraitsContext(context, options) {
-    const sections = [];
-    const source = context.editable ? this.document._source : this.document;
-    const flags = context.flags = {
-      classes: Object.values(this.document.classes)
-        .map(cls => ({ value: cls.id, label: cls.name }))
-        .sort((lhs, rhs) => lhs.label.localeCompare(rhs.label, game.i18n.lang)),
-      data: source.flags?.n5eb ?? {},
-      disabled: this._mode === this.constructor.MODES.PLAY
-    };
-
-    // Character Flags
-    for ( const [key, config] of Object.entries(CONFIG.DND5E.characterFlags) ) {
-      const flag = { ...config, name: `flags.n5eb.${key}`, value: foundry.utils.getProperty(flags.data, key) };
-      const fieldOptions = { label: config.name, hint: config.hint };
-      if ( config.type === Boolean ) {
-        flag.field = new BooleanField(fieldOptions);
-        flag.input = createCheckboxInput;
-      }
-      else if ( config.type === Number ) flag.field = new NumberField(fieldOptions);
-      else flag.field = new StringField(fieldOptions);
-
-      if ( !config.deprecated || flag.value ) {
-        sections[config.section] ??= [];
-        sections[config.section].push(flag);
-      }
-    }
-
-    // Global Bonuses
-    const globals = [];
-    const addBonus = field => {
-      if ( field instanceof SchemaField ) Object.values(field.fields).forEach(f => addBonus(f));
-      else globals.push({ field, name: field.fieldPath, value: foundry.utils.getProperty(source, field.fieldPath) });
-    };
-    addBonus(this.document.system.schema.fields.bonuses);
-    if ( globals.length ) sections[game.i18n.localize("DND5E.BONUSES.FIELDS.bonuses.label")] = globals;
-
-    flags.sections = Object.entries(sections).map(([label, fields]) => ({ label, fields }));
-
-    return context;
+    return prepareSpecialTraitsContext(this.document, context, { disabled: this._mode === this.constructor.MODES.PLAY });
   }
 
   /* -------------------------------------------- */
@@ -1986,18 +1947,7 @@ export default class BaseActorSheet extends PrimarySheetMixin(
     delete submitData.system?.attributes?.inspiration;
     delete submitData["system.attributes.inspiration"];
 
-    // Remove any flags that are false-ish
-    for ( const [key, value] of Object.entries(submitData.flags?.n5eb ?? {}) ) {
-      if ( value ) continue;
-
-      // Keep the flag for synthetic actor overrides
-      if ( this.actor.isToken && this.actor.parent.baseActor.getFlag("n5eb", key) ) continue;
-
-      delete submitData.flags.n5eb[key];
-      if ( foundry.utils.hasProperty(this.document._source, `flags.n5eb.${key}`) ) {
-        submitData.flags.n5eb[`-=${key}`] = null;
-      }
-    }
+    cleanActorFlagUpdates(this.actor, submitData);
 
     // Correctly process data-edit video elements.
     form.querySelectorAll("video[data-edit]").forEach(v => {

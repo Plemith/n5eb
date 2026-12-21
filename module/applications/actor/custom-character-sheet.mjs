@@ -2,6 +2,7 @@ import CharacterActorSheet from "./character-sheet.mjs";
 import CompendiumBrowser from "../compendium-browser.mjs";
 import LatentBloodlineManager from "../latent-bloodline-manager.mjs";
 import ContextMenu5e from "../context-menu.mjs";
+import SpecialTraitsConfig from "./config/special-traits-config.mjs";
 
 const VILLAGES = ["Konohagakure", "Sunagakure", "Kirigakure", "Iwagakure", "Kumogakure"].map(name => ({
   id: name.toLowerCase(), name, icon: `systems/n5eb/ui/villages/${name.toLowerCase()}.svg`
@@ -11,6 +12,7 @@ const VILLAGES = ["Konohagakure", "Sunagakure", "Kirigakure", "Iwagakure", "Kumo
 export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   static SEPARATE_SUBCLASS_FEATURES = true;
   static GROUP_N5E_FEATURE_TYPES = true;
+  static TABS = CharacterActorSheet.TABS.filter(tab => tab.tab !== "specialTraits");
 
   static DEFAULT_OPTIONS = {
     classes: ["n5eb-custom-character"],
@@ -18,12 +20,15 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
       findLatentBloodline: N5eCustomCharacterSheet.#findLatentBloodline,
       manageLatentBloodline: N5eCustomCharacterSheet.#manageLatentBloodline,
       toggleVillageMenu: N5eCustomCharacterSheet.#toggleVillageMenu,
-      selectVillage: N5eCustomCharacterSheet.#selectVillage
+      selectVillage: N5eCustomCharacterSheet.#selectVillage,
+      openSpecialTraits: N5eCustomCharacterSheet.#openSpecialTraits
     }
   };
 
   /** @override */
   _configureRenderOptions(options) {
+    if ( options.tab === "specialTraits" ) options.tab = "details";
+    if ( this.tabGroups.primary === "specialTraits" ) this.tabGroups.primary = "details";
     // Open at the existing minimum size, even if a larger size was previously saved.
     if ( options.isFirstRender && !this.actor.limited ) {
       options.position = { width: 800, height: 700, ...options.position };
@@ -38,6 +43,7 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     if ( parts.header ) parts.header = { ...parts.header, template: "systems/n5eb/templates/actors/custom-character-header.hbs" };
     if ( parts.tabs ) parts.tabs = { ...parts.tabs, classes: [], template: "systems/n5eb/templates/shared/custom-header-tabs.hbs" };
     delete parts.sidebar;
+    delete parts.specialTraits;
     // Ability inputs live in the header. Never submit a second set of inputs.
     delete parts.abilityScores;
     return parts;
@@ -112,6 +118,12 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
       return this.#addLatentBloodline(event, item);
     }
     return super._onDropItem(event, item);
+  }
+
+  static #openSpecialTraits(event) {
+    if ( !this.isEditable || !this.isEditMode || this.actor.limited ) return;
+    this._specialTraitsConfig ??= new SpecialTraitsConfig({ document: this.actor });
+    return this._renderChild(this._specialTraitsConfig);
   }
 
   /** Village affiliation is a persistent actor preference. */
@@ -191,6 +203,10 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options);
+    if ( !this.isEditMode || !this.isEditable || this.actor.limited ) {
+      await this._specialTraitsConfig?.close();
+      this._specialTraitsConfig = null;
+    }
     if ( this.actor.limited ) {
       this._disconnectHeaderTabArtwork();
       return;
@@ -283,6 +299,8 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
 
   /** @override */
   async _onClose(options) {
+    await this._specialTraitsConfig?.close();
+    this._specialTraitsConfig = null;
     this._disconnectHeaderTabArtwork();
     await super._onClose(options);
   }
