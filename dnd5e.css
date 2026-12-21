@@ -10587,7 +10587,7 @@ body.detached .activity.sheet {
 }
 .dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description .editor {
   color: #fff;
-  font: 400 16px/1.55 "Signika Negative", "Signika", Roboto, Arial, sans-serif;
+  font: 300 var(--font-size-13)/1.125rem "Signika Negative", "Signika", Roboto, Arial, sans-serif;
   padding: 0;
 }
 .dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-descriptions .card.description .editor p {
