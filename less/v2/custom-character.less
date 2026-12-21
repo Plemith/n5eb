@@ -1055,10 +1055,31 @@
 
     .ninja-info-team-grid {
       --team-gap: 6px;
-      display: flex;
-      flex-wrap: wrap;
+      --team-grid-height: max(150px, 20cqw);
+      --team-row-height: var(--team-grid-height);
+      --team-name-height: 16px;
+      --team-image-height: calc(var(--team-row-height) - var(--team-name-height) - 4px);
+      --team-card-width: min(calc((100% - 2 * var(--team-gap)) / 3), calc(var(--team-image-height) * .75));
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, calc((var(--team-card-width) - var(--team-gap)) / 2)));
+      grid-auto-rows: var(--team-row-height);
       justify-content: center;
+      align-content: start;
       gap: var(--team-gap);
+      height: var(--team-grid-height);
+      min-height: 0;
+
+      &:has(> :nth-child(4)) {
+        --team-row-height: calc((var(--team-grid-height) - var(--team-gap)) / 2);
+        --team-name-height: 14px;
+      }
+
+      // Center incomplete second rows without changing the width of any portrait card.
+      &:has(> :nth-child(4):last-child) > :nth-child(4) { grid-column: 3 / span 2; }
+      &:has(> :nth-child(5):last-child) {
+        > :nth-child(4) { grid-column: 2 / span 2; }
+        > :nth-child(5) { grid-column: 4 / span 2; }
+      }
     }
 
     .ninja-info-teammate {
@@ -1066,10 +1087,12 @@
       flex-direction: column;
       align-items: stretch;
       gap: 4px;
-      flex: 0 0 calc((100% - 2 * var(--team-gap)) / 3);
-      width: calc((100% - 2 * var(--team-gap)) / 3);
+      grid-column: span 2;
+      box-sizing: border-box;
+      width: 100%;
       min-width: 0;
-      height: auto;
+      height: var(--team-row-height);
+      min-height: 0;
       padding: 0;
       border: 0;
       background: transparent;
@@ -1084,8 +1107,11 @@
       place-items: center;
       aspect-ratio: 3 / 4;
       box-sizing: border-box;
+      flex: 0 0 var(--team-image-height);
+      height: var(--team-image-height);
       width: 100%;
       min-width: 0;
+      min-height: 0;
       overflow: hidden;
       border: 1px solid #9f8965;
       background: #14151a;
@@ -1113,8 +1139,12 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       text-align: center;
-      font: 700 12px var(--dnd5e-font-roboto-condensed), sans-serif;
+      flex: 0 0 var(--team-name-height);
+      height: var(--team-name-height);
+      font: 700 12px/var(--team-name-height) var(--dnd5e-font-roboto-condensed), sans-serif;
     }
+
+    .ninja-info-team-grid:has(> :nth-child(4)) .ninja-info-team-name { font-size: 11px; }
 
     .ninja-info-missions {
       display: flex;
