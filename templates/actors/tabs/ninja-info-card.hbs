@@ -1,0 +1,99 @@
+<section class="tab {{ tab.cssClass }} ninja-info-card" data-tab="{{ tab.id }}" data-group="{{ tab.group }}">
+    <div class="ninja-info-layout">
+        <div class="ninja-info-left">
+            <div class="ninja-info-upper">
+                <div class="ninja-info-chart card">
+                    <svg class="ninja-info-graph" viewBox="0 0 240 224" role="img"
+                         aria-label="{{ localize 'N5EB.InfoCard.Graph' }}">
+                        <polygon points="120,27 196,71 196,157 120,201 44,157 44,71"></polygon>
+                        <g class="ninja-info-graph-labels">
+                            <text x="120" y="17" text-anchor="middle">TAI</text>
+                            <text x="204" y="74" text-anchor="start">NIN</text>
+                            <text x="204" y="162" text-anchor="start">TOOL</text>
+                            <text x="36" y="162" text-anchor="end">BLOOD</text>
+                            <text x="36" y="74" text-anchor="end">GEN</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="ninja-info-notes card">
+                    <label class="ninja-info-label">
+                        <span>{{ localize 'N5EB.InfoCard.Speciality' }}</span>
+                        {{#if infoCard.canEdit}}
+                        <input type="text" class="always-interactive" data-ninja-card-field="speciality" value="{{ infoCard.speciality }}">
+                        {{else}}
+                        <span class="ninja-info-field">{{ infoCard.speciality }}</span>
+                        {{/if}}
+                    </label>
+                    <label class="ninja-info-label note-field">
+                        <span>{{ localize 'N5EB.InfoCard.Notes' }}</span>
+                        {{#if infoCard.canEdit}}
+                        <textarea class="always-interactive" data-ninja-card-field="notes">{{ infoCard.notes }}</textarea>
+                        {{else}}
+                        <span class="ninja-info-field">{{ infoCard.notes }}</span>
+                        {{/if}}
+                    </label>
+                </div>
+            </div>
+            <div class="ninja-info-lower">
+                <fieldset class="card ninja-info-team">
+                    <legend>{{ localize 'N5EB.InfoCard.Team' }}</legend>
+                    <div class="ninja-info-team-grid">
+                        {{#each infoCard.team}}
+                        <button type="button" class="ninja-info-teammate {{#if @root.infoCard.canManage}}always-interactive{{/if}}"
+                                {{#if @root.infoCard.canManage}}data-action="chooseNinjaTeammate" data-slot="{{ slot }}"{{else}}disabled{{/if}}
+                                aria-label="{{#if portrait}}{{ portrait.name }}{{else}}{{ localize 'N5EB.InfoCard.ChooseTeammate' }}{{/if}}"
+                                {{#if portrait}}data-tooltip="{{ portrait.name }}"{{/if}}>
+                            <span class="ninja-info-team-image">
+                                {{#if portrait}}
+                                {{#if portrait.isVideo}}
+                                <video src="{{ portrait.img }}" autoplay muted loop playsinline></video>
+                                {{else}}
+                                <img src="{{ portrait.img }}" alt="">
+                                {{/if}}
+                                {{else}}
+                                <span class="ninja-info-unknown">?</span>
+                                {{/if}}
+                            </span>
+                            <span class="ninja-info-team-name">{{#if portrait}}{{ portrait.name }}{{else}}—{{/if}}</span>
+                        </button>
+                        {{/each}}
+                    </div>
+                </fieldset>
+                <fieldset class="card ninja-info-missions">
+                    <legend>{{ localize 'N5EB.InfoCard.Missions' }}</legend>
+                    {{#each infoCard.missions}}
+                    <label class="ninja-info-mission-row">
+                        <span>{{ rank }}</span>
+                        {{#if @root.infoCard.canManage}}
+                        <input type="number" class="always-interactive" min="0" step="1" value="{{ count }}"
+                               data-ninja-mission="{{ key }}" aria-label="{{ rank }}">
+                        {{else}}
+                        <span class="ninja-info-mission-count">{{ count }}</span>
+                        {{/if}}
+                    </label>
+                    {{/each}}
+                </fieldset>
+            </div>
+        </div>
+        <div class="card ninja-info-identity">
+            {{#if infoCard.village}}
+            <div class="ninja-info-village {{#unless infoCard.village.icon}}text-only{{/unless}}"
+                 data-tooltip="{{ infoCard.village.name }}" aria-label="{{ infoCard.village.name }}">
+                {{#if infoCard.village.icon}}
+                <img src="{{ infoCard.village.icon }}" alt="{{ infoCard.village.name }}">
+                {{else}}
+                <span>{{ infoCard.village.name }}</span>
+                {{/if}}
+            </div>
+            {{/if}}
+            <div class="ninja-info-portrait">
+                {{#if infoCard.portrait.isVideo}}
+                <video src="{{ infoCard.portrait.img }}" autoplay muted loop playsinline></video>
+                {{else}}
+                <img src="{{ infoCard.portrait.img }}" alt="{{ infoCard.portrait.name }}">
+                {{/if}}
+            </div>
+            <div class="ninja-info-name">{{ infoCard.portrait.name }}</div>
+        </div>
+    </div>
+</section>

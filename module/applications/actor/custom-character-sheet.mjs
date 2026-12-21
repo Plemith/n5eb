@@ -2,19 +2,36 @@ import CharacterActorSheet from "./character-sheet.mjs";
 import CompendiumBrowser from "../compendium-browser.mjs";
 import LatentBloodlineManager from "../latent-bloodline-manager.mjs";
 import SpecialTraitsConfig from "./config/special-traits-config.mjs";
+import {
+  NINJA_INFO_DATA, NINJA_MISSION_RANKS, NINJA_TEAM_SLOTS, ninjaInfoCardData, ninjaInfoCardEnabled,
+  prepareNinjaInfoCard
+} from "./ninja-info-card.mjs";
 
 /** Default compact character layout. All rolls and resource edits use the existing sheet actions. */
 export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   static SEPARATE_SUBCLASS_FEATURES = true;
   static GROUP_N5E_FEATURE_TYPES = true;
-  static TABS = CharacterActorSheet.TABS.filter(tab => tab.tab !== "specialTraits");
+  static TABS = [
+    ...CharacterActorSheet.TABS.filter(tab => tab.tab !== "specialTraits"),
+    { tab: "ninjaInfoCard", label: "N5EB.InfoCard.Tab", icon: "fas fa-id-card", condition: ninjaInfoCardEnabled }
+  ];
+
+  static PARTS = {
+    ...CharacterActorSheet.PARTS,
+    ninjaInfoCard: {
+      container: { classes: ["tab-body"], id: "tabs" },
+      template: "systems/n5eb/templates/actors/tabs/ninja-info-card.hbs",
+      scrollable: [""]
+    }
+  };
 
   static DEFAULT_OPTIONS = {
     classes: ["n5eb-custom-character"],
     actions: {
       findLatentBloodline: N5eCustomCharacterSheet.#findLatentBloodline,
       manageLatentBloodline: N5eCustomCharacterSheet.#manageLatentBloodline,
-      openSpecialTraits: N5eCustomCharacterSheet.#openSpecialTraits
+      openSpecialTraits: N5eCustomCharacterSheet.#openSpecialTraits,
+      chooseNinjaTeammate: N5eCustomCharacterSheet.#chooseNinjaTeammate
     }
   };
 
@@ -22,6 +39,15 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   _configureRenderOptions(options) {
     if ( options.tab === "specialTraits" ) options.tab = "details";
     if ( this.tabGroups.primary === "specialTraits" ) this.tabGroups.primary = "details";
+    const enabled = ninjaInfoCardEnabled(this.actor);
+    if ( !enabled ) {
+      if ( options.tab === "ninjaInfoCard" ) options.tab = "details";
+      if ( this.tabGroups.primary === "ninjaInfoCard" ) this.tabGroups.primary = "details";
+    }
+    // A flag change may add or remove the tab while the sheet is already open.
+    if ( this.rendered && enabled !== !!this.element.querySelector('[data-application-part="ninjaInfoCard"]') ) {
+      options.parts = undefined;
+    }
     // Open at the existing minimum size, even if a larger size was previously saved.
     if ( options.isFirstRender && !this.actor.limited ) {
       options.position = { width: 800, height: 700, ...options.position };
@@ -40,6 +66,65 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     // Ability inputs live in the header. Never submit a second set of inputs.
     delete parts.abilityScores;
     return parts;
+  }
+
+  /** @override */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+    if ( partId === "ninjaInfoCard" ) {
+      context.infoCard = prepareNinjaInfoCard(this.actor, { editable: this.isEditable });
+    }
+    return context;
+  }
+
+  /** @override */
+  async _onChangeForm(formConfig, event) {
+    const input = event.target;
+    const rank = input.dataset?.ninjaMission;
+    const field = input.dataset?.ninjaCardField;
+    if ( !rank && !field ) return super._onChangeForm(formConfig, event);
+    if ( !this.isEditable || !ninjaInfoCardEnabled(this.actor) ) return;
+    const prefix = `flags.n5eb.${NINJA_INFO_DATA}`;
+    if ( rank ) {
+      if ( !game.user.isGM || !NINJA_MISSION_RANKS.includes(rank) ) return;
+      const count = Number(input.value);
+      if ( !Number.isSafeInteger(count) || count < 0 ) {
+        input.value = ninjaInfoCardData(this.actor).missions?.[rank] ?? 0;
+        return;
+      }
+      return this.actor.update({ [`${prefix}.missions.${rank}`]: count });
+    }
+    if ( ["speciality", "notes"].includes(field) ) return this.actor.update({ [`${prefix}.${field}`]: input.value });
+  }
+
+  static async #chooseNinjaTeammate(event, target) {
+    if ( !game.user.isGM || !this.isEditable || !ninjaInfoCardEnabled(this.actor) ) return;
+    const slot = target.dataset.slot;
+    if ( !NINJA_TEAM_SLOTS.includes(slot) ) return;
+    const actors = game.actors.filter(actor => actor.type === "character")
+      .sort((a, b) => a.name.localeCompare(b.name, game.i18n.lang));
+    const current = ninjaInfoCardData(this.actor).team?.[slot]?.id ?? "";
+    const select = foundry.applications.fields.createSelectInput({
+      name: "actorId",
+      value: current,
+      options: [
+        { value: "", label: game.i18n.localize("N5EB.InfoCard.Unassigned") },
+        ...actors.map(actor => ({ value: actor.id, label: actor.name }))
+      ]
+    });
+    const result = await foundry.applications.api.DialogV2.input({
+      window: { title: game.i18n.localize("N5EB.InfoCard.ChooseTeammate"), icon: "fas fa-user" },
+      classes: ["dnd5e2", "standard-form"],
+      content: `<div class="form-group"><label>${game.i18n.localize("TYPES.Actor.character")}</label>
+        <div class="form-fields">${select.outerHTML}</div></div>`,
+      rejectClose: false,
+      renderOptions: this._detachOptions()
+    });
+    if ( !result || !game.user.isGM || !this.isEditable || !ninjaInfoCardEnabled(this.actor) ) return;
+    const chosen = result.actorId ? game.actors.get(result.actorId) : null;
+    if ( result.actorId && chosen?.type !== "character" ) return;
+    const member = chosen ? { id: chosen.id, name: chosen.name, img: chosen.img } : null;
+    return this.actor.update({ [`flags.n5eb.${NINJA_INFO_DATA}.team.${slot}`]: member });
   }
 
   /** @override */
@@ -140,14 +225,39 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
       this._specialTraitsConfig = null;
     }
     if ( this.actor.limited ) {
+      this._disconnectNinjaTeamUpdates();
       this._disconnectHeaderTabArtwork();
       return;
+    }
+    // Reparent newly enabled parts into the tab body and discard old markup when disabled.
+    const card = this.element.querySelector('[data-application-part="ninjaInfoCard"]');
+    if ( ninjaInfoCardEnabled(this.actor) ) {
+      const body = this.element.querySelector('[data-container-id="tabs"]');
+      if ( card && body && card.parentElement !== body ) body.append(card);
+      this._ninjaTeamUpdateHook ??= Hooks.on("updateActor", actor => {
+        if ( actor.id === this.actor.id ) return;
+        const team = ninjaInfoCardData(this.actor).team ?? {};
+        if ( Object.values(team).some(member => member?.id === actor.id) ) this.render({ parts: ["ninjaInfoCard"] });
+      });
+    } else {
+      this._disconnectNinjaTeamUpdates();
+      card?.remove();
+      if ( this.element.classList.contains("tab-ninjaInfoCard") ) {
+        this.element.classList.remove("tab-ninjaInfoCard");
+        this.element.classList.add("tab-details");
+      }
     }
     this.element.classList.remove("sidebar-collapsed");
     this._layoutHeaderTabs();
     this._layoutInventory();
     this._layoutItemSections();
     this._syncDeathOverlay();
+  }
+
+  _disconnectNinjaTeamUpdates() {
+    if ( this._ninjaTeamUpdateHook == null ) return;
+    Hooks.off("updateActor", this._ninjaTeamUpdateHook);
+    this._ninjaTeamUpdateHook = null;
   }
 
   /** The compact inventory omits the counter. Item attunement actions remain available. */
@@ -231,6 +341,7 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
 
   /** @override */
   async _onClose(options) {
+    this._disconnectNinjaTeamUpdates();
     await this._specialTraitsConfig?.close();
     this._specialTraitsConfig = null;
     this._disconnectHeaderTabArtwork();

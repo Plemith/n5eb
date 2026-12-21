@@ -3975,7 +3975,15 @@
 "N5EB": {
   "InfoCard": {
     "Label": "Info Card",
-    "Enable": "Enable Ninja Info Card"
+    "Enable": "Enable Ninja Info Card",
+    "Tab": "Ninja Info Card",
+    "Graph": "Ninja aptitude chart",
+    "Speciality": "Speciality",
+    "Notes": "Notes",
+    "Team": "Team",
+    "Missions": "Missions",
+    "ChooseTeammate": "Choose Teammate",
+    "Unassigned": "Unassigned"
   },
   "Bulk": "Bulk",
   "BulkAbbr": "Bulk",

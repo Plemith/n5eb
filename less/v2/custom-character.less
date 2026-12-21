@@ -904,3 +904,260 @@
   min-height: 0;
   overflow-y: auto;
 }
+
+/* Ninja Info Card tab */
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) {
+  nav.n5eb-header-tabs:has(> [data-tab="ninjaInfoCard"]) {
+    gap: 10px;
+    > .item { padding-inline: 5px; }
+    > [data-tab="ninjaInfoCard"] { flex-shrink: 0; }
+  }
+
+  .ninja-info-card {
+    padding: 10px;
+    color: var(--color-text-primary, #e2dfd5);
+
+    .ninja-info-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(220px, 1fr);
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .ninja-info-left {
+      display: grid;
+      grid-template-rows: auto auto;
+      align-content: start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ninja-info-upper, .ninja-info-lower {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ninja-info-upper { grid-template-columns: minmax(0, 1.5fr) minmax(108px, 1fr); }
+    .ninja-info-lower { grid-template-columns: minmax(0, 1fr) 112px; }
+
+    .card {
+      box-sizing: border-box;
+      min-width: 0;
+      margin: 0;
+      border: 1px solid rgb(191 162 123 / 44%);
+      background: var(--dnd5e-background-card, #25232b);
+    }
+
+    .ninja-info-chart {
+      display: grid;
+      place-items: center;
+      padding: 7px 3px;
+    }
+
+    .ninja-info-graph {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      overflow: visible;
+      polygon {
+        fill: rgb(191 162 123 / 8%);
+        stroke: #bfa27b;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+      }
+      text {
+        fill: #e6cfad;
+        font: 700 11px var(--dnd5e-font-roboto-condensed), sans-serif;
+      }
+    }
+
+    .ninja-info-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 8px;
+    }
+
+    .ninja-info-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      color: #e6cfad;
+      font: 700 12px var(--dnd5e-font-roboto-condensed), sans-serif;
+      > span:first-child { text-transform: uppercase; }
+      input, textarea, .ninja-info-field {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        padding: 5px;
+        border: 1px solid rgb(191 162 123 / 30%);
+        border-radius: 2px;
+        background: var(--dnd5e-background-alt-1, #1b1c20);
+        color: var(--color-text-primary, #e2dfd5);
+        font: 400 13px var(--dnd5e-font-roboto-condensed), sans-serif;
+      }
+      input { height: 27px; }
+      textarea, .ninja-info-field { white-space: pre-wrap; overflow-wrap: anywhere; }
+      &.note-field { flex: 1; }
+      &.note-field > textarea, &.note-field > .ninja-info-field {
+        flex: 1;
+        min-height: 85px;
+        resize: vertical;
+        overflow: auto;
+      }
+    }
+
+    fieldset { padding: 6px; }
+    legend {
+      color: #e6cfad;
+      font: 700 12px var(--dnd5e-font-roboto-condensed), sans-serif;
+      text-transform: uppercase;
+    }
+
+    .ninja-info-team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ninja-info-teammate {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--color-text-primary, #e2dfd5);
+      &:disabled { opacity: 1; cursor: default; }
+      &:enabled:hover .ninja-info-team-image { border-color: #f4cf91; }
+    }
+
+    .ninja-info-team-image {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #9f8965;
+      background: #14151a;
+    }
+
+    .ninja-info-team-image img, .ninja-info-team-image video,
+    .ninja-info-portrait img, .ninja-info-portrait video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border: 0;
+      object-fit: contain;
+    }
+
+    .ninja-info-unknown {
+      color: #ac9578;
+      font: 700 32px var(--dnd5e-font-roboto-condensed), sans-serif;
+    }
+
+    .ninja-info-team-name {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+      font: 700 12px var(--dnd5e-font-roboto-condensed), sans-serif;
+    }
+
+    .ninja-info-missions {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ninja-info-mission-row {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      align-items: center;
+      gap: 5px;
+      font: 700 13px var(--dnd5e-font-roboto-condensed), sans-serif;
+      > span:first-child { color: #e6cfad; text-align: center; }
+      input, .ninja-info-mission-count {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        height: 27px;
+        padding: 2px 4px;
+        border: 1px solid rgb(191 162 123 / 35%);
+        border-radius: 2px;
+        background: #18191e;
+        text-align: center;
+      }
+      .ninja-info-mission-count { display: grid; place-items: center; }
+    }
+
+    .ninja-info-identity {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px;
+    }
+
+    .ninja-info-portrait {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      border: 1px solid #a58b66;
+      background: #15161b;
+      overflow: hidden;
+    }
+
+    .ninja-info-village {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 7px;
+      border: 1px solid #bfa27b;
+      border-radius: 50%;
+      background: #572c35;
+      color: #e6cfad;
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border: 0;
+        filter: invert(85%) sepia(30%) saturate(540%) hue-rotate(350deg) brightness(95%) contrast(92%);
+      }
+      &.text-only {
+        width: auto;
+        max-width: 130px;
+        height: auto;
+        min-height: 28px;
+        border-radius: 3px;
+        font-size: 11px;
+      }
+    }
+
+    .ninja-info-name {
+      color: #fff7e8;
+      font: 700 24px/1.15 var(--dnd5e-font-roboto-condensed), sans-serif;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+  }
+}
