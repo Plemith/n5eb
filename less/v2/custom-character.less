@@ -685,7 +685,16 @@
         }
       }
 
+      &:has(> .village-selected) {
+        top: -.5px;
+        width: 30px;
+      }
+
       .village-button.village-selected {
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 0;
         background: transparent;
 
         &:is(button):enabled:is(:hover, :focus-visible) { background: transparent; }
