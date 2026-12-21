@@ -20163,25 +20163,40 @@ document-embed.spells ul li {
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector {
   position: absolute;
-  top: 8px;
-  right: calc(100% + 8px);
+  top: 11px;
+  right: calc(100% + 11px);
   z-index: 8;
-  width: 32px;
+  width: 26px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button,
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-icon-box {
   display: grid;
   place-items: center;
-  flex: 0 0 32px;
   box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 3px;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px;
   margin: 0;
   border: 1px solid var(--trim);
   border-radius: 3px;
   background: #202126;
   color: #e6cfad;
+  box-shadow: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button {
+  width: 26px;
+  height: 26px;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button:is(button):enabled:is(:hover, :focus-visible) {
+  background: #373039;
+  color: #fff7e8;
+  border-color: #ffda94;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-icon-box {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 5px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-symbol {
   display: block;
@@ -20211,7 +20226,7 @@ document-embed.spells ul li {
   width: 10px;
   height: 10px;
   top: -6px;
-  left: 10px;
+  left: 7px;
   transform: rotate(45deg);
   border-top: 1px solid var(--trim);
   border-left: 1px solid var(--trim);

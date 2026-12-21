@@ -122,7 +122,7 @@
             <div class="village-selector">
                 {{#if selectedVillage}}
                 {{#if canSelectVillage}}
-                <button type="button" class="village-button gold-button always-interactive" data-selected-village
+                <button type="button" class="village-button always-interactive" data-selected-village
                         data-tooltip="{{ selectedVillage.name }}" aria-label="{{ selectedVillage.name }}">
                     <img class="village-symbol" src="{{ selectedVillage.icon }}" alt="">
                 </button>
@@ -132,7 +132,7 @@
                 </span>
                 {{/if}}
                 {{else}}
-                <button type="button" class="village-button gold-button always-interactive" data-action="toggleVillageMenu"
+                <button type="button" class="village-button always-interactive" data-action="toggleVillageMenu"
                         aria-expanded="false" aria-label="{{ localize 'N5EB.VillageSelector.Choose' }}">
                     <i class="fas fa-plus" inert></i>
                 </button>
