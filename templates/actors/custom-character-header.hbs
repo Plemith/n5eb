@@ -119,37 +119,6 @@
     <div class="summary">
         <div class="identity">
             <div class="identity-text">
-                {{#if (or selectedVillage canSelectVillage)}}
-                <div class="village-selector">
-                    {{#if selectedVillage}}
-                    {{#if canSelectVillage}}
-                    <button type="button" class="village-button village-selected always-interactive" data-selected-village
-                            data-tooltip="{{ selectedVillage.name }}" aria-label="{{ selectedVillage.name }}">
-                        <img class="village-symbol" src="{{ selectedVillage.icon }}" alt="">
-                    </button>
-                    {{else}}
-                    <span class="village-button village-selected" data-tooltip="{{ selectedVillage.name }}" aria-label="{{ selectedVillage.name }}">
-                        <img class="village-symbol" src="{{ selectedVillage.icon }}" alt="">
-                    </span>
-                    {{/if}}
-                    {{else}}
-                    <button type="button" class="village-button always-interactive" data-action="toggleVillageMenu"
-                            aria-expanded="false" aria-label="{{ localize 'N5EB.VillageSelector.Choose' }}">
-                        <i class="fas fa-plus" inert></i>
-                    </button>
-                    <div class="village-menu" hidden>
-                        <div class="village-options">
-                            {{#each villageChoices}}
-                            <button type="button" class="village-option always-interactive" data-action="selectVillage" data-village="{{ id }}">
-                                <span class="village-icon-box"><img class="village-symbol" src="{{ icon }}" alt=""></span>
-                                <span>{{ name }}</span>
-                            </button>
-                            {{/each}}
-                        </div>
-                    </div>
-                    {{/if}}
-                </div>
-                {{/if}}
                 {{!-- Name --}}
                 {{#if editable}}
                 <input type="text" name="name" class="document-name uninput" value="{{ actor._source.name }}">

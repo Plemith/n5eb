@@ -20137,7 +20137,6 @@ document-embed.spells ul li {
   gap: 9px;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity .identity-text {
-  position: relative;
   min-width: 0;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .identity .document-name,
@@ -20161,123 +20160,6 @@ document-embed.spells ul li {
   color: #ebcfad;
   font-size: 12px;
   line-height: 16px;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector {
-  position: absolute;
-  top: 1.5px;
-  right: calc(100% + 7px);
-  z-index: 8;
-  width: 26px;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button,
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-icon-box {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 0;
-  padding: 4px;
-  margin: 0;
-  border: 1px solid var(--trim);
-  border-radius: 3px;
-  background: #202126;
-  color: #e6cfad;
-  box-shadow: none;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button {
-  width: 26px;
-  height: 26px;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button:is(button):enabled:is(:hover, :focus-visible) {
-  background: #373039;
-  color: #fff7e8;
-  border-color: #ffda94;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector:has(> .village-selected) {
-  top: -0.5px;
-  width: 30px;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button.village-selected {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button.village-selected:is(button):enabled:is(:hover, :focus-visible) {
-  background: transparent;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-button.village-selected .village-symbol {
-  filter: none;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-icon-box {
-  flex: 0 0 32px;
-  width: 32px;
-  height: 32px;
-  padding: 5px;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-symbol {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border: 0;
-  filter: invert(85%) sepia(30%) saturate(540%) hue-rotate(350deg) brightness(95%) contrast(92%);
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  width: 184px;
-  padding: 3px;
-  border: 1px solid var(--trim);
-  border-radius: 3px;
-  background: #24262d;
-  box-shadow: 0 3px 10px #0009;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-menu[hidden] {
-  display: none;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-menu::before {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  top: -6px;
-  left: 7px;
-  transform: rotate(45deg);
-  border-top: 1px solid var(--trim);
-  border-left: 1px solid var(--trim);
-  background: #24262d;
-  pointer-events: none;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-options {
-  max-height: 152px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-option {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  height: 38px;
-  gap: 7px;
-  padding: 3px 4px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: #e6cfad;
-  font: 700 13px/1 var(--dnd5e-font-roboto-condensed), sans-serif;
-  text-align: left;
-  text-transform: none;
-  white-space: nowrap;
-}
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-option:hover,
-.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .village-selector .village-option:focus-visible {
-  background: #bfa27b26;
-  color: #fff7e8;
 }
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .sheet-header.shinobi-header .level-cell {
   display: grid;
