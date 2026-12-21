@@ -72525,6 +72525,10 @@ class LatentBloodlineManager extends Application5e {
   }
 }
 
+const VILLAGES = ["Konohagakure", "Sunagakure", "Kirigakure", "Iwagakure", "Kumogakure"].map(name => ({
+  id: name.toLowerCase(), name, icon: `systems/n5eb/ui/villages/${name.toLowerCase()}.svg`
+}));
+
 /** Default compact character layout. All rolls and resource edits use the existing sheet actions. */
 class N5eCustomCharacterSheet extends CharacterActorSheet {
   static SEPARATE_SUBCLASS_FEATURES = true;
@@ -72534,7 +72538,9 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     classes: ["n5eb-custom-character"],
     actions: {
       findLatentBloodline: N5eCustomCharacterSheet.#findLatentBloodline,
-      manageLatentBloodline: N5eCustomCharacterSheet.#manageLatentBloodline
+      manageLatentBloodline: N5eCustomCharacterSheet.#manageLatentBloodline,
+      toggleVillageMenu: N5eCustomCharacterSheet.#toggleVillageMenu,
+      selectVillage: N5eCustomCharacterSheet.#selectVillage
     }
   };
 
@@ -72630,6 +72636,64 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     return super._onDropItem(event, item);
   }
 
+  /** Village affiliation is a persistent actor preference. */
+  get _village() {
+    return VILLAGES.find(village => village.id === this.actor.getFlag("n5eb", "village"));
+  }
+
+  /** @override */
+  _attachFrameListeners() {
+    super._attachFrameListeners();
+    new ContextMenu5e(this.element, ".village-selector [data-selected-village]", [{
+      name: "N5EB.VillageSelector.Remove",
+      icon: '<i class="fas fa-trash"></i>',
+      condition: () => this.actor.isOwner && !this.actor.limited && !!this._village,
+      callback: async () => {
+        if ( !this.actor.isOwner || this.actor.limited || !this._village ) return;
+        await this.actor.unsetFlag("n5eb", "village");
+        this.render();
+      }
+    }], { jQuery: false });
+    this.element.addEventListener("click", event => {
+      if ( !event.target.closest(".village-selector") ) this._setVillageMenu(false);
+    });
+    this.element.addEventListener("focusout", event => {
+      const selector = event.target.closest(".village-selector");
+      if ( selector && !selector.contains(event.relatedTarget) ) this._setVillageMenu(false);
+    });
+    this.element.addEventListener("keydown", event => {
+      if ( event.key !== "Escape" || !event.target.closest(".village-selector") ) return;
+      const menu = this.element.querySelector(".village-menu");
+      if ( !menu || menu.hidden ) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this._setVillageMenu(false);
+      this.element.querySelector('[data-action="toggleVillageMenu"]')?.focus();
+    });
+  }
+
+  _setVillageMenu(open) {
+    const menu = this.element.querySelector(".village-menu");
+    if ( !menu ) return;
+    menu.hidden = !open;
+    this.element.querySelector('[data-action="toggleVillageMenu"]')?.setAttribute("aria-expanded", String(open));
+  }
+
+  static #toggleVillageMenu(event, target) {
+    if ( !this.actor.isOwner || this.actor.limited || this._village ) return;
+    const menu = target.closest(".village-selector")?.querySelector(".village-menu");
+    if ( menu ) this._setVillageMenu(menu.hidden);
+  }
+
+  static async #selectVillage(event, target) {
+    if ( !this.actor.isOwner || this.actor.limited || this._village ) return;
+    const village = VILLAGES.find(village => village.id === target.dataset.village);
+    if ( !village ) return;
+    this._setVillageMenu(false);
+    await this.actor.setFlag("n5eb", "village", village.id);
+    this.render();
+  }
+
   /** @override */
   async _prepareHeaderContext(context, options) {
     context = await super._prepareHeaderContext(context, options);
@@ -72640,6 +72704,9 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     context.death.success.reverse();
     context.compactAbilities = this._prepareAbilities(context);
     context.exhaustionOpen = this.expandedSections.get("portrait:exhaustion") === true;
+    context.selectedVillage = this._village;
+    context.canSelectVillage = this.actor.isOwner;
+    context.villageChoices = VILLAGES;
     return context;
   }
 
