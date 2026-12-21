@@ -84974,13 +84974,19 @@ class SidebarItemSheet extends ItemSheet5e {
  * Compact Jutsu sheet with a persistent, item-specific casting and properties summary.
  */
 class JutsuItemSheet extends SidebarItemSheet {
+  static PARTS = {
+    ...SidebarItemSheet.PARTS,
+    header: { template: "systems/n5eb/templates/items/jutsu/header.hbs" },
+    sidebar: { template: "systems/n5eb/templates/items/jutsu/sidebar.hbs", scrollable: [""] }
+  };
+
   /** @override */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
-    context.subtitles = [
-      { label: context.labels.rank },
-      { label: context.labels.jutsuType }
-    ];
+    const { system } = this.item;
+    context.headerSubtitle = [context.labels.rank, context.labels.jutsuType].filter(Boolean).join(", ");
+    context.linkedItemName = system.linkedActivity?.item?.name;
+    context.sourceItemName = this.item.actor?.identifiedItems?.get(system.sourceItem)?.first()?.name;
     return context;
   }
 
@@ -84999,16 +85005,7 @@ class JutsuItemSheet extends SidebarItemSheet {
     const chakraCost = cost || game.i18n.format("N5EB.JUTSU.ChakraCostLabel", {
       cost: formatNumber(labels.chakraCost ?? 0)
     });
-    sidebar.rows = [
-      { label: "DND5E.SpellCastTime", value: labels.ritualActivation || labels.activation },
-      { label: "DND5E.Range", value: labels.range },
-      { label: "DND5E.Target", value: labels.target },
-      { label: "DND5E.Components", value: labels.jutsuComponents?.full || "—" },
-      { label: "DND5E.Duration", value: labels.concentrationDuration || labels.duration },
-      { label: "N5EB.JUTSU.ChakraCost", value: chakraCost },
-      { label: "DND5E.Trigger", value: system.activation?.condition },
-      { label: "DND5E.Materials", value: labels.materials }
-    ].filter(row => row.value);
+    sidebar.chakraCost = chakraCost;
 
     const combat = [];
     for ( const activity of system.activities ?? [] ) {
