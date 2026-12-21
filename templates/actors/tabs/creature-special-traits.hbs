@@ -1,4 +1,4 @@
-<section class="tab {{ tab.cssClass }}" data-tab="{{ tab.id }}" data-group="{{ tab.group }}">
+<section {{#if tab}}class="tab {{ tab.cssClass }}" data-tab="{{ tab.id }}" data-group="{{ tab.group }}"{{else}}class="special-traits-content flexcol"{{/if}}>
     <fieldset class="card">
         <legend>{{ localize "TYPES.Item.class" }}</legend>
         <div class="form-group">

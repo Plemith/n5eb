@@ -20543,4 +20543,9 @@ document-embed.spells ul li {
 .dnd5e2.latent-bloodline-manager .bloodline-features .pill-lg .bloodline-cost {
   color: var(--dnd5e-color-gold);
 }
+/* Special Traits uses the native config window and the original form fields. */
+.dnd5e2.special-traits.config-sheet .special-traits-content {
+  min-height: 0;
+  overflow-y: auto;
+}
 /*# sourceMappingURL=dnd5e.css.map */

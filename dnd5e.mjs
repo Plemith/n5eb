@@ -63965,6 +63965,104 @@ class SkillsConfig extends TraitsConfig {
   }
 }
 
+const { BooleanField: BooleanField$f, NumberField: NumberField$l, SchemaField: SchemaField$n, StringField: StringField$s } = foundry.data.fields;
+
+/** Prepare the original Special Traits fields for either an actor tab or the config window. */
+function prepareSpecialTraitsContext(actor, context, { disabled = false } = {}) {
+  const sections = [];
+  const source = context.editable ? actor._source : actor;
+  const flags = context.flags = {
+    classes: Object.values(actor.classes)
+      .map(cls => ({ value: cls.id, label: cls.name }))
+      .sort((lhs, rhs) => lhs.label.localeCompare(rhs.label, game.i18n.lang)),
+    data: source.flags?.n5eb ?? {},
+    disabled
+  };
+
+  // Character Flags
+  for ( const [key, config] of Object.entries(CONFIG.DND5E.characterFlags) ) {
+    const flag = { ...config, name: `flags.n5eb.${key}`, value: foundry.utils.getProperty(flags.data, key) };
+    const fieldOptions = { label: config.name, hint: config.hint };
+    if ( config.type === Boolean ) {
+      flag.field = new BooleanField$f(fieldOptions);
+      flag.input = createCheckboxInput;
+    }
+    else if ( config.type === Number ) flag.field = new NumberField$l(fieldOptions);
+    else flag.field = new StringField$s(fieldOptions);
+
+    if ( !config.deprecated || flag.value ) {
+      sections[config.section] ??= [];
+      sections[config.section].push(flag);
+    }
+  }
+
+  // Global Bonuses
+  const globals = [];
+  const addBonus = field => {
+    if ( field instanceof SchemaField$n ) Object.values(field.fields).forEach(f => addBonus(f));
+    else globals.push({ field, name: field.fieldPath, value: foundry.utils.getProperty(source, field.fieldPath) });
+  };
+  addBonus(actor.system.schema.fields.bonuses);
+  if ( globals.length ) sections[game.i18n.localize("DND5E.BONUSES.FIELDS.bonuses.label")] = globals;
+
+  flags.sections = Object.entries(sections).map(([label, fields]) => ({ label, fields }));
+
+  return context;
+}
+
+/** Preserve the actor sheet's existing handling of cleared flags and synthetic actor overrides. */
+function cleanActorFlagUpdates(actor, submitData) {
+  // Remove any flags that are false-ish
+  for ( const [key, value] of Object.entries(submitData.flags?.n5eb ?? {}) ) {
+    if ( value ) continue;
+
+    // Keep the flag for synthetic actor overrides
+    if ( actor.isToken && actor.parent.baseActor.getFlag("n5eb", key) ) continue;
+
+    delete submitData.flags.n5eb[key];
+    if ( foundry.utils.hasProperty(actor._source, `flags.n5eb.${key}`) ) {
+      submitData.flags.n5eb[`-=${key}`] = null;
+    }
+  }
+}
+
+/** Configure an actor's original class, special traits and global bonuses in a separate window. */
+class SpecialTraitsConfig extends BaseConfigSheet {
+  static DEFAULT_OPTIONS = {
+    classes: ["special-traits"],
+    position: { width: 520, height: 650 },
+    window: { resizable: true }
+  };
+
+  static PARTS = {
+    config: {
+      template: "systems/n5eb/templates/actors/tabs/creature-special-traits.hbs",
+      scrollable: [""]
+    }
+  };
+
+  /** @override */
+  get title() {
+    return game.i18n.localize("DND5E.SpecialTraits");
+  }
+
+  /** @override */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    context.editable = this.isEditable;
+    context.system = this.document.system;
+    context.tab = null;
+    return prepareSpecialTraitsContext(this.document, context, { disabled: !this.isEditable });
+  }
+
+  /** @override */
+  _processFormData(event, form, formData) {
+    const submitData = super._processFormData(event, form, formData);
+    cleanActorFlagUpdates(this.document, submitData);
+    return submitData;
+  }
+}
+
 /**
  * Configuration application for overriding actor spell slots.
  */
@@ -66844,7 +66942,6 @@ class JutsuLookup extends Application5e {
   }
 }
 
-const { BooleanField: BooleanField$f, NumberField: NumberField$l, SchemaField: SchemaField$n, StringField: StringField$s } = foundry.data.fields;
 const SKILL_ABILITY_SORT_ORDER = ["str", "dex", "con", "wis", "int", "cha"];
 const SKILL_ABILITY_SORT_INDEX = Object.fromEntries(SKILL_ABILITY_SORT_ORDER.map((key, index) => [key, index]));
 
@@ -67273,45 +67370,7 @@ class BaseActorSheet extends PrimarySheetMixin(
    * @protected
    */
   async _prepareSpecialTraitsContext(context, options) {
-    const sections = [];
-    const source = context.editable ? this.document._source : this.document;
-    const flags = context.flags = {
-      classes: Object.values(this.document.classes)
-        .map(cls => ({ value: cls.id, label: cls.name }))
-        .sort((lhs, rhs) => lhs.label.localeCompare(rhs.label, game.i18n.lang)),
-      data: source.flags?.n5eb ?? {},
-      disabled: this._mode === this.constructor.MODES.PLAY
-    };
-
-    // Character Flags
-    for ( const [key, config] of Object.entries(CONFIG.DND5E.characterFlags) ) {
-      const flag = { ...config, name: `flags.n5eb.${key}`, value: foundry.utils.getProperty(flags.data, key) };
-      const fieldOptions = { label: config.name, hint: config.hint };
-      if ( config.type === Boolean ) {
-        flag.field = new BooleanField$f(fieldOptions);
-        flag.input = createCheckboxInput;
-      }
-      else if ( config.type === Number ) flag.field = new NumberField$l(fieldOptions);
-      else flag.field = new StringField$s(fieldOptions);
-
-      if ( !config.deprecated || flag.value ) {
-        sections[config.section] ??= [];
-        sections[config.section].push(flag);
-      }
-    }
-
-    // Global Bonuses
-    const globals = [];
-    const addBonus = field => {
-      if ( field instanceof SchemaField$n ) Object.values(field.fields).forEach(f => addBonus(f));
-      else globals.push({ field, name: field.fieldPath, value: foundry.utils.getProperty(source, field.fieldPath) });
-    };
-    addBonus(this.document.system.schema.fields.bonuses);
-    if ( globals.length ) sections[game.i18n.localize("DND5E.BONUSES.FIELDS.bonuses.label")] = globals;
-
-    flags.sections = Object.entries(sections).map(([label, fields]) => ({ label, fields }));
-
-    return context;
+    return prepareSpecialTraitsContext(this.document, context, { disabled: this._mode === this.constructor.MODES.PLAY });
   }
 
   /* -------------------------------------------- */
@@ -68790,18 +68849,7 @@ class BaseActorSheet extends PrimarySheetMixin(
     delete submitData.system?.attributes?.inspiration;
     delete submitData["system.attributes.inspiration"];
 
-    // Remove any flags that are false-ish
-    for ( const [key, value] of Object.entries(submitData.flags?.n5eb ?? {}) ) {
-      if ( value ) continue;
-
-      // Keep the flag for synthetic actor overrides
-      if ( this.actor.isToken && this.actor.parent.baseActor.getFlag("n5eb", key) ) continue;
-
-      delete submitData.flags.n5eb[key];
-      if ( foundry.utils.hasProperty(this.document._source, `flags.n5eb.${key}`) ) {
-        submitData.flags.n5eb[`-=${key}`] = null;
-      }
-    }
+    cleanActorFlagUpdates(this.actor, submitData);
 
     // Correctly process data-edit video elements.
     form.querySelectorAll("video[data-edit]").forEach(v => {
@@ -72533,6 +72581,7 @@ const VILLAGES = ["Konohagakure", "Sunagakure", "Kirigakure", "Iwagakure", "Kumo
 class N5eCustomCharacterSheet extends CharacterActorSheet {
   static SEPARATE_SUBCLASS_FEATURES = true;
   static GROUP_N5E_FEATURE_TYPES = true;
+  static TABS = CharacterActorSheet.TABS.filter(tab => tab.tab !== "specialTraits");
 
   static DEFAULT_OPTIONS = {
     classes: ["n5eb-custom-character"],
@@ -72540,12 +72589,15 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
       findLatentBloodline: N5eCustomCharacterSheet.#findLatentBloodline,
       manageLatentBloodline: N5eCustomCharacterSheet.#manageLatentBloodline,
       toggleVillageMenu: N5eCustomCharacterSheet.#toggleVillageMenu,
-      selectVillage: N5eCustomCharacterSheet.#selectVillage
+      selectVillage: N5eCustomCharacterSheet.#selectVillage,
+      openSpecialTraits: N5eCustomCharacterSheet.#openSpecialTraits
     }
   };
 
   /** @override */
   _configureRenderOptions(options) {
+    if ( options.tab === "specialTraits" ) options.tab = "details";
+    if ( this.tabGroups.primary === "specialTraits" ) this.tabGroups.primary = "details";
     // Open at the existing minimum size, even if a larger size was previously saved.
     if ( options.isFirstRender && !this.actor.limited ) {
       options.position = { width: 800, height: 700, ...options.position };
@@ -72560,6 +72612,7 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
     if ( parts.header ) parts.header = { ...parts.header, template: "systems/n5eb/templates/actors/custom-character-header.hbs" };
     if ( parts.tabs ) parts.tabs = { ...parts.tabs, classes: [], template: "systems/n5eb/templates/shared/custom-header-tabs.hbs" };
     delete parts.sidebar;
+    delete parts.specialTraits;
     // Ability inputs live in the header. Never submit a second set of inputs.
     delete parts.abilityScores;
     return parts;
@@ -72634,6 +72687,12 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
       return this.#addLatentBloodline(event, item);
     }
     return super._onDropItem(event, item);
+  }
+
+  static #openSpecialTraits(event) {
+    if ( !this.isEditable || !this.isEditMode || this.actor.limited ) return;
+    this._specialTraitsConfig ??= new SpecialTraitsConfig({ document: this.actor });
+    return this._renderChild(this._specialTraitsConfig);
   }
 
   /** Village affiliation is a persistent actor preference. */
@@ -72713,6 +72772,10 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
   /** @override */
   async _onRender(context, options) {
     await super._onRender(context, options);
+    if ( !this.isEditMode || !this.isEditable || this.actor.limited ) {
+      await this._specialTraitsConfig?.close();
+      this._specialTraitsConfig = null;
+    }
     if ( this.actor.limited ) {
       this._disconnectHeaderTabArtwork();
       return;
@@ -72805,6 +72868,8 @@ class N5eCustomCharacterSheet extends CharacterActorSheet {
 
   /** @override */
   async _onClose(options) {
+    await this._specialTraitsConfig?.close();
+    this._specialTraitsConfig = null;
     this._disconnectHeaderTabArtwork();
     await super._onClose(options);
   }

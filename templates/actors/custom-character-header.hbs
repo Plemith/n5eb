@@ -162,14 +162,22 @@
             </div>
             <div class="character-header-actions">
                 {{!-- Resting & Special Traits --}}
-                {{#if showRests}}
+                {{#if (or editable showRests)}}
                 <div class="sheet-header-buttons">
+                    {{#if editable}}
+                    <button type="button" class="gold-button" data-action="openSpecialTraits"
+                            data-tooltip aria-label="{{ localize 'DND5E.SpecialTraits' }}">
+                        <i class="fas fa-star" inert></i>
+                    </button>
+                    {{/if}}
+                    {{#if showRests}}
                     {{#each CONFIG.restTypes}}
                     <button type="button" class="{{ @key }}-rest gold-button" data-action="rest" data-type="{{ @key }}"
                             data-tooltip aria-label="{{ localize label }}">
                         <i class="{{ icon }}" inert></i>
                     </button>
                     {{/each}}
+                    {{/if}}
                 </div>
                 {{/if}}
             </div>
