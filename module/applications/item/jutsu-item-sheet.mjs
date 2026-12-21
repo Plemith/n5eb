@@ -7,7 +7,7 @@ import { formatNumber } from "../../utils.mjs";
 export default class JutsuItemSheet extends SidebarItemSheet {
   static DEFAULT_OPTIONS = {
     classes: ["quadrone-jutsu"],
-    position: { width: 800, height: 740 }
+    position: { width: 580, height: 600 }
   };
 
   static PARTS = {
