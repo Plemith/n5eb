@@ -1059,7 +1059,7 @@
       --team-row-height: var(--team-grid-height);
       --team-name-height: 16px;
       --team-image-height: calc(var(--team-row-height) - var(--team-name-height) - 4px);
-      --team-card-width: min(calc((100% - 2 * var(--team-gap)) / 3), calc(var(--team-image-height) * .75));
+      --team-card-width: ~"min(calc((100% - 2 * var(--team-gap)) / 3), calc(var(--team-image-height) * .75))";
       display: grid;
       grid-template-columns: repeat(6, minmax(0, calc((var(--team-card-width) - var(--team-gap)) / 2)));
       grid-auto-rows: var(--team-row-height);
