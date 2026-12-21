@@ -36,11 +36,20 @@
             </div>
             <div class="ninja-info-lower">
                 <fieldset class="card ninja-info-team">
-                    <legend>{{ localize 'N5EB.InfoCard.Team' }}</legend>
+                    <legend class="ninja-info-team-legend">
+                        {{ localize 'N5EB.InfoCard.Team' }}
+                        {{#if infoCard.canAddTeamSlot}}
+                        <button type="button" class="ninja-info-add-team always-interactive" data-action="addNinjaTeamSlot"
+                                data-tooltip aria-label="{{ localize 'N5EB.InfoCard.AddTeamSlot' }}">
+                            <i class="fas fa-plus" inert></i>
+                        </button>
+                        {{/if}}
+                    </legend>
                     <div class="ninja-info-team-grid">
                         {{#each infoCard.team}}
                         <button type="button" class="ninja-info-teammate {{#if @root.infoCard.canManage}}always-interactive{{/if}}"
                                 {{#if @root.infoCard.canManage}}data-action="chooseNinjaTeammate" data-slot="{{ slot }}"{{else}}disabled{{/if}}
+                                {{#if removable}}data-removable-slot{{/if}}
                                 aria-label="{{#if portrait}}{{ portrait.name }}{{else}}{{ localize 'N5EB.InfoCard.ChooseTeammate' }}{{/if}}"
                                 {{#if portrait}}data-tooltip="{{ portrait.name }}"{{/if}}>
                             <span class="ninja-info-team-image">
