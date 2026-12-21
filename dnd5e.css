@@ -19683,7 +19683,7 @@ document-embed.spells ul li {
   padding: 32px 14px 10px;
   border-radius: 0;
   border-bottom: 2px solid var(--trim);
-  background: linear-gradient(180deg, rgba(16, 13, 19, 0.66), rgba(16, 13, 19, 0.78)), #17151b url("ui/n5eb-moon-cloud-header.png") center / cover no-repeat;
+  background: linear-gradient(180deg, rgba(16, 13, 19, 0.42), rgba(16, 13, 19, 0.6)), #17151b url("ui/n5eb-amber-moon-header.webp") center / cover no-repeat;
   color: #fff7e8;
   font-family: var(--dnd5e-font-roboto-condensed), sans-serif;
   font-variant-numeric: tabular-nums;
