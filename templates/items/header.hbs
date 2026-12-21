@@ -24,7 +24,7 @@
         <ul class="subtitles unlist">
             {{~#each subtitles}}
             {{#unless (and requiresIdentification @root.concealDetails)}}
-            {{#if @root.editable}}
+            {{#if (and @root.editable (or field (not @root.sidebarLayout)))}}
             {{#if field}}
             <li {{#if classes}}class="{{ classes }}"{{/if}}>
                 {{ formInput field value=value choices=choices blank=blank placeholder=(localize placeholder)

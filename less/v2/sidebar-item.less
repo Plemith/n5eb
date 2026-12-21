@@ -2,13 +2,18 @@
 .dnd5e2.sheet.item.sidebar-item-layout {
   min-width: 540px;
 
+  &:not(.minimized)::before { display: none; }
+
   &:not(.minimized) .window-content {
     display: grid;
     grid-template-columns: minmax(145px, 25%) minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr);
-    column-gap: 14px;
+    column-gap: 20px;
     row-gap: 8px;
-    padding: calc(var(--header-height, 30px) + 8px) 12px 8px;
+    margin-top: 0;
+    padding: 0 16px 0 0;
+    background: #191a1e;
+    color: #e5e1da;
     overflow: hidden;
   }
 
@@ -17,7 +22,8 @@
     grid-row: 1 / 4;
     min-width: 0;
     min-height: 0;
-    padding: 0 10px 6px 0;
+    padding: 10px 12px 12px;
+    background: linear-gradient(165deg, #2d2e34, #202125 55%, #191a1e);
     overflow: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--dnd5e-color-scrollbar) transparent;
@@ -38,7 +44,7 @@
       }
     }
 
-    .sidebar-block {
+    .item-summary-group {
       margin: 0 0 16px;
       font-family: var(--dnd5e-font-roboto-condensed);
 
@@ -46,7 +52,7 @@
         font-family: var(--dnd5e-font-roboto-slab);
         font-size: var(--font-size-14);
         font-weight: bold;
-        color: var(--color-text-primary);
+        color: #e6e3df;
         margin: 0 0 6px;
         padding: 0 0 4px;
         border-bottom: 1px solid var(--dnd5e-color-gold);
@@ -60,8 +66,8 @@
       font-size: var(--font-size-13);
       overflow-wrap: anywhere;
 
-      strong { color: var(--color-text-primary); }
-      span { color: var(--color-text-secondary); }
+      strong { color: #e6e3df; }
+      span { color: #c8c5c0; }
     }
 
     .sidebar-values {
@@ -72,7 +78,8 @@
       text-align: center;
 
       li {
-        background: var(--dnd5e-background-5);
+        background: #25272e;
+        color: #e5e1da;
         border: var(--dnd5e-border-gold);
         border-radius: 3px;
         padding: 5px 6px;
@@ -89,6 +96,8 @@
     min-height: 0;
     min-width: 0;
 
+    padding-block: 12px 4px;
+
     > .middle {
       align-items: start;
       justify-content: center;
@@ -104,7 +113,10 @@
       overflow-wrap: anywhere;
     }
 
+    div.document-name { background: transparent; }
+
     .identity-info .subtitles {
+      color: #c7baa0;
       justify-content: start;
       height: auto;
       min-height: 0;
@@ -135,5 +147,24 @@
     &.editing { margin: 0; }
   }
 
-  .item-descriptions .description > .header > span { text-align: start; }
+  .item-descriptions {
+    gap: 22px;
+
+    .card.description {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0;
+
+      > .header {
+        gap: 6px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--dnd5e-color-gold);
+        > span { text-align: start; }
+      }
+
+      .editor { padding: 0; line-height: 1.5; }
+    }
+  }
 }
