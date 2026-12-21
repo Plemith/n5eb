@@ -10167,13 +10167,19 @@ body.detached .activity.sheet {
 .dnd5e2.sheet.item.sidebar-item-layout {
   min-width: 540px;
 }
+.dnd5e2.sheet.item.sidebar-item-layout:not(.minimized)::before {
+  display: none;
+}
 .dnd5e2.sheet.item.sidebar-item-layout:not(.minimized) .window-content {
   display: grid;
   grid-template-columns: minmax(145px, 25%) minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr);
-  column-gap: 14px;
+  column-gap: 20px;
   row-gap: 8px;
-  padding: calc(var(--header-height, 30px) + 8px) 12px 8px;
+  margin-top: 0;
+  padding: 0 16px 0 0;
+  background: #191a1e;
+  color: #e5e1da;
   overflow: hidden;
 }
 .dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar {
@@ -10181,7 +10187,8 @@ body.detached .activity.sheet {
   grid-row: 1 / 4;
   min-width: 0;
   min-height: 0;
-  padding: 0 10px 6px 0;
+  padding: 10px 12px 12px;
+  background: linear-gradient(165deg, #2d2e34, #202125 55%, #191a1e);
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--dnd5e-color-scrollbar) transparent;
@@ -10200,15 +10207,15 @@ body.detached .activity.sheet {
   aspect-ratio: 1;
   border-radius: 5px;
 }
-.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-block {
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .item-summary-group {
   margin: 0 0 16px;
   font-family: var(--dnd5e-font-roboto-condensed);
 }
-.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-block h3 {
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .item-summary-group h3 {
   font-family: var(--dnd5e-font-roboto-slab);
   font-size: var(--font-size-14);
   font-weight: bold;
-  color: var(--color-text-primary);
+  color: #e6e3df;
   margin: 0 0 6px;
   padding: 0 0 4px;
   border-bottom: 1px solid var(--dnd5e-color-gold);
@@ -10221,10 +10228,10 @@ body.detached .activity.sheet {
   overflow-wrap: anywhere;
 }
 .dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-summary strong {
-  color: var(--color-text-primary);
+  color: #e6e3df;
 }
 .dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-summary span {
-  color: var(--color-text-secondary);
+  color: #c8c5c0;
 }
 .dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-values {
   display: flex;
@@ -10234,7 +10241,8 @@ body.detached .activity.sheet {
   text-align: center;
 }
 .dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-values li {
-  background: var(--dnd5e-background-5);
+  background: #25272e;
+  color: #e5e1da;
   border: var(--dnd5e-border-gold);
   border-radius: 3px;
   padding: 5px 6px;
@@ -10247,6 +10255,7 @@ body.detached .activity.sheet {
   margin: 0;
   min-height: 0;
   min-width: 0;
+  padding-block: 12px 4px;
 }
 .dnd5e2.sheet.item.sidebar-item-layout .window-content > .sheet-header > .middle {
   align-items: start;
@@ -10262,7 +10271,11 @@ body.detached .activity.sheet {
   width: 100%;
   overflow-wrap: anywhere;
 }
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .sheet-header div.document-name {
+  background: transparent;
+}
 .dnd5e2.sheet.item.sidebar-item-layout .window-content > .sheet-header .identity-info .subtitles {
+  color: #c7baa0;
   justify-content: start;
   height: auto;
   min-height: 0;
@@ -10294,8 +10307,27 @@ body.detached .activity.sheet {
 .dnd5e2.sheet.item.sidebar-item-layout .window-content > .tab.editing {
   margin: 0;
 }
-.dnd5e2.sheet.item.sidebar-item-layout .item-descriptions .description > .header > span {
+.dnd5e2.sheet.item.sidebar-item-layout .item-descriptions {
+  gap: 22px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .item-descriptions .card.description {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .item-descriptions .card.description > .header {
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--dnd5e-color-gold);
+}
+.dnd5e2.sheet.item.sidebar-item-layout .item-descriptions .card.description > .header > span {
   text-align: start;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .item-descriptions .card.description .editor {
+  padding: 0;
+  line-height: 1.5;
 }
 /* ---------------------------------- */
 /*  Basic Structure                   */

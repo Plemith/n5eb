@@ -5,7 +5,7 @@
     </div>
 
     {{#if sidebar.rows.length}}
-    <section class="sidebar-block">
+    <section class="item-summary-group">
         <h3>{{ sidebar.title }}</h3>
         <ul class="unlist sidebar-summary">
             {{#each sidebar.rows}}
@@ -16,7 +16,7 @@
     {{/if}}
 
     {{#if sidebar.combat.length}}
-    <section class="sidebar-block">
+    <section class="item-summary-group">
         <h3>{{ localize "DND5E.Attack" }} / {{ localize "DND5E.Damage" }}</h3>
         <ul class="unlist sidebar-values">
             {{#each sidebar.combat}}
@@ -27,7 +27,7 @@
     {{/if}}
 
     {{#if sidebar.properties.length}}
-    <section class="sidebar-block">
+    <section class="item-summary-group">
         <h3>{{ localize "DND5E.Properties" }}</h3>
         <ul class="unlist sidebar-values">
             {{#each sidebar.properties}}
