@@ -1,12 +1,14 @@
 <section class="sheet-header">
 
     {{!-- Image --}}
+    {{#unless sidebarLayout}}
     <div class="left">
 
         <img class="document-image" src="{{ifThen editable img.editable img.value }}" alt="{{ name.value }}"
              {{~#if editable}} data-action="editImage" data-edit="img"{{else}} data-action="showIcon"{{/if}}>
 
     </div>
+    {{/unless}}
 
     {{!-- Name & Subtitles --}}
     <div class="middle identity-info">
@@ -99,7 +101,7 @@
         {{/if}}
 
         {{!-- School --}}
-        {{#if (eq item.type "spell")}}
+        {{#if (and (eq item.type "spell") (not sidebarLayout))}}
         <div class="school" aria-label="{{ labels.school }}">
             {{#with (lookup @root.CONFIG.spellSchools system.school) as |schoolConfig|}}
             <dnd5e-icon src="{{ schoolConfig.icon }}"></dnd5e-icon>

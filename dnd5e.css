@@ -10163,6 +10163,140 @@ body.detached .activity.sheet {
   width: 14px;
   height: 14px;
 }
+/* Shared two-column item sheet. Other item types can provide their own sidebar contents. */
+.dnd5e2.sheet.item.sidebar-item-layout {
+  min-width: 540px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout:not(.minimized) .window-content {
+  display: grid;
+  grid-template-columns: minmax(145px, 25%) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 8px;
+  padding: calc(var(--header-height, 30px) + 8px) 12px 8px;
+  overflow: hidden;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 10px 6px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dnd5e-color-scrollbar) transparent;
+  border-right: 1px solid var(--dnd5e-color-gold);
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-image {
+  margin: 0 0 12px;
+  padding: 0;
+  min-height: 0;
+  display: block;
+  --dnd5e-document-image-size: 100%;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-image .document-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 5px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-block {
+  margin: 0 0 16px;
+  font-family: var(--dnd5e-font-roboto-condensed);
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-block h3 {
+  font-family: var(--dnd5e-font-roboto-slab);
+  font-size: var(--font-size-14);
+  font-weight: bold;
+  color: var(--color-text-primary);
+  margin: 0 0 6px;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--dnd5e-color-gold);
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: var(--font-size-13);
+  overflow-wrap: anywhere;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-summary strong {
+  color: var(--color-text-primary);
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-summary span {
+  color: var(--color-text-secondary);
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-values {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--font-size-13);
+  text-align: center;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .item-sheet-sidebar .sidebar-values li {
+  background: var(--dnd5e-background-5);
+  border: var(--dnd5e-border-gold);
+  border-radius: 3px;
+  padding: 5px 6px;
+  overflow-wrap: anywhere;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .sheet-header {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .sheet-header > .middle {
+  align-items: start;
+  justify-content: center;
+  min-width: 0;
+  gap: 6px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .sheet-header > .right:not(:has(> *)) {
+  display: none;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .sheet-header .document-name {
+  text-align: start;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .sheet-header .identity-info .subtitles {
+  justify-content: start;
+  height: auto;
+  min-height: 0;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .sidebar-item-tabs {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--dnd5e-color-gold);
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .sidebar-item-tabs nav.tabs {
+  flex-wrap: wrap;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .tab {
+  grid-column: 2;
+  grid-row: 3;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 4px 4px 8px 0;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .tab.effects,
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .tab.activities,
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .tab.advancement {
+  padding-bottom: 58px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .window-content > .tab.editing {
+  margin: 0;
+}
+.dnd5e2.sheet.item.sidebar-item-layout .item-descriptions .description > .header > span {
+  text-align: start;
+}
 /* ---------------------------------- */
 /*  Basic Structure                   */
 /* ---------------------------------- */
