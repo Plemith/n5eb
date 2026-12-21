@@ -922,14 +922,14 @@
     .ninja-info-layout {
       display: grid;
       grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-      align-items: start;
+      align-items: stretch;
       gap: var(--ninja-gap);
     }
 
     .ninja-info-left {
       display: grid;
-      grid-template-rows: auto auto;
-      align-content: start;
+      grid-template-rows: auto 1fr;
+      align-content: stretch;
       gap: var(--ninja-gap);
       min-width: 0;
     }
@@ -942,7 +942,7 @@
     .ninja-info-upper { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
     .ninja-info-lower {
       grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-      align-items: start;
+      align-items: stretch;
     }
 
     .card {
@@ -1024,9 +1024,10 @@
       text-transform: uppercase;
     }
 
-    .ninja-info-team-legend {
+    .ninja-info-team-legend, .ninja-info-missions legend {
       display: inline-flex;
       align-items: center;
+      min-height: 18px;
       gap: 5px;
     }
 
@@ -1113,8 +1114,7 @@
     .ninja-info-missions {
       display: flex;
       flex-direction: column;
-      aspect-ratio: 112 / 180;
-      min-height: 180px;
+      min-height: max(180px, 23.5cqw);
       gap: 3px;
     }
 
@@ -1124,6 +1124,7 @@
       align-items: center;
       flex: 1 1 0;
       min-height: 27px;
+      max-height: max(30px, 4.1cqw);
       gap: 5px;
       font: 700 13px var(--dnd5e-font-roboto-condensed), sans-serif;
       > span:first-child { color: #e6cfad; text-align: center; }
