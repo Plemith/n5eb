@@ -373,6 +373,24 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
         `<path d="${curve(tab.left, tab.right)} Z" fill="black" stroke="black" stroke-width=".5"/>`
       ).join("");
       defs += `<mask id="${mask}" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><rect width="${width}" height="${height}" fill="white"/>${occluded}</mask>`;
+
+      // Clip the HTML label with the same foreground silhouettes that mask the tab artwork.
+      // SVG mask coordinates for the label are local to its span, not the navigation bar.
+      const tab = tabs[layer.index];
+      const label = tab.querySelector(":scope > span");
+      if ( label ) {
+        const labelMask = `${prefix}-label-${layer.index}`;
+        const maskImage = occluded ? `url("#${labelMask}")` : "";
+        if ( label.style.maskImage !== maskImage ) label.style.maskImage = maskImage;
+        if ( occluded ) {
+          const x = layer.left + label.offsetLeft;
+          const y = tab.offsetTop + label.offsetTop;
+          const w = label.offsetWidth;
+          const h = label.offsetHeight;
+          defs += `<mask id="${labelMask}" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="white"/><g transform="translate(${-x} ${-y})">${occluded}</g></mask>`;
+        }
+      }
+
       const fill = layer.active ? "#bfa27b" : `url(#${prefix}-smoke)`;
       const stroke = layer.active ? "#e3ca9c" : "#bfa27b";
       paths += `<path d="${curve(layer.left, layer.right)} Z" mask="url(#${mask})" fill="${fill}" stroke="${stroke}" stroke-width="1" stroke-opacity="${layer.active ? 1 : .72}"/>`;
