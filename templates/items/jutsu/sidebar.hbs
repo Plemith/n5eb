@@ -1,0 +1,41 @@
+{{!-- Port of Tidy's SpellSheet sidebar and narrow SpellBlock. --}}
+<aside class="item-sheet-sidebar">
+    <div class="sheet-header sidebar-image item-image-container">
+        <img class="document-image" src="{{ifThen editable img.editable img.value}}" alt="{{name.value}}"
+             {{#if editable}}data-action="editImage" data-edit="img"{{else}}data-action="showIcon"{{/if}}>
+    </div>
+    {{#unless concealDetails}}
+    <div class="item-summary-group">
+        <h4>{{ sidebar.title }}</h4>
+        <ul class="spell-block unlist sidebar-summary">
+            <li><strong>{{localize "DND5E.SpellCastTime"}}:</strong> <span class="value">{{labels.ritualActivation}}{{#if system.activation.condition}} ({{system.activation.condition}}){{/if}}</span></li>
+            <li><strong>{{localize "DND5E.Range"}}:</strong> <span class="value">{{labels.range}}</span></li>
+            {{#if labels.target}}<li><strong>{{localize "DND5E.Target"}}:</strong> <span class="value">{{labels.target}}</span></li>{{/if}}
+            <li><strong>{{localize "DND5E.Components"}}:</strong> <span class="value">{{labels.jutsuComponents.full}}{{#if labels.materials}} ({{labels.materials}}){{/if}}</span></li>
+            <li><strong>{{localize "DND5E.Duration"}}:</strong> <span class="value">{{labels.concentrationDuration}}</span></li>
+            <li><strong>{{localize "N5EB.JUTSU.ChakraCost"}}:</strong> <span class="value">{{sidebar.chakraCost}}</span></li>
+        </ul>
+    </div>
+    {{#if sidebar.combat.length}}
+    <div class="item-summary-group">
+        <h4>{{localize "DND5E.Attack"}}/{{localize "DND5E.Damage"}}</h4>
+        <ul class="unlist sidebar-values">{{#each sidebar.combat}}<li>{{this}}</li>{{/each}}</ul>
+    </div>
+    {{/if}}
+    {{#if (or sidebar.properties.length linkedItemName sourceItemName)}}
+    <div class="item-summary-group">
+        <h4>{{localize "DND5E.Properties"}}</h4>
+        <ul class="unlist sidebar-values">
+            {{#each sidebar.properties}}<li>{{this}}</li>{{/each}}
+            {{#if linkedItemName}}<li>{{localize "DOCUMENT.Item"}} {{linkedItemName}}</li>
+            {{else if sourceItemName}}<li>{{localize "DND5E.SourceItem.Label"}} {{sourceItemName}}</li>{{/if}}
+        </ul>
+    </div>
+    {{/if}}
+    {{#if item.identifier}}
+    <div class="item-summary-group"><h4>{{localize "DND5E.Identifier"}}</h4>
+        <ul class="unlist sidebar-values"><li>{{item.identifier}}</li></ul>
+    </div>
+    {{/if}}
+    {{/unless}}
+</aside>

@@ -1,0 +1,20 @@
+{{!-- Adapted from Tidy Quadrone SpellSheet.svelte. See Tidy-LICENSE.txt. --}}
+<section class="sheet-header">
+    <div class="middle identity-info">
+        <div class="item-name-wrapper">
+            {{#if editable}}
+            {{ formInput name.field value=name.editable input=inputs.createTextInput classes="document-name uninput" }}
+            {{else}}
+            <div class="document-name">{{ item.name }}</div>
+            {{/if}}
+        </div>
+        <div class="subtitle">{{ headerSubtitle }}</div>
+        {{#if (or item.hasLimitedUses item.hasRecharge linkedItemName)}}
+        <div class="item-header-summary">
+            {{#if item.hasLimitedUses}}<span>{{ system.uses.value }} / {{ system.uses.max }} {{ localize "DND5E.Charges" }}</span>{{/if}}
+            {{#if item.hasRecharge}}<span>{{ localize "DND5E.Recharge" }}</span>{{/if}}
+            {{#if linkedItemName}}<span>{{ linkedItemName }}</span>{{/if}}
+        </div>
+        {{/if}}
+    </div>
+</section>
