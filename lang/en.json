@@ -3973,6 +3973,10 @@
   }
 },
 "N5EB": {
+  "VillageSelector": {
+    "Choose": "Choose Village",
+    "Remove": "Delete Village"
+  },
   "Bulk": "Bulk",
   "BulkAbbr": "Bulk",
   "BulkCounted": {
