@@ -476,7 +476,7 @@
   .item-sheet-sidebar .rarity h4 {
     text-align: center;
     font: 360 var(--font-size-18)/normal "Modesto Condensed", serif;
-    color: oklch(from var(--item-rarity-color, #9f9275) calc(l + 0.2) calc(c - 0.08) h);
+    color: ~"oklch(from var(--item-rarity-color, #9f9275) calc(l + 0.2) calc(c - 0.08) h)";
   }
   .item-sheet-sidebar .item-image-border svg {
     --quadrone-gold: var(--item-rarity-color, #9f9275);
