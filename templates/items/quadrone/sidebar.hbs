@@ -1,0 +1,44 @@
+{{!-- Tidy Quadrone typed item groups, adapted to native N5e fields. --}}
+<aside class="item-sheet-sidebar">
+    {{#if sidebar.rarity}}
+    {{#with sidebar.rarity}}
+    <div class="item-summary-group rarity">
+        {{#if @root.editable}}
+        {{ formInput field value=value choices=choices blank=blank localize=true }}
+        {{else}}
+        <h4>{{ label }}</h4>
+        {{/if}}
+    </div>
+    {{/with}}
+    {{/if}}
+    {{#if sidebar.toggles.length}}
+    <div class="item-summary-group">
+        <ul class="unlist sidebar-values sidebar-states">
+            {{#each sidebar.toggles}}
+            <li><button type="button" class="always-interactive sidebar-state {{#if active}}active{{/if}}"
+                        data-action="toggleState" data-property="{{property}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">
+                <i class="fas {{icon}}" inert></i><span>{{localize label}}</span><i class="fas {{#if active}}fa-toggle-on{{else}}fa-toggle-off{{/if}}" inert></i>
+            </button></li>
+            {{/each}}
+        </ul>
+    </div>
+    {{/if}}
+    {{#each sidebar.groups}}
+    <section class="item-summary-group">
+        <h4>{{localize title}}</h4>
+        {{#if values.length}}
+        <ul class="unlist sidebar-values">
+            {{#each values}}<li>{{this}}</li>{{/each}}
+        </ul>
+        {{/if}}
+        {{#each info}}
+        {{#if (and @root.editable config)}}
+        <button type="button" class="unbutton control-button" data-action="showConfiguration" data-config="{{config}}" data-tooltip aria-label="{{localize tooltip}}">
+            <i class="fas fa-cog" inert></i>
+        </button>
+        {{/if}}
+        <div class="sidebar-info">{{{value}}}</div>
+        {{/each}}
+    </section>
+    {{/each}}
+</aside>
