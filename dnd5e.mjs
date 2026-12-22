@@ -84976,7 +84976,7 @@ class SidebarItemSheet extends ItemSheet5e {
 class JutsuItemSheet extends SidebarItemSheet {
   static DEFAULT_OPTIONS = {
     classes: ["quadrone-jutsu"],
-    position: { width: 580, height: 600 }
+    position: { width: 684, height: 554 }
   };
 
   static PARTS = {
