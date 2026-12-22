@@ -10664,6 +10664,26 @@ body.detached .activity.sheet {
 .dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu.quadrone-item .window-content > .tab.description.single-description {
   font: 300 var(--font-size-13)/1.125rem "Signika Negative", "Signika", Roboto, Arial, sans-serif;
 }
+/* Quadrone separates the field's muted label from its brighter value. */
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-sheet-sidebar .sidebar-values li {
+  gap: 4px;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-sheet-sidebar .sidebar-values li .sidebar-entry-label {
+  color: #cfd2da;
+  font-weight: 400;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-sheet-sidebar .sidebar-values li .sidebar-entry-value {
+  color: #fff;
+  font-weight: 500;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-sheet-sidebar .sidebar-info .key {
+  color: #cfd2da;
+  font-weight: 400;
+}
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-sheet-sidebar .sidebar-info .value {
+  color: #fff;
+  font-weight: 500;
+}
 /* ---------------------------------- */
 /*  Basic Structure                   */
 /* ---------------------------------- */

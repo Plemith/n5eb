@@ -116,12 +116,6 @@
         </div>
         {{/if}}
 
-        {{!-- Level --}}
-        {{#if (and (eq item.type "class") isEmbedded (not editable))}}
-        <div class="level-badge badge" aria-label="{{ localize "DND5E.LevelNumber" level=system.levels }}">
-            {{ system.levels }}
-        </div>
-        {{/if}}
 
     </div>
 
