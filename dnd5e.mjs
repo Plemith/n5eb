@@ -396,9 +396,24 @@ Hooks.once("init", function() {
     label: "N5eB Jutsu Sheet"
   });
   DocumentSheetConfig.registerSheet(Item, "n5eb", applications.item.ContainerSheet, {
-    makeDefault: true,
+    makeDefault: false,
     types: ["container"],
     label: "DND5E.SheetClass.Container"
+  });
+  DocumentSheetConfig.registerSheet(Item, "n5eb", applications.item.QuadroneItemSheet, {
+    types: ["weapon", "equipment", "feat", "consumable", "tool", "loot", "class", "subclass",
+      "classmod", "background", "race", "facility", "downtime"],
+    makeDefault: true,
+    canConfigure: true,
+    canBeDefault: true,
+    label: "N5eB Item Sheet (Quadrone)"
+  });
+  DocumentSheetConfig.registerSheet(Item, "n5eb", applications.item.QuadroneContainerSheet, {
+    types: ["container"],
+    makeDefault: true,
+    canConfigure: true,
+    canBeDefault: true,
+    label: "N5eB Container Sheet (Quadrone)"
   });
 
   DocumentSheetConfig.registerSheet(JournalEntry, "n5eb", applications.journal.JournalEntrySheet5e, {

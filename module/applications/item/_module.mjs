@@ -6,3 +6,4 @@ export {default as JutsuItemSheet} from "./jutsu-item-sheet.mjs";
 export {default as SidebarItemSheet} from "./sidebar-item-sheet.mjs";
 
 export {default as StartingEquipmentConfig} from "./config/starting-equipment-config.mjs";
+export { QuadroneItemSheet, QuadroneContainerSheet } from "./quadrone-item-sheet.mjs";
