@@ -1,5 +1,6 @@
 import ItemSheet5e from "./item-sheet.mjs";
 import ContainerSheet from "./container-sheet.mjs";
+import { updateQuadroneTabCounts } from "./sidebar-item-sheet.mjs";
 import { formatNumber } from "../../utils.mjs";
 
 /**
@@ -32,6 +33,7 @@ function QuadroneItemLayout(Base) {
       await super._onRender(context, options);
       const header = this.element.querySelector(".window-header");
       if ( header ) header.dataset.itemType = context.sidebar?.type ?? "";
+      updateQuadroneTabCounts(this, context);
     }
 
     async _prepareContext(options) {
@@ -82,6 +84,13 @@ export async function prepareQuadroneSidebar(context) {
   // Reuse the native rarity field, including its edit-mode selection.
   sidebar.rarity = context.subtitles?.find(subtitle => subtitle.classes === "item-rarity");
   context.subtitles = context.subtitles?.filter(subtitle => subtitle !== sidebar.rarity);
+  if ( item.type === "weapon" ) {
+    const toHit = labels.toHit || Array.from(system.activities ?? []).find(activity => activity.labels?.toHit)?.labels.toHit;
+    if ( toHit ) {
+      context.subtitles ??= [];
+      context.subtitles.push({ label: `${toHit} ${localize("DND5E.ToHit")}` });
+    }
+  }
   if ( item.type === "equipment" && labels.armor ) {
     context.subtitles ??= [];
     context.subtitles.unshift({ label: labels.armor });
@@ -176,5 +185,8 @@ export async function prepareQuadroneSidebar(context) {
       ? { label: scale.name, value: String(value) } : scale.name;
   }));
   add("DND5E.Properties", [proficient, mastery, ...selected, ...native]);
+  if ( item.type === "feat" ) add("Sections", [entry("DND5E.Features", localize("DND5E.Default"))]);
+  else if ( context.isPhysical ) add("Sections", [entry("DND5E.Inventory", system.constructor.inventorySection?.label
+    ? localize(system.constructor.inventorySection.label) : localize("DND5E.Default"))]);
   return sidebar;
 }

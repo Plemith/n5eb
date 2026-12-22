@@ -34,6 +34,12 @@ export default class SidebarItemSheet extends ItemSheet5e {
   }
 
   /** @override */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    updateQuadroneTabCounts(this, context);
+  }
+
+  /** @override */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
     if ( partId === "sidebar" ) context = await this._prepareHeaderContext(context, options);
@@ -54,5 +60,24 @@ export default class SidebarItemSheet extends ItemSheet5e {
       combat: [],
       properties: context.properties.active.filter(Boolean)
     };
+  }
+}
+
+
+/**
+ * Add the Tidy-style activity/effect counts to Foundry's existing navigation.
+ */
+export function updateQuadroneTabCounts(sheet, context) {
+  const counts = context.concealDetails ? { activities: 0, effects: 0 }
+    : { activities: sheet.item.system.activities?.size ?? 0, effects: sheet.item.effects?.size ?? 0 };
+  for ( const [tab, count] of Object.entries(counts) ) {
+    const link = sheet.element.querySelector(`.sidebar-item-tabs [data-tab="${tab}"]`);
+    if ( !link ) continue;
+    link.querySelector(".tab-option-count")?.remove();
+    if ( !count ) continue;
+    const badge = document.createElement("span");
+    badge.classList.add("tab-option-count");
+    badge.textContent = count;
+    link.append(badge);
   }
 }

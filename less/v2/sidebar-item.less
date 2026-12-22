@@ -189,11 +189,11 @@
  */
 .dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu {
   --quadrone-gold: #9f9275;
-  --sidebar-width: clamp(172px, 27%, 216px);
-  --quadrone-header-height: 44px;
+  --sidebar-width: 9rem;
+  --quadrone-header-height: var(--header-height, 30px);
   border: 1px solid var(--quadrone-gold);
   border-radius: 6px;
-  background: #1a1b20;
+  background: #1a1b20 url("../../ui/denim075.png");
   font-family: "Roboto Condensed", Roboto, Arial, sans-serif;
   color: #fff;
 
@@ -212,11 +212,11 @@
         left: 60px;
         top: 50%;
         transform: translateY(-50%);
-        font: 400 18px "Modesto Condensed", serif;
+        font: 360 var(--font-size-18) "Modesto Condensed", serif;
         color: #cfd2da;
         pointer-events: none;
       }
-      .source-book { position: absolute; left: calc(var(--sidebar-width) + 24px); top: 50%; transform: translateY(-50%); font-size: 14px; }
+      .source-book { position: absolute; left: calc(var(--sidebar-width) + 24px); top: 50%; transform: translateY(-50%); font-size: var(--font-size-13); }
     }
 
     > .window-content {
@@ -224,23 +224,23 @@
       min-height: 0;
       flex: 1;
       margin-top: 0;
-      padding: 0 28px 0 0;
+      padding: 0 24px 0 0;
       grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
       grid-template-rows: auto auto minmax(0, 1fr);
-      column-gap: 28px;
+      column-gap: 24px;
       row-gap: 0;
-      background: #1a1b20;
+      background: transparent;
       color: #fff;
     }
   }
 
   .window-content > .item-sheet-sidebar {
-    padding: calc(var(--quadrone-header-height) + 8px) 16px 12px;
+    padding: calc(var(--quadrone-header-height) + 4px) 12px 12px;
     background: url("templates/items/jutsu/sidebar-item-sheet.webp") top center / auto no-repeat, #16181d;
     background-attachment: scroll, local;
     background-blend-mode: luminosity;
     border-right: 1px solid var(--quadrone-gold);
-    gap: 22px;
+    gap: 1rem;
     .sidebar-image.item-image-container {
       position: relative;
       width: 100%;
@@ -269,41 +269,41 @@
       font-family: "Roboto Condensed", Roboto, Arial, sans-serif;
       h4 {
         color: #f0f0e1;
-        font: 500 18px/1.35 "Roboto Condensed", Roboto, Arial, sans-serif;
-        margin: 0 0 6px;
+        font: 450 var(--font-size-14)/1.125rem "Roboto Condensed", Roboto, Arial, sans-serif;
+        margin: 0 0 .25rem;
         text-transform: none;
       }
     }
     .sidebar-summary {
-      gap: 6px;
-      font: 400 14px/1.45 "Roboto Condensed", Roboto, Arial, sans-serif;
-      strong { color: #cfd2da; font-weight: 400; }
-      span { color: #fff; font-weight: 500; }
+      gap: .25rem;
+      font: 360 var(--font-size-11)/.75rem "Roboto Condensed", Roboto, Arial, sans-serif;
+      strong { color: #cfd2da; font-weight: 360; }
+      span { color: #fff; font-weight: 450; }
     }
     .sidebar-values {
-      gap: 5px;
+      gap: .25rem;
       li {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-wrap: wrap;
-        min-height: 30px;
+        min-height: 1.5625rem;
         margin: 0;
         padding: 2px 8px;
         border: 1px solid #4b4a44;
         border-radius: 3px;
         background: #252830;
         color: #fff;
-        font: 500 14px/1.3 "Roboto Condensed", Roboto, Arial, sans-serif;
+        font: 450 var(--font-size-12)/normal "Roboto Condensed", Roboto, Arial, sans-serif;
       }
     }
   }
 
   .window-content > .sheet-header {
-    padding: calc(var(--quadrone-header-height) + 12px) 0 0;
+    padding: calc(var(--quadrone-header-height) + 4px) 0 0;
     > .middle { gap: 3px; align-items: flex-start; }
     .document-name {
-      font: 400 32px/1.2 "Modesto Condensed", serif;
+      font: 360 var(--font-size-28)/normal "Modesto Condensed", serif;
       color: #fff;
       padding: 0;
       margin: 0;
@@ -312,13 +312,13 @@
       background: transparent;
       border: 0;
       box-shadow: none;
-      &:is(input):focus { background: #252830; outline: 1px solid #4b4a44; }
+      &:is(input) { background: #252830; border: 1px solid #73736e; border-radius: 2px; padding: 2px 6px; }
     }
-    .subtitle { font: 400 20px/1.3 "Modesto Condensed", serif; color: #cfd2da; }
+    .subtitle { font: 450 var(--font-size-13)/.875rem "Roboto Condensed", Roboto, Arial, sans-serif; color: #c0ad81; }
   }
 
   .window-content > .sidebar-item-tabs {
-    margin-top: 18px;
+    margin-top: .75rem;
     padding: 0;
     border: 0;
     background: linear-gradient(to right, #9f9275aa, #9f927544, transparent) bottom / 100% 1px no-repeat;
@@ -326,7 +326,7 @@
       display: flex;
       justify-content: flex-start;
       align-items: stretch;
-      gap: clamp(12px, 3vw, 32px);
+      gap: 1.5rem;
       flex-wrap: wrap;
       padding: 0;
       margin: 0;
@@ -334,40 +334,41 @@
       a, button {
         width: auto;
         flex: 0 0 auto;
-        min-height: 34px;
+        min-height: 1.5rem;
         padding: 6px 0;
         margin: 0;
         color: #cfd2da;
-        font: 500 16px/1.2 "Roboto Condensed", Roboto, Arial, sans-serif;
+        font: 450 var(--font-size-13)/.875rem "Roboto Condensed", Roboto, Arial, sans-serif;
         text-transform: none;
         border: 0;
         border-radius: 0;
         box-shadow: none;
         background: transparent;
-        &.active { color: #fff; background: linear-gradient(#c0ad81, #9f9275) bottom / 100% 3px no-repeat; }
+        &.active { color: #fff; background: linear-gradient(#9a2a30, #741b2b) bottom / 100% 3px no-repeat; }
         > span { border: 0; padding: 0; }
       }
     }
   }
 
-  .window-content > .tab { padding: 18px 0 20px; }
+  .window-content > .tab { padding: .5rem 0 20px; }
   .item-descriptions {
-    gap: 20px;
+    gap: .5rem;
     .card.description {
+      &.empty > .header > span { color: #aaa; }
       > .header {
         border: 0;
         padding: 0;
         gap: 6px;
-        > span { font: 400 20px/1.3 "Modesto Condensed", serif; color: #cfd2da; }
-        &::before { font-size: 12px; order: 1; }
-        > button { order: 2; margin-left: auto; }
+        > span { flex: 0 0 auto; font: 360 var(--font-size-18)/normal "Modesto Condensed", serif; color: #fff; }
+        &::before { font-size: .6875rem; order: 1; }
+        > button { order: 2; margin-left: auto; font-size: .6875rem; }
       }
       .gold-header-underline {
         --line-color: var(--quadrone-gold);
         display: flex;
         align-items: center;
         height: 6px;
-        margin-bottom: 12px;
+        margin-bottom: .75rem;
         svg { flex: 0 0 auto; }
         .middle { flex-grow: 1; }
       }
@@ -392,7 +393,8 @@
     align-items: stretch;
     > .middle { align-items: flex-start; }
     .identity-info .subtitles {
-      font: 400 18px/1.3 "Modesto Condensed", serif;
+      font: 450 var(--font-size-13)/.875rem "Roboto Condensed", Roboto, Arial, sans-serif;
+      color: #c0ad81;
       margin: 0;
       padding: 0;
     }
@@ -446,11 +448,44 @@
 .dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu .item-sheet-sidebar {
   .sidebar-values li {
     gap: 4px;
-    .sidebar-entry-label { color: #cfd2da; font-weight: 400; }
-    .sidebar-entry-value { color: #fff; font-weight: 500; }
+    .sidebar-entry-label { color: #cfd2da; font-weight: 360; }
+    .sidebar-entry-value { color: #fff; font-weight: 450; }
   }
   .sidebar-info {
     .key { color: #cfd2da; font-weight: 400; }
     .value { color: #fff; font-weight: 500; }
   }
+}
+
+
+/* Tidy's Quadrone item typography tokens and compact status badges. */
+.dnd5e2.sheet.item.sidebar-item-layout.quadrone-jutsu {
+  font-size: var(--font-size-13);
+  .sidebar-item-tabs .tab-option-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: .25rem;
+    border-radius: 100%;
+    background: #741b2b;
+    color: #fff;
+    font-size: var(--font-size-12);
+    min-width: 1rem;
+    min-height: 1rem;
+  }
+  .item-sheet-sidebar .rarity h4 {
+    text-align: center;
+    font: 360 var(--font-size-18)/normal "Modesto Condensed", serif;
+    color: oklch(from var(--item-rarity-color, #9f9275) calc(l + 0.2) calc(c - 0.08) h);
+  }
+  .item-sheet-sidebar .item-image-border svg {
+    --quadrone-gold: var(--item-rarity-color, #9f9275);
+  }
+  .item-sheet-sidebar[data-rarity="common"] { --item-rarity-color: #7f6e45; }
+  .item-sheet-sidebar[data-rarity="uncommon"] { --item-rarity-color: #72ad11; }
+  .item-sheet-sidebar[data-rarity="rare"] { --item-rarity-color: #247cb2; }
+  .item-sheet-sidebar[data-rarity="veryRare"] { --item-rarity-color: #b875eb; }
+  .item-sheet-sidebar[data-rarity="legendary"] { --item-rarity-color: #ffb62a; }
+  .item-sheet-sidebar[data-rarity="artifact"] { --item-rarity-color: #f87558; }
+  .item-sheet-sidebar .sidebar-state.active > i:last-child { color: #b52e48; }
 }
