@@ -22,6 +22,12 @@ function QuadroneItemLayout(Base) {
       description: { ...Base.PARTS.description, template: "systems/n5eb/templates/items/jutsu/description.hbs" }
     };
 
+    async _preparePartContext(partId, context, options) {
+      context = await super._preparePartContext(partId, context, options);
+      if ( partId === "sidebar" ) context = await this._prepareHeaderContext(context, options);
+      return context;
+    }
+
     async _onRender(context, options) {
       await super._onRender(context, options);
       const header = this.element.querySelector(".window-header");
@@ -54,10 +60,11 @@ export async function prepareQuadroneSidebar(context) {
   const toggles = [];
   const sidebar = { groups, toggles, type: localize(CONFIG.Item.typeLabels[item.type]), rarity: null };
   const add = (title, values) => {
-    const entries = values.filter(present).map(String);
-    if ( entries.length ) groups.push({ title, values: [...new Set(entries)] });
+    const entries = values.filter(present).map(value => typeof value === "object" ? value : { value: String(value) });
+    const unique = new Map(entries.map(entry => [JSON.stringify(entry), entry]));
+    if ( unique.size ) groups.push({ title, values: Array.from(unique.values()) });
   };
-  const entry = (label, value) => present(value) ? `${localize(label)} ${value}` : null;
+  const entry = (label, value) => present(value) ? { label: localize(label), value: String(value) } : null;
   const ability = key => config.abilities[key]?.label ?? key;
   // Native state toggle uses the same action and property currently used in the title bar.
   if ( !context.locked ) {
@@ -101,18 +108,13 @@ export async function prepareQuadroneSidebar(context) {
         entry("N5EB.ChakraDice", system.cd?.denomination),
         entry("DND5E.CLASS.FIELDS.primaryAbility.value.label", Array.from(system.primaryAbility?.value ?? [], ability).join(", ")),
         entry("N5EB.JUTSU.Known", context.jutsuProgression?.known),
-        entry("N5EB.JUTSU.HighestRankKnown", context.jutsuProgression?.maxRank),
-        entry("N5EB.JUTSU.NinjutsuAbility", system.jutsu?.abilities?.ninjutsu ? ability(system.jutsu.abilities.ninjutsu) : null),
-        entry("N5EB.JUTSU.TaijutsuAbility", system.jutsu?.abilities?.taijutsu ? ability(system.jutsu.abilities.taijutsu) : null),
-        entry("N5EB.JUTSU.GenjutsuAbility", system.jutsu?.abilities?.genjutsu ? ability(system.jutsu.abilities.genjutsu) : null)
+        entry("N5EB.JUTSU.HighestRankKnown", context.jutsuProgression?.maxRank)
       ]);
       break;
     case "subclass":
       add("TYPES.Item.subclass", [
-        entry("TYPES.Item.class", system.classIdentifier),
         entry("DND5E.SpellProgression", system.spellcasting?.progression && system.spellcasting.progression !== "none"
-          ? config.spellProgression?.[system.spellcasting.progression]?.label ?? system.spellcasting.progression : null),
-        entry("DND5E.SpellAbility", system.spellcasting?.ability ? ability(system.spellcasting.ability) : null)
+          ? config.spellProgression?.[system.spellcasting.progression]?.label ?? system.spellcasting.progression : null)
       ]);
       break;
     case "classmod":
@@ -131,7 +133,7 @@ export async function prepareQuadroneSidebar(context) {
       const capacity = await system.computeCapacity();
       add("TYPES.Item.container", [`${formatNumber(capacity.value)} / ${Number.isFinite(capacity.max) ? formatNumber(capacity.max) : "∞"} ${capacity.units ?? ""}`.trim()]);
       add("DND5E.Currency", Object.entries(system.currency ?? {}).map(([key, value]) =>
-        `${formatNumber(value)} ${config.currencies[key]?.abbreviation ?? key}`));
+        ({ label: config.currencies[key]?.abbreviation ?? key, value: formatNumber(value) })));
       break;
     }
     case "facility":
@@ -150,11 +152,11 @@ export async function prepareQuadroneSidebar(context) {
   const activation = Object.values(labels.activations?.[0] ?? {}).filter(value => typeof value === "string");
   add("DND5E.ACTIVITY.SECTIONS.Activation", activation);
   const combat = [];
-  if ( labels.toHit ) combat.push(`${labels.toHit} ${localize("DND5E.ToHit")}`);
+  if ( labels.toHit ) combat.push(entry("DND5E.ToHit", labels.toHit));
   for ( const damage of labels.damages ?? [] ) if ( damage.label ) combat.push(damage.label);
   for ( const activity of system.activities ?? [] ) {
     const value = activity.labels ?? {};
-    if ( value.toHit ) combat.push(`${value.toHit} ${localize("DND5E.ToHit")}`);
+    if ( value.toHit ) combat.push(entry("DND5E.ToHit", value.toHit));
     if ( value.save ) combat.push(value.save);
     for ( const damage of value.damages ?? [] ) if ( damage.label ) combat.push(damage.label);
   }
@@ -171,9 +173,8 @@ export async function prepareQuadroneSidebar(context) {
     const path = `scale.${item.identifier}.${scale.identifier}`;
     const value = actorData ? foundry.utils.getProperty(actorData, path) : undefined;
     return typeof value === "number" || typeof value === "string"
-      ? `${scale.name}: ${value}` : scale.name;
+      ? { label: scale.name, value: String(value) } : scale.name;
   }));
   add("DND5E.Properties", [proficient, mastery, ...selected, ...native]);
-  add("DND5E.Identifier", [item.identifier]);
   return sidebar;
 }
