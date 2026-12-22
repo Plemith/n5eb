@@ -55,5 +55,10 @@
         </ul>
     </div>
     {{/if}}
+    <section class="item-summary-group">
+        <h4>Sections</h4>
+        <ul class="unlist sidebar-values"><li><span class="sidebar-entry-label">{{sidebar.title}}</span>
+            <span class="sidebar-entry-value">{{#if labels.rank}}{{labels.rank}}{{else}}{{localize "DND5E.Default"}}{{/if}}</span></li></ul>
+    </section>
     {{/unless}}
 </aside>

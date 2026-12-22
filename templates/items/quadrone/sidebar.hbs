@@ -1,5 +1,5 @@
 {{!-- Tidy Quadrone typed item groups, adapted to native N5e fields. --}}
-<aside class="item-sheet-sidebar">
+<aside class="item-sheet-sidebar" {{#unless concealDetails}}data-rarity="{{system.rarity}}"{{/unless}}>
     <div class="sheet-header sidebar-image item-image-container">
         <img class="document-image" src="{{ifThen editable img.editable img.value}}" alt="{{name.value}}"
              {{#if editable}}data-action="editImage" data-edit="img"{{else}}data-action="showIcon"{{/if}}>

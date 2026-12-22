@@ -84947,6 +84947,12 @@ class SidebarItemSheet extends ItemSheet5e {
   }
 
   /** @override */
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    updateQuadroneTabCounts(this, context);
+  }
+
+  /** @override */
   async _preparePartContext(partId, context, options) {
     context = await super._preparePartContext(partId, context, options);
     if ( partId === "sidebar" ) context = await this._prepareHeaderContext(context, options);
@@ -84967,6 +84973,25 @@ class SidebarItemSheet extends ItemSheet5e {
       combat: [],
       properties: context.properties.active.filter(Boolean)
     };
+  }
+}
+
+
+/**
+ * Add the Tidy-style activity/effect counts to Foundry's existing navigation.
+ */
+function updateQuadroneTabCounts(sheet, context) {
+  const counts = context.concealDetails ? { activities: 0, effects: 0 }
+    : { activities: sheet.item.system.activities?.size ?? 0, effects: sheet.item.effects?.size ?? 0 };
+  for ( const [tab, count] of Object.entries(counts) ) {
+    const link = sheet.element.querySelector(`.sidebar-item-tabs [data-tab="${tab}"]`);
+    if ( !link ) continue;
+    link.querySelector(".tab-option-count")?.remove();
+    if ( !count ) continue;
+    const badge = document.createElement("span");
+    badge.classList.add("tab-option-count");
+    badge.textContent = count;
+    link.append(badge);
   }
 }
 
@@ -85065,6 +85090,7 @@ function QuadroneItemLayout(Base) {
       await super._onRender(context, options);
       const header = this.element.querySelector(".window-header");
       if ( header ) header.dataset.itemType = context.sidebar?.type ?? "";
+      updateQuadroneTabCounts(this, context);
     }
 
     async _prepareContext(options) {
@@ -85115,6 +85141,13 @@ async function prepareQuadroneSidebar(context) {
   // Reuse the native rarity field, including its edit-mode selection.
   sidebar.rarity = context.subtitles?.find(subtitle => subtitle.classes === "item-rarity");
   context.subtitles = context.subtitles?.filter(subtitle => subtitle !== sidebar.rarity);
+  if ( item.type === "weapon" ) {
+    const toHit = labels.toHit || Array.from(system.activities ?? []).find(activity => activity.labels?.toHit)?.labels.toHit;
+    if ( toHit ) {
+      context.subtitles ??= [];
+      context.subtitles.push({ label: `${toHit} ${localize("DND5E.ToHit")}` });
+    }
+  }
   if ( item.type === "equipment" && labels.armor ) {
     context.subtitles ??= [];
     context.subtitles.unshift({ label: labels.armor });
@@ -85209,6 +85242,9 @@ async function prepareQuadroneSidebar(context) {
       ? { label: scale.name, value: String(value) } : scale.name;
   }));
   add("DND5E.Properties", [proficient, mastery, ...selected, ...native]);
+  if ( item.type === "feat" ) add("Sections", [entry("DND5E.Features", localize("DND5E.Default"))]);
+  else if ( context.isPhysical ) add("Sections", [entry("DND5E.Inventory", system.constructor.inventorySection?.label
+    ? localize(system.constructor.inventorySection.label) : localize("DND5E.Default"))]);
   return sidebar;
 }
 
