@@ -61,30 +61,6 @@
                 </div>
 
             </div>
-            {{else}}
-                {{#if exhaustion}}
-                <div class="portrait-exhaustion-mask">
-                <details class="portrait-exhaustion" data-persist-expand-id="portrait:exhaustion" {{#if exhaustionOpen}}open{{/if}}>
-                    <summary class="exhaustion-toggle always-interactive" data-tooltip="DND5E.Exhaustion"
-                             aria-label="{{ localize 'DND5E.Exhaustion' }}">
-                        <i class="fas fa-caret-up" inert></i>
-                    </summary>
-                    <div class="exhaustion-panel">
-                        <div class="pips" data-prop="system.attributes.exhaustion">
-                            {{#each exhaustion.left}}
-                            {{> ".pip"}}
-                            {{/each}}
-                        </div>
-                        <i class="fa-solid fa-person-hiking condition-title" aria-hidden="true"></i>
-                        <div class="pips" data-prop="system.attributes.exhaustion">
-                            {{#each exhaustion.right}}
-                            {{> ".pip"}}
-                            {{/each}}
-                        </div>
-                    </div>
-                </details>
-                </div>
-                {{/if}}
             {{/if}}
             {{!-- Will of Fire --}}
             <div class="will-of-fire portrait-flames" data-prop="system.attributes.inspiration" role="group"

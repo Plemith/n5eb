@@ -256,7 +256,6 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     // Both vertical columns fill from the top.
     context.death.success.reverse();
     context.compactAbilities = this._prepareAbilities(context);
-    context.exhaustionOpen = this.expandedSections.get("portrait:exhaustion") === true;
     return context;
   }
 
