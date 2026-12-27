@@ -195,6 +195,17 @@ export function registerSystemSettings() {
     requiresReload: true
   });
 
+  // Show the Hardcore tab on character sheets.
+  game.settings.register("n5eb", "hardcoreMode", {
+    name: "N5EB.Hardcore.SettingName",
+    hint: "N5EB.Hardcore.SettingHint",
+    scope: "world",
+    config: true,
+    default: false,
+    type: Boolean,
+    requiresReload: true
+  });
+
   // Movement automation
   game.settings.register("n5eb", "movementAutomation", {
     name: "SETTINGS.DND5E.AUTOMATION.Movement.Name",

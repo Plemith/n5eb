@@ -3,6 +3,7 @@ import CompendiumBrowser from "../compendium-browser.mjs";
 import LatentBloodlineManager from "../latent-bloodline-manager.mjs";
 import SpecialTraitsConfig from "./config/special-traits-config.mjs";
 import ContextMenu5e from "../context-menu.mjs";
+import { HARDCORE_BODY_REGIONS, hardcoreEnabled } from "./hardcore-tab.mjs";
 import {
   NINJA_INFO_DATA, NINJA_MISSION_RANKS, NINJA_TEAM_SLOTS, ninjaInfoCardData, ninjaInfoCardEnabled,
   prepareNinjaInfoCard, ninjaTeamSlots, ninjaTeamSlotCanRemove
@@ -14,7 +15,8 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
   static GROUP_N5E_FEATURE_TYPES = true;
   static TABS = [
     ...CharacterActorSheet.TABS.filter(tab => tab.tab !== "specialTraits"),
-    { tab: "ninjaInfoCard", label: "N5EB.InfoCard.Tab", icon: "fas fa-id-card", condition: ninjaInfoCardEnabled }
+    { tab: "ninjaInfoCard", label: "N5EB.InfoCard.Tab", icon: "fas fa-id-card", condition: ninjaInfoCardEnabled },
+    { tab: "hardcore", label: "N5EB.Hardcore.Tab", icon: "fas fa-person", condition: hardcoreEnabled }
   ];
 
   static PARTS = {
@@ -22,6 +24,11 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     ninjaInfoCard: {
       container: { classes: ["tab-body"], id: "tabs" },
       template: "systems/n5eb/templates/actors/tabs/ninja-info-card.hbs",
+      scrollable: [""]
+    },
+    hardcore: {
+      container: { classes: ["tab-body"], id: "tabs" },
+      template: "systems/n5eb/templates/actors/tabs/hardcore.hbs",
       scrollable: [""]
     }
   };
@@ -37,6 +44,9 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     }
   };
 
+  #hardcorePart;
+  #hardcoreSelection;
+
   /** @override */
   _configureRenderOptions(options) {
     if ( options.tab === "specialTraits" ) options.tab = "details";
@@ -49,6 +59,10 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     // A flag change may add or remove the tab while the sheet is already open.
     if ( this.rendered && enabled !== !!this.element.querySelector('[data-application-part="ninjaInfoCard"]') ) {
       options.parts = undefined;
+    }
+    if ( !hardcoreEnabled(this.actor) ) {
+      if ( options.tab === "hardcore" ) options.tab = "details";
+      if ( this.tabGroups.primary === "hardcore" ) this.tabGroups.primary = "details";
     }
     // Open at the existing minimum size, even if a larger size was previously saved.
     if ( options.isFirstRender && !this.actor.limited ) {
@@ -75,6 +89,12 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     context = await super._preparePartContext(partId, context, options);
     if ( partId === "ninjaInfoCard" ) {
       context.infoCard = prepareNinjaInfoCard(this.actor, { editable: this.isEditable, editMode: this.isEditMode });
+    }
+    if ( partId === "hardcore" ) {
+      context.hardcoreRegions = HARDCORE_BODY_REGIONS.map(region => ({
+        ...region, selected: region === this.#hardcoreSelection
+      }));
+      context.hardcoreSelectionLabel = this.#hardcoreSelection?.label ?? "N5EB.Hardcore.SelectBodyPart";
     }
     return context;
   }
@@ -294,6 +314,31 @@ export default class N5eCustomCharacterSheet extends CharacterActorSheet {
     this._layoutInventory();
     this._layoutItemSections();
     this._syncDeathOverlay();
+    this.#bindHardcorePart();
+  }
+
+  #bindHardcorePart() {
+    const part = this.element.querySelector('[data-application-part="hardcore"]');
+    if ( part === this.#hardcorePart ) return;
+    this.#hardcorePart = part;
+    if ( !part ) return;
+    const activate = event => {
+      const control = event.target.closest?.(".hardcore-region");
+      if ( !control || (event.type === "keydown" && !["Enter", " "].includes(event.key)) ) return;
+      event.preventDefault();
+      if ( event.repeat ) return;
+      const region = HARDCORE_BODY_REGIONS.find(entry => entry.id === control.dataset.region);
+      if ( !region ) return;
+      this.#hardcoreSelection = this.#hardcoreSelection === region ? undefined : region;
+      for ( const path of part.querySelectorAll(".hardcore-region") ) {
+        path.setAttribute("aria-pressed", String(path.dataset.region === this.#hardcoreSelection?.id));
+      }
+      part.querySelector(".hardcore-selection").value = game.i18n.localize(
+        this.#hardcoreSelection?.label ?? "N5EB.Hardcore.SelectBodyPart"
+      );
+    };
+    part.addEventListener("click", activate);
+    part.addEventListener("keydown", activate);
   }
 
   _disconnectNinjaTeamUpdates() {
