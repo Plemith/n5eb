@@ -275,6 +275,8 @@
 
   .sheet-header.shinobi-header {
     display: grid;
+    // Clip ornament overhang at the sheet edges and allow the tabs to overlap below.
+    overflow-x: clip;
     grid-template-columns: 232px minmax(0, 1fr);
     align-items: start;
     gap: 12px;
@@ -309,13 +311,13 @@
         // Each half of the raster composition shares the portrait coordinate space.
         left: -22px;
         top: -10px;
-        width: 300px;
+        width: @portrait-ornament-width;
         height: 230px;
         background-image: @portrait-ornament;
         background-size: 200% 100%;
         background-repeat: no-repeat;
         // The portrait ring ends at x=228. Fade only the cloud art extending toward the summary.
-        mask-image: linear-gradient(to right, #000 0, #000 254px, rgb(0 0 0 / 55%) 266px, rgb(0 0 0 / 38%) 100%);
+        mask-image: linear-gradient(to right, #000 0, #000 254px, rgb(0 0 0 / 55%) 266px, rgb(0 0 0 / 38%) 300px);
         pointer-events: none;
       }
       &::before { background-position: left center; z-index: 2; }
