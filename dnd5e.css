@@ -20938,6 +20938,78 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) nav.n5eb-header-tabs:has(> [data-tab="ninjaInfoCard"]) > [data-tab="ninjaInfoCard"] {
   flex-shrink: 0;
 }
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab {
+  padding: 8px;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 8px;
+  font-family: var(--dnd5e-font-roboto-condensed), sans-serif;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-panel {
+  min-width: 0;
+  border: 1px solid rgba(185, 155, 112, 0.45);
+  background: linear-gradient(90deg, rgba(26, 26, 30, 0.56), rgba(36, 35, 40, 0.94) 11%, rgba(28, 28, 33, 0.94) 89%, rgba(26, 26, 30, 0.56));
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  aspect-ratio: 5 / 8;
+  min-height: 345px;
+  padding: 0 8px;
+  color: #e1c6a1;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-heading,
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-selection {
+  width: 100%;
+  margin: 0;
+  padding: 7px 2px;
+  text-align: center;
+  font: 700 12px / 1.3 var(--dnd5e-font-roboto-condensed), sans-serif;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-heading {
+  border: 0;
+  border-bottom: var(--rule);
+  color: inherit;
+  text-transform: uppercase;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-selection {
+  border-top: var(--rule);
+  font-weight: 400;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-paper-doll {
+  display: block;
+  width: min(100%, 200px);
+  height: auto;
+  overflow: visible;
+  stroke-linejoin: round;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-outline {
+  fill: none;
+  stroke: #8d7f6d;
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-region {
+  fill: #433d46;
+  stroke: #433d46;
+  stroke-width: 0.65;
+  cursor: pointer;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-region:is(:hover, :focus-visible) {
+  outline: none;
+  fill: #645649;
+  stroke: #e1bd86;
+  stroke-width: 1.4;
+}
+.dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .hardcore-tab .hardcore-region[aria-pressed="true"] {
+  fill: #805831;
+  stroke: #f4cc8b;
+  stroke-width: 1.4;
+}
 .dnd5e2.sheet.actor.character.n5eb-custom-character:not(.limited) .ninja-info-card {
   padding: 10px;
   container-type: inline-size;

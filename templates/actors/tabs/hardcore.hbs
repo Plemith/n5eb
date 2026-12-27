@@ -1,0 +1,23 @@
+<section class="tab {{ tab.cssClass }} hardcore-tab" data-tab="{{ tab.id }}" data-group="{{ tab.group }}">
+    <div class="hardcore-layout">
+        <div class="hardcore-panel hardcore-body">
+            <h2 class="hardcore-heading">{{ localize "N5EB.Hardcore.Body" }}</h2>
+            <svg class="hardcore-paper-doll" viewBox="0 0 200 332" role="group"
+                 aria-label="{{ localize 'N5EB.Hardcore.Body' }}">
+                <g class="hardcore-outline" aria-hidden="true">
+                    {{#each hardcoreRegions}}
+                    <path d="{{ contour }}" {{#if mirror}}transform="translate(200 0) scale(-1 1)"{{/if}}></path>
+                    {{/each}}
+                </g>
+                {{#each hardcoreRegions}}
+                <path class="hardcore-region" d="{{ contour }}"
+                      {{#if mirror}}transform="translate(200 0) scale(-1 1)"{{/if}}
+                      data-region="{{ id }}" role="button" tabindex="0"
+                      aria-label="{{ localize label }}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}"></path>
+                {{/each}}
+            </svg>
+            <output class="hardcore-selection" aria-live="polite">{{ localize hardcoreSelectionLabel }}</output>
+        </div>
+        <div class="hardcore-panel hardcore-content"></div>
+    </div>
+</section>
