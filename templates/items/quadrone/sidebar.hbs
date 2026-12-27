@@ -27,7 +27,7 @@
     />
   </svg></div>
     </div>
-    {{#if sidebar.rarity}}
+    {{#if (and sidebar.rarity (or editable sidebar.rarity.label))}}
     {{#with sidebar.rarity}}
     <div class="item-summary-group rarity">
         {{#if @root.editable}}
