@@ -29,7 +29,6 @@
     </div>
     {{#unless concealDetails}}
     <div class="item-summary-group">
-        <h4>{{ sidebar.title }}</h4>
         <ul class="spell-block unlist sidebar-summary">
             <li><strong>{{localize "DND5E.SpellCastTime"}}:</strong> <span class="value">{{#if labels.ritualActivation}}{{labels.ritualActivation}}{{else}}{{labels.activation}}{{/if}}{{#if system.activation.condition}} ({{system.activation.condition}}){{/if}}</span></li>
             <li><strong>{{localize "DND5E.Range"}}:</strong> <span class="value">{{labels.range}}</span></li>
