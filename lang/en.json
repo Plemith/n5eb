@@ -3980,11 +3980,16 @@
     "Body": "Body",
     "SelectBodyPart": "Select a body part",
     "Head": "Head",
+    "Eyes": "Eyes",
     "Torso": "Torso",
     "LeftArm": "Left arm",
     "RightArm": "Right arm",
+    "LeftHand": "Left hand",
+    "RightHand": "Right hand",
     "LeftLeg": "Left leg",
-    "RightLeg": "Right leg"
+    "RightLeg": "Right leg",
+    "LeftFoot": "Left foot",
+    "RightFoot": "Right foot"
   },
   "InfoCard": {
     "Label": "Info Card",

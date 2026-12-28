@@ -6,11 +6,13 @@
                  aria-label="{{ localize 'N5EB.Hardcore.Body' }}">
                 <g class="hardcore-outline" aria-hidden="true">
                     {{#each hardcoreRegions}}
+                    {{#unless overlay}}
                     <path d="{{ contour }}" {{#if mirror}}transform="translate(200 0) scale(-1 1)"{{/if}}></path>
+                    {{/unless}}
                     {{/each}}
                 </g>
                 {{#each hardcoreRegions}}
-                <path class="hardcore-region" d="{{ contour }}"
+                <path class="hardcore-region{{#if extremity}} hardcore-region-extremity{{/if}}" d="{{ contour }}"
                       {{#if mirror}}transform="translate(200 0) scale(-1 1)"{{/if}}
                       data-region="{{ id }}" role="button" tabindex="0"
                       aria-label="{{ localize label }}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}"></path>
