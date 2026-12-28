@@ -889,19 +889,20 @@
       pointer-events: none;
     }
     .hardcore-region {
-      fill: #433d46;
-      stroke: #433d46;
+      --hardcore-region-color: #433d46;
+      fill: var(--hardcore-region-color);
+      stroke: var(--hardcore-region-color);
       stroke-width: 0.65;
       cursor: pointer;
 
+      &.hardcore-region-extremity { --hardcore-region-color: #554b53; }
+      &[data-region="eyes"] { --hardcore-region-color: #746673; }
       &:focus { outline: none; box-shadow: none; }
       &:is(:hover, :focus-visible) {
-        fill: #645649;
-        stroke: #645649;
+        --hardcore-region-color: #645649;
       }
       &[aria-pressed="true"] {
-        fill: #805831;
-        stroke: #805831;
+        --hardcore-region-color: #805831;
       }
       &:focus-visible { filter: brightness(1.24); }
     }
