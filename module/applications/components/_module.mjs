@@ -12,6 +12,7 @@ import IconElement from "./icon.mjs";
 import InventoryElement from "./inventory.mjs";
 import ItemListControlsElement from "./item-list-controls.mjs";
 import ProficiencyCycleElement from "./proficiency-cycle.mjs";
+import SkillActionsElement from "./skill-actions.mjs";
 import SlideToggleElement from "./slide-toggle.mjs";
 
 window.customElements.define(CopyableTextElement.tagName, CopyableTextElement);
@@ -27,10 +28,11 @@ window.customElements.define(FiligreeBoxElement.tagName, FiligreeBoxElement);
 window.customElements.define(FilterStateElement.tagName, FilterStateElement);
 window.customElements.define(ItemListControlsElement.tagName, ItemListControlsElement);
 window.customElements.define(ProficiencyCycleElement.tagName, ProficiencyCycleElement);
+window.customElements.define(SkillActionsElement.tagName, SkillActionsElement);
 window.customElements.define(SlideToggleElement.tagName, SlideToggleElement);
 
 export {
   ActivitiesElement, AdoptedStyleSheetMixin, CopyableTextElement, CheckboxElement, DamageApplicationElement,
   EffectApplicationElement, EffectsElement, EnchantmentApplicationElement, FiligreeBoxElement, FilterStateElement,
-  IconElement, InventoryElement, ItemListControlsElement, ProficiencyCycleElement, SlideToggleElement
+  IconElement, InventoryElement, ItemListControlsElement, ProficiencyCycleElement, SkillActionsElement, SlideToggleElement
 };

@@ -3973,6 +3973,7 @@
   }
 },
 "N5EB": {
+  "SkillActions": "Skill Actions",
   "Hardcore": {
     "SettingName": "Hardcore Mode",
     "SettingHint": "Show the Hardcore tab on the N5eB character sheet.",
