@@ -35785,6 +35785,69 @@ class BaseCheckActivityData extends BaseActivityData {
 }
 
 /**
+ * Skill actions available from character sheets.
+ */
+const skillActions = new Map([
+  ["MaintainBalance", { skill: "acr", ability: "dex", activation: "action", proneOnFailure: true }],
+  ["CatFall", { skill: "acr", ability: "dex", activation: "reaction", proficient: true }],
+  ["SqueezeThrough", { skill: "acr", ability: "dex", activation: "action", proficient: true }]
+]);
+
+/**
+ * Whether an actor can use a skill action.
+ */
+function canUseSkillAction(actor, action) {
+  return !!actor?.isOwner && (!action.proficient || (actor.system.skills?.[action.skill]?.value >= 1));
+}
+
+/**
+ * Use a temporary feature with a native Check activity, without adding it to the actor's items.
+ */
+async function useSkillAction(actor, key, dc, event) {
+  const action = skillActions.get(key);
+  if ( !action || !canUseSkillAction(actor, action) ) return;
+
+  const id = foundry.utils.randomID();
+  const activityId = foundry.utils.randomID();
+  const name = game.i18n.localize(`N5EB.SkillAction.${key}.Label`);
+  const description = game.i18n.localize(`N5EB.SkillAction.${key}.Description`);
+  const html = `<p>${foundry.utils.escapeHTML(description)}</p>`;
+  const item = new Item.implementation({
+    _id: id, name, type: "feat", img: CONFIG.DND5E.skills[action.skill].icon,
+    flags: { n5eb: { skillAction: key } },
+    system: {
+      description: { value: html, chat: html },
+      activities: {
+        [activityId]: {
+          _id: activityId, type: "check",
+          activation: { type: action.activation, value: 1 },
+          check: { ability: action.ability, associated: [action.skill], dc: { formula: dc ? String(dc) : "" } }
+        }
+      }
+    }
+  }, { parent: actor });
+  item.prepareFinalAttributes();
+
+  // Chat needs a copy of the source to resolve the temporary feature after it goes out of scope.
+  return item.system.activities.get(activityId).use({ event }, {}, {
+    data: { flags: { n5eb: { item: { data: item.toObject() } } } }
+  });
+}
+
+/**
+ * Roll a skill action for the character who used it and resolve any explicit failed-check effect.
+ */
+async function rollSkillAction(actor, action, target, event) {
+  if ( !canUseSkillAction(actor, action) ) return;
+  const rolls = await actor.rollSkill({ event, target, ability: action.ability, skill: action.skill }, {
+    options: { chooseAbility: false }
+  });
+  if ( action.proneOnFailure && rolls?.[0]?.isFailure ) {
+    await actor.toggleStatusEffect("prone", { active: true });
+  }
+}
+
+/**
  * Activity for making ability checks.
  */
 class CheckActivity extends ActivityMixin(BaseCheckActivityData) {
@@ -35826,7 +35889,8 @@ class CheckActivity extends ActivityMixin(BaseCheckActivityData) {
       const ability = CONFIG.DND5E.abilities[abilityKey]?.label;
       const checkType = (associated in CONFIG.DND5E.skills) ? "skill"
         : (associated in CONFIG.DND5E.tools) ? "tool": "ability";
-      const dataset = { ability: abilityKey, action: "rollCheck", visibility: "all" };
+      const dataset = { ability: abilityKey, action: "rollCheck" };
+      if ( !skillActions.has(this.item.getFlag("n5eb", "skillAction")) ) dataset.visibility = "all";
       if ( dc ) dataset.dc = dc;
       if ( checkType !== "ability" ) dataset[checkType] = associated;
 
@@ -35872,6 +35936,12 @@ class CheckActivity extends ActivityMixin(BaseCheckActivityData) {
    * @param {ChatMessage5e} message  Message associated with the activation.
    */
   static async #rollCheck(event, target, message) {
+    const skillAction = skillActions.get(this.item.getFlag("n5eb", "skillAction"));
+    if ( skillAction ) {
+      const dc = Number(target.dataset.dc);
+      return rollSkillAction(message.getAssociatedActor(), skillAction, dc || this.check.dc.value, event);
+    }
+
     const targets = getSceneTargets();
     if ( !targets.length && game.user.character ) targets.push(game.user.character);
     if ( !targets.length ) ui.notifications.warn("DND5E.ActionWarningNoToken", { localize: true });
@@ -84249,29 +84319,69 @@ class ProficiencyCycleElement extends AdoptedStyleSheetMixin(
 const TooltipManager$1 = foundry.helpers.interaction.TooltipManager.implementation;
 
 /**
- * A skill row button whose hover tooltip dismisses on press.
+ * A skill row button with a hover label and an optional action picker.
  */
 class SkillActionsElement extends HTMLElement {
   static tagName = "n5eb-skill-actions";
 
   #hoverTimer;
+  #listeners;
 
-  constructor() {
-    super();
-    this.addEventListener("pointerenter", event => this.#scheduleTooltip(event));
+  get #actor() {
+    return foundry.applications.instances.get(this.closest(".application")?.id)?.actor;
+  }
+
+  connectedCallback() {
+    const button = this.querySelector(":scope > .gold-button");
+    if ( !button ) return;
+    this.#listeners = new AbortController();
+    const options = { signal: this.#listeners.signal };
+    button.addEventListener("pointerenter", event => this.#scheduleTooltip(event, button), options);
     for ( const type of ["pointerleave", "pointerdown", "pointercancel", "click"] ) {
-      this.addEventListener(type, () => this.#dismissTooltip());
+      button.addEventListener(type, () => this.#dismissTooltip(), options);
     }
+
+    const popup = this.querySelector(":scope > .skill-actions-popover");
+    if ( !popup ) return;
+    button.popoverTargetElement = popup;
+    popup.addEventListener("toggle", event => {
+      if ( event.newState === "open" ) this.#positionPopup(button, popup);
+      else delete popup.dataset.placement;
+    }, options);
+    popup.addEventListener("click", event => this.#selectAction(event, popup), options);
+    const dcInput = popup.querySelector('input[type="number"]');
+    dcInput.addEventListener("change", event => event.stopPropagation(), options);
+    dcInput.addEventListener("keydown", event => {
+      if ( event.key !== "Enter" ) return;
+      event.preventDefault();
+      popup.querySelector(".skill-action-use").click();
+    }, options);
+    popup.querySelector(".skill-action-use").addEventListener("click", event => {
+      if ( !dcInput.reportValidity() ) return;
+      const card = popup.querySelector('.skill-action-card[aria-pressed="true"]');
+      const key = card?.dataset.skillAction;
+      if ( !key ) return;
+      popup.hidePopover();
+      useSkillAction(this.#actor, key, dcInput.valueAsNumber, event).catch(error => {
+        Hooks.onError("SkillActionsElement#use", error, { log: "error", notify: "error" });
+      });
+    }, options);
+    this.ownerDocument.addEventListener("scroll", event => {
+      if ( event.target.contains?.(button) && popup.matches(":popover-open") ) popup.hidePopover();
+    }, { ...options, capture: true });
+    this.ownerDocument.defaultView.addEventListener("resize", () => {
+      if ( popup.matches(":popover-open") ) this.#positionPopup(button, popup);
+    }, options);
   }
 
   disconnectedCallback() {
+    this.#listeners?.abort();
     this.#dismissTooltip();
   }
 
-  #scheduleTooltip(event) {
+  #scheduleTooltip(event, button) {
     if ( event.buttons || (event.pointerType === "touch") ) return;
-    const button = this.querySelector("button");
-    if ( !button ) return;
+    if ( button.popoverTargetElement?.matches(":popover-open") ) return;
     this.#hoverTimer = setTimeout(() => {
       game.tooltip.activate(button, { text: button.ariaLabel, direction: "RIGHT" });
     }, TooltipManager$1.TOOLTIP_ACTIVATION_MS);
@@ -84280,6 +84390,43 @@ class SkillActionsElement extends HTMLElement {
   #dismissTooltip() {
     clearTimeout(this.#hoverTimer);
     if ( game.tooltip?.element && this.contains(game.tooltip.element) ) game.tooltip.deactivate();
+  }
+
+  #positionPopup(button, popup) {
+    const { clientWidth, clientHeight } = this.ownerDocument.documentElement;
+    const { left, width, top, bottom } = button.getBoundingClientRect();
+    const center = left + width / 2;
+    const margin = 8;
+    const gap = 9;
+    const spaceAbove = top - gap - margin;
+    const spaceBelow = clientHeight - bottom - gap - margin;
+    const above = (spaceAbove >= 160) || (spaceAbove >= spaceBelow);
+    const popupLeft = Math.clamp(center - popup.offsetWidth / 2, margin, clientWidth - popup.offsetWidth - margin);
+
+    popup.style.left = `${popupLeft}px`;
+    popup.style.top = above ? "auto" : `${bottom + gap}px`;
+    popup.style.bottom = above ? `${clientHeight - top + gap}px` : "auto";
+    popup.style.setProperty("--skill-actions-tail-offset", `${center - popupLeft}px`);
+    popup.style.setProperty("--skill-actions-max-height", `${above ? spaceAbove : spaceBelow}px`);
+    popup.dataset.placement = above ? "above" : "below";
+  }
+
+  #selectAction(event, popup) {
+    const card = event.target.closest(".skill-action-card");
+    if ( !card ) return;
+    const selected = popup.querySelector('.skill-action-card[aria-pressed="true"]');
+    selected?.setAttribute("aria-pressed", "false");
+    const description = popup.querySelector(".skill-action-description");
+    const controls = popup.querySelector(".skill-action-controls");
+    controls.hidden = selected === card;
+    if ( controls.hidden ) description.textContent = "";
+    else {
+      card.setAttribute("aria-pressed", "true");
+      const key = card.dataset.skillAction;
+      description.textContent = game.i18n.localize(`N5EB.SkillAction.${key}.Description`);
+      controls.querySelector("input").value = "";
+      controls.querySelector("button").disabled = !canUseSkillAction(this.#actor, skillActions.get(key));
+    }
   }
 }
 

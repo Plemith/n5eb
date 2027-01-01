@@ -3974,6 +3974,23 @@
 },
 "N5EB": {
   "SkillActions": "Skill Actions",
+  "SkillAction": {
+    "AnyProficiency": "No proficiency required",
+    "RequiresProficiency": "Proficiency required",
+    "DC": "Check DC (optional)",
+    "MaintainBalance": {
+      "Label": "Maintain Balance",
+      "Description": "As an action, make a Dexterity (Acrobatics) check when you enter or start your turn on a slippery, narrow, or otherwise difficult surface. Use the GM’s DC or the jutsu’s save DC if it created the hazard. On a success, move normally across the surface until the end of the turn. On a failure, you fall prone."
+    },
+    "CatFall": {
+      "Label": "Cat Fall",
+      "Description": "As a reaction when you fall more than 10 feet and would take damage, make an Acrobatics check to lessen the impact. The GM sets the DC by distance: Easy at 10–30 feet, Medium at 30–50 feet, Hard at 50–70 feet, and Very Hard at 70 feet or more."
+    },
+    "SqueezeThrough": {
+      "Label": "Squeeze Through",
+      "Description": "As an action, make a Dexterity (Acrobatics) check against a DC set by the GM to squeeze through a particularly tight gap sized for a creature one size category smaller than you."
+    }
+  },
   "Hardcore": {
     "SettingName": "Hardcore Mode",
     "SettingHint": "Show the Hardcore tab on the N5eB character sheet.",
