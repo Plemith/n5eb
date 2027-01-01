@@ -12,7 +12,7 @@
             <ul>
                 {{#each skills}}
                 {{> ".skill-prof" path=(concat "system.skills." key) config="DND5E.SkillConfigure"
-                    type="skill" hasPassive=true roll="skill-name" }}
+                    type="skill" hasPassive=true roll="skill-name" showSkillActions=true }}
                 {{/each}}
             </ul>
         </filigree-box>
@@ -245,6 +245,13 @@
     </button>
     {{else if hasPassive}}
     <div class="passive">{{ passive }}</div>
+    {{/if}}
+    {{#if showSkillActions}}
+    <n5eb-skill-actions>
+        <button type="button" class="gold-button" aria-label="{{ localize 'N5EB.SkillActions' }}">
+            <i class="fas fa-star" inert></i>
+        </button>
+    </n5eb-skill-actions>
     {{/if}}
 </li>
 {{/inline}}

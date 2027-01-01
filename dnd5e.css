@@ -21328,4 +21328,7 @@ document-embed.spells ul li {
   text-align: center;
   overflow-wrap: anywhere;
 }
+.dnd5e2.sheet.actor.character .skills n5eb-skill-actions {
+  flex: none;
+}
 /*# sourceMappingURL=dnd5e.css.map */
