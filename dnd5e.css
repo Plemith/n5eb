@@ -21331,4 +21331,15 @@ document-embed.spells ul li {
 .dnd5e2.sheet.actor.character .skills n5eb-skill-actions {
   flex: none;
 }
+.dnd5e2.sheet.actor.character .skills n5eb-skill-actions > .gold-button {
+  width: var(--font-size-14);
+  height: var(--font-size-14);
+  padding: 0;
+  border-radius: 2px;
+  font-size: var(--font-size-8);
+}
+.dnd5e2.sheet.actor.character .skills n5eb-skill-actions > .gold-button::after {
+  inset: 1px;
+  border-radius: 1px;
+}
 /*# sourceMappingURL=dnd5e.css.map */
