@@ -13,4 +13,110 @@
       border-radius: 1px;
     }
   }
+
+  .skill-actions-popover {
+    --skill-actions-border: color-mix(in srgb, var(--dnd5e-color-gold) 55%, transparent);
+    --skill-actions-background: color-mix(in srgb, var(--dnd5e-background-card) 94%, var(--dnd5e-color-black));
+    box-sizing: border-box;
+    position: fixed;
+    inset: auto;
+    width: 298px;
+    max-width: calc(100% - 16px);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 1px solid var(--skill-actions-border);
+    border-radius: 5px;
+    background: var(--skill-actions-background);
+    color: var(--color-text-primary);
+    box-shadow: 0 4px 12px var(--dnd5e-shadow-45);
+
+    &:not([data-placement]) { visibility: hidden; }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: clamp(8px, var(--skill-actions-tail-offset), calc(100% - 8px));
+      bottom: -6px;
+      width: 10px;
+      height: 10px;
+      transform: translateX(-50%) rotate(45deg);
+      background: var(--skill-actions-background);
+      border-right: 1px solid var(--skill-actions-border);
+      border-bottom: 1px solid var(--skill-actions-border);
+      pointer-events: none;
+    }
+
+    &[data-placement="below"]::after {
+      top: -6px;
+      bottom: auto;
+      transform: translateX(-50%) rotate(225deg);
+    }
+  }
+
+  .skill-actions-content {
+    max-height: var(--skill-actions-max-height);
+    overflow: auto;
+    padding: 7px;
+  }
+
+  .skill-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .skill-action-card {
+    display: grid;
+    place-content: center;
+    min-width: 0;
+    min-height: 36px;
+    height: auto;
+    margin: 0;
+    padding: 4px 5px;
+    border: 1px solid var(--skill-actions-border);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--dnd5e-color-gold) 6%, var(--skill-actions-background));
+    color: var(--color-text-primary);
+    font: 700 var(--font-size-13) / 1.2 var(--dnd5e-font-roboto-condensed);
+    text-align: center;
+
+    &:is(:hover, :focus-visible, [aria-pressed="true"]) {
+      background: color-mix(in srgb, var(--dnd5e-color-gold) 16%, var(--skill-actions-background));
+    }
+
+    small {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-10);
+      font-weight: normal;
+    }
+  }
+
+  .skill-action-description {
+    margin: 7px 0 0;
+    padding: 7px 3px 1px;
+    border-top: 1px solid var(--skill-actions-border);
+    font-size: var(--font-size-12);
+    line-height: 1.35;
+
+    &:empty { display: none; }
+  }
+
+  .skill-action-controls:not([hidden]) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: var(--font-size-11);
+    }
+
+    input { width: 54px; }
+    > button { width: auto; padding-inline: 10px; }
+  }
 }

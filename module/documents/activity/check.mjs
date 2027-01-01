@@ -1,6 +1,7 @@
 import CheckSheet from "../../applications/activity/check-sheet.mjs";
 import BaseCheckActivityData from "../../data/activity/check-data.mjs";
 import * as Trait from "../../documents/actor/trait.mjs";
+import { rollSkillAction, skillActions } from "../../skill-actions.mjs";
 import { getSceneTargets } from "../../utils.mjs";
 import ActivityMixin from "./mixin.mjs";
 
@@ -46,7 +47,8 @@ export default class CheckActivity extends ActivityMixin(BaseCheckActivityData) 
       const ability = CONFIG.DND5E.abilities[abilityKey]?.label;
       const checkType = (associated in CONFIG.DND5E.skills) ? "skill"
         : (associated in CONFIG.DND5E.tools) ? "tool": "ability";
-      const dataset = { ability: abilityKey, action: "rollCheck", visibility: "all" };
+      const dataset = { ability: abilityKey, action: "rollCheck" };
+      if ( !skillActions.has(this.item.getFlag("n5eb", "skillAction")) ) dataset.visibility = "all";
       if ( dc ) dataset.dc = dc;
       if ( checkType !== "ability" ) dataset[checkType] = associated;
 
@@ -92,6 +94,12 @@ export default class CheckActivity extends ActivityMixin(BaseCheckActivityData) 
    * @param {ChatMessage5e} message  Message associated with the activation.
    */
   static async #rollCheck(event, target, message) {
+    const skillAction = skillActions.get(this.item.getFlag("n5eb", "skillAction"));
+    if ( skillAction ) {
+      const dc = Number(target.dataset.dc);
+      return rollSkillAction(message.getAssociatedActor(), skillAction, dc || this.check.dc.value, event);
+    }
+
     const targets = getSceneTargets();
     if ( !targets.length && game.user.character ) targets.push(game.user.character);
     if ( !targets.length ) ui.notifications.warn("DND5E.ActionWarningNoToken", { localize: true });
