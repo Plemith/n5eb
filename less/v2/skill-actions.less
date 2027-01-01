@@ -1,3 +1,16 @@
 .dnd5e2.sheet.actor.character .skills n5eb-skill-actions {
   flex: none;
+
+  > .gold-button {
+    width: var(--font-size-14);
+    height: var(--font-size-14);
+    padding: 0;
+    border-radius: 2px;
+    font-size: var(--font-size-8);
+
+    &::after {
+      inset: 1px;
+      border-radius: 1px;
+    }
+  }
 }
