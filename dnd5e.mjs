@@ -35837,11 +35837,11 @@ async function useSkillAction(actor, key, dc, event) {
 /**
  * Roll a skill action for the character who used it and resolve any explicit failed-check effect.
  */
-async function rollSkillAction(actor, action, target, event) {
+async function rollSkillAction(actor, action, target, event, messageId) {
   if ( !canUseSkillAction(actor, action) ) return;
   const rolls = await actor.rollSkill({ event, target, ability: action.ability, skill: action.skill }, {
     options: { chooseAbility: false }
-  });
+  }, { data: { flags: { n5eb: { originatingMessage: messageId } } } });
   if ( action.proneOnFailure && rolls?.[0]?.isFailure ) {
     await actor.toggleStatusEffect("prone", { active: true });
   }
@@ -35939,7 +35939,7 @@ class CheckActivity extends ActivityMixin(BaseCheckActivityData) {
     const skillAction = skillActions.get(this.item.getFlag("n5eb", "skillAction"));
     if ( skillAction ) {
       const dc = Number(target.dataset.dc);
-      return rollSkillAction(message.getAssociatedActor(), skillAction, dc || this.check.dc.value, event);
+      return rollSkillAction(message.getAssociatedActor(), skillAction, dc || this.check.dc.value, event, message.id);
     }
 
     const targets = getSceneTargets();
@@ -89827,8 +89827,15 @@ class ChatMessage5e extends ChatMessage {
   }
 }
 
+const LINKED_ROLL_ACTIONS = new Map([
+  ["attack", "rollAttack"],
+  ["save", "rollSave"],
+  ["damage", "rollDamage"],
+  ["skill", "rollCheck"]
+]);
+
 /**
- * Custom implementation of the chat log to support tray states and linked combat rolls.
+ * Custom implementation of the chat log to support tray states and linked activity rolls.
  */
 class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
   /**
@@ -89970,7 +89977,7 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
   /* -------------------------------------------- */
 
   /**
-   * Group visible native attack, save and damage results by the activity message that originated them.
+   * Group visible native roll results by the activity message that originated them.
    * Each column is filled in chronological log order. Native documents and roll handlers are retained.
    * @param {HTMLElement} log  The chat log.
    */
@@ -89983,7 +89990,8 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
     for ( const source of cards ) {
       const message = game.messages.get(source.dataset.messageId);
       const type = message?.getFlag("n5eb", "roll.type");
-      if ( !["attack", "save", "damage"].includes(type) || !message.isContentVisible ) continue;
+      const action = LINKED_ROLL_ACTIONS.get(type);
+      if ( !action || !message.isContentVisible ) continue;
       const origin = message.getFlag("n5eb", "originatingMessage");
       if ( !origin ) continue;
       const parent = byId.get(origin);
@@ -89993,9 +90001,10 @@ class ChatLog5e extends foundry.applications.sidebar.tabs.ChatLog {
       if ( message.blind !== original.blind
         || [...message.whisper].sort().join() !== [...original.whisper].sort().join() ) continue;
       const buttons = parent.querySelector(".activation-card > .card-buttons");
-      if ( !buttons?.querySelector('[data-action="rollAttack"], [data-action="rollSave"]') ) continue;
-      const action = { attack: "rollAttack", save: "rollSave", damage: "rollDamage" }[type];
-      if ( !buttons.querySelector(`[data-action="${action}"]`) ) continue;
+      if ( !buttons?.querySelector(`[data-action="${action}"]`) ) continue;
+      if ( (type === "damage") && !buttons.querySelector('[data-action="rollAttack"], [data-action="rollSave"]') ) {
+        continue;
+      }
       if ( !source.querySelector(":scope > .message-content") && !this.#linkedRolls.has(source) ) continue;
       if ( !this.#linkedRolls.has(source) && !this.#isRollAnimationReady(source, log) ) continue;
 

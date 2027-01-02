@@ -17660,7 +17660,7 @@ enchantment-application .count-area {
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .evaluation .target .name {
   font-size: 12px;
 }
-/* Paired attack, save and damage results linked to the original activity card. */
+/* Roll results linked to the original activity card. */
 :is(.chat-popout, #chat-log, .chat-log) > .message.n5eb-linked-roll-source {
   display: none;
 }
@@ -17694,6 +17694,9 @@ enchantment-application .count-area {
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell.damage > .message-content > .dice-roll {
   grid-column: 2;
+}
+:is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell.skill > .message-content > .dice-roll {
+  grid-column: 1 / -1;
 }
 :is(.chat-popout, #chat-log, .chat-log) .message.n5eb-compact-chat .n5eb-combat-rolls .n5eb-combat-roll-cell .chat-card > .description {
   display: none;
