@@ -97,7 +97,10 @@ export default class CheckActivity extends ActivityMixin(BaseCheckActivityData) 
     const skillAction = skillActions.get(this.item.getFlag("n5eb", "skillAction"));
     if ( skillAction ) {
       const dc = Number(target.dataset.dc);
-      return rollSkillAction(message.getAssociatedActor(), skillAction, dc || this.check.dc.value, event, message.id);
+      return rollSkillAction(message.getAssociatedActor(), skillAction, {
+        skill: this.check.associated.first(), ability: this.check.ability,
+        target: skillAction.dc ?? (dc || this.check.dc.value), event, messageId: message.id
+      });
     }
 
     const targets = getSceneTargets();

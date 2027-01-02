@@ -1,4 +1,6 @@
-import { canUseSkillAction, skillActions, useSkillAction } from "../../skill-actions.mjs";
+import {
+  canUseSkillAction, getSkillActionChecks, getSkillActionKeys, skillActions, useSkillAction
+} from "../../skill-actions.mjs";
 
 const TooltipManager = foundry.helpers.interaction.TooltipManager.implementation;
 
@@ -26,15 +28,22 @@ export default class SkillActionsElement extends HTMLElement {
     }
 
     const popup = this.querySelector(":scope > .skill-actions-popover");
-    if ( !popup ) return;
+    const keys = getSkillActionKeys(this.dataset.skill);
+    if ( !popup || !keys.length ) return;
+    this.#renderCards(popup, keys);
     button.popoverTargetElement = popup;
     popup.addEventListener("toggle", event => {
-      if ( event.newState === "open" ) this.#positionPopup(button, popup);
+      if ( event.newState === "open" ) {
+        this.#positionPopup(button, popup);
+        const selected = popup.querySelector('.skill-action-card[aria-pressed="true"]');
+        if ( selected ) popup.querySelector(".skill-action-use").disabled
+          = !canUseSkillAction(this.#actor, skillActions.get(selected.dataset.skillAction));
+      }
       else delete popup.dataset.placement;
     }, options);
     popup.addEventListener("click", event => this.#selectAction(event, popup), options);
     const dcInput = popup.querySelector('input[type="number"]');
-    dcInput.addEventListener("change", event => event.stopPropagation(), options);
+    popup.addEventListener("change", event => event.stopPropagation(), options);
     dcInput.addEventListener("keydown", event => {
       if ( event.key !== "Enter" ) return;
       event.preventDefault();
@@ -44,9 +53,11 @@ export default class SkillActionsElement extends HTMLElement {
       if ( !dcInput.reportValidity() ) return;
       const card = popup.querySelector('.skill-action-card[aria-pressed="true"]');
       const key = card?.dataset.skillAction;
-      if ( !key ) return;
+      if ( !key || !canUseSkillAction(this.#actor, skillActions.get(key)) ) return;
       popup.hidePopover();
-      useSkillAction(this.#actor, key, dcInput.valueAsNumber, event).catch(error => {
+      useSkillAction(this.#actor, key, {
+        dc: dcInput.valueAsNumber, checkIndex: popup.querySelector("select").selectedIndex, event
+      }).catch(error => {
         Hooks.onError("SkillActionsElement#use", error, { log: "error", notify: "error" });
       });
     }, options);
@@ -95,6 +106,26 @@ export default class SkillActionsElement extends HTMLElement {
     popup.dataset.placement = above ? "above" : "below";
   }
 
+  #renderCards(popup, keys) {
+    const cards = keys.map(key => {
+      const action = skillActions.get(key);
+      const button = this.ownerDocument.createElement("button");
+      const label = this.ownerDocument.createElement("span");
+      const tier = this.ownerDocument.createElement("small");
+      const requirement = action.mastery ? "RequiresMastery"
+        : action.proficient ? "RequiresProficiency" : "AnyProficiency";
+      button.type = "button";
+      button.className = "skill-action-card";
+      button.dataset.skillAction = key;
+      button.setAttribute("aria-pressed", "false");
+      label.textContent = game.i18n.localize(`N5EB.SkillAction.${key}.Label`);
+      tier.textContent = game.i18n.localize(`N5EB.SkillAction.${requirement}`);
+      button.append(label, tier);
+      return button;
+    });
+    popup.querySelector(".skill-actions-grid").replaceChildren(...cards);
+  }
+
   #selectAction(event, popup) {
     const card = event.target.closest(".skill-action-card");
     if ( !card ) return;
@@ -107,9 +138,28 @@ export default class SkillActionsElement extends HTMLElement {
     else {
       card.setAttribute("aria-pressed", "true");
       const key = card.dataset.skillAction;
+      const action = skillActions.get(key);
       description.textContent = game.i18n.localize(`N5EB.SkillAction.${key}.Description`);
-      controls.querySelector("input").value = "";
-      controls.querySelector("button").disabled = !canUseSkillAction(this.#actor, skillActions.get(key));
+      controls.querySelector("button").disabled = !canUseSkillAction(this.#actor, action);
+      const dcLabel = controls.querySelector(".skill-action-dc");
+      const input = dcLabel.querySelector("input");
+      dcLabel.hidden = action.utility === true;
+      dcLabel.querySelector("span").textContent = game.i18n.localize(action.dc
+        ? "DND5E.AbbreviationDC" : "N5EB.SkillAction.DC");
+      input.value = action.dc ?? "";
+      input.readOnly = !!action.dc;
+      const choices = controls.querySelector(".skill-action-check-choice");
+      const checks = getSkillActionChecks(action);
+      choices.hidden = checks.length < 2;
+      const options = checks.map(check => {
+        const option = this.ownerDocument.createElement("option");
+        option.textContent = game.i18n.format("EDITOR.DND5E.Inline.SpecificCheck", {
+          ability: CONFIG.DND5E.abilities[check.ability].label,
+          type: CONFIG.DND5E.skills[check.skill].label
+        });
+        return option;
+      });
+      choices.querySelector("select").replaceChildren(...options);
     }
   }
 }

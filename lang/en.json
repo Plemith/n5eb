@@ -3977,6 +3977,8 @@
   "SkillAction": {
     "AnyProficiency": "No proficiency required",
     "RequiresProficiency": "Proficiency required",
+    "RequiresMastery": "Mastery required",
+    "CheckChoice": "Check",
     "DC": "Check DC (optional)",
     "MaintainBalance": {
       "Label": "Maintain Balance",
@@ -3989,6 +3991,214 @@
     "SqueezeThrough": {
       "Label": "Squeeze Through",
       "Description": "As an action, make a Dexterity (Acrobatics) check against a DC set by the GM to squeeze through a particularly tight gap sized for a creature one size category smaller than you."
+    },
+    "CalmAnimal": {
+      "Label": "Calm Animal",
+      "Description": "As a reaction, try to calm a hostile beast that can see and hear you before anyone attacks or deals damage. Make a Wisdom (Animal Handling) check against DC 8 + the target’s level. Success makes the beast non-hostile and may persuade it to leave your party alone. Aggressive or hostile actions invalidate this attempt. Once anyone initiates combat, deals damage, or harms the beast, its non-hostile disposition ends."
+    },
+    "TameAnimal": {
+      "Label": "Tame Animal",
+      "Description": "As an action while grappling with or interacting with a hostile beast or one below 25% HP, make a Wisdom (Animal Handling) check against DC 12 + the target’s level. On success the beast respects your strength and follows only your commands, which you can issue as a bonus action. It will flee rather than risk its life to protect you, and it leaves if you tame another creature."
+    },
+    "TrainAnimal": {
+      "Label": "Train Animal",
+      "Description": "Spend one week of downtime and pass a DC 25 Wisdom (Animal Handling) check to train a beast you have tamed or bonded with. It learns one Taijutsu or Bukijutsu, using its natural weapons in place of the weapon component for a Bukijutsu. A beast can learn only one jutsu this way. A trained creature does not leave unless you have more than two tamed creatures at once. You can call back one that left over a Full Rest."
+    },
+    "Trip": {
+      "Label": "Trip",
+      "Description": "As part of an unarmed weapon attack, after hitting you can forgo its unarmed or weapon damage to trip the target. Contest your Strength (Athletics) check against the target’s Dexterity (Acrobatics) check. If you win, the target falls Prone."
+    },
+    "Grapple": {
+      "Label": "Grapple",
+      "Description": "As an action, contest your Strength (Athletics) check against the target’s choice of Strength (Athletics) or Dexterity (Acrobatics). If your result is higher, the target is Grappled. It can spend an action to repeat the contest and escape on a win. You can Shove a creature you have Grappled or Restrained. Moving that creature more than 5 feet away from you immediately ends the condition.\n\nWith at least one Athletics Mastery rank, winning by 10 or more Restrains the target instead. A target Restrained this way can still try to escape, but makes its escape attempt at disadvantage."
+    },
+    "Shove": {
+      "Label": "Shove",
+      "Description": "Replace one attack of your Attack action with a Strength (Athletics) check contested by the target’s Strength (Athletics), Strength (Martial Arts), or Dexterity (Acrobatics). A target you already Grappled or Restrained cannot use Acrobatics. On a win push it 5 feet in any direction, or 10 feet if you win by at least 10.\n\nWith Athletics proficiency, push it 5 feet × your Strength modifier on a win. If you win by 10 or more, add 5 feet for every 5 points of difference. With at least one Athletics Mastery rank, use 10 feet × your Strength modifier instead, and add 10 feet per 5 points of difference when you win by at least 10."
+    },
+    "Disarm": {
+      "Label": "Disarm",
+      "Description": "Replace one attack of your Attack action with a Strength (Athletics) check contested by the target’s choice of Strength (Athletics) or Dexterity (Sleight of Hand). On a win you knock an item from either hand and it falls to the ground. If you win by 10 or more, knock it 10 feet or farther away instead."
+    },
+    "MaintainFocus": {
+      "Label": "Maintain Focus",
+      "Description": "As an action while concentrating on a jutsu, make a Constitution (Chakra Control) check against that jutsu’s save DC. On a success you do not need to make Chakra Control checks to maintain concentration until the start of your next turn."
+    },
+    "SuppressChakra": {
+      "Label": "Suppress Chakra",
+      "Description": "Focus for 1 minute and record the result of a Constitution (Chakra Control) check. Creatures whose passive Perception is lower cannot see your chakra with Chakra Sight. Effects that detect chakra signatures, such as Sensing Technique or Kagura’s Mind Eye, reveal you only if the creature beats your recorded result with Search.\n\nThe suppression lasts 10 minutes or until you spend chakra or a chakra-like resource, such as White Chakra, Uzumaki Cells, calories, or Sage Chakra. After 10 minutes you can repeat the check to continue, taking a cumulative −2 penalty each time until you stop suppressing your chakra."
+    },
+    "DrawReserves": {
+      "Label": "Draw Reserves",
+      "Description": "Focus for 10 minutes and make a DC 20 Constitution (Chakra Control) check. On a success, you can spend 1 Chakra Die and regain its result as chakra. You can spend one additional die for every 5 points by which you exceed the DC."
+    },
+    "BasicRepair": {
+      "Label": "Basic Repair",
+      "Description": "With access to a weaponsmith’s or armorsmith’s kit, spend 10 minutes repairing damaged equipment. When an effect would permanently damage a weapon or impose a penalty on it, make an Intelligence (Crafting) check at the GM’s DC from the Skill Check DC table. On a success, remove the penalties. You can do this even without proficiency."
+    },
+    "CraftNonChakraEnhancedItem": {
+      "Label": "Craft a Non-Chakra Enhanced Item",
+      "Description": "Craft an item using the Non-Chakra Enhanced Item rules."
+    },
+    "CraftArmorOrWeaponSeals": {
+      "Label": "Craft Armor or Weapon Seals",
+      "Description": "Craft armor or weapon seals using the Craft Armor Seal or Craft Weapon Seal rules."
+    },
+    "IdentifySeals": {
+      "Label": "Identify Seals",
+      "Description": "As a reaction when you see a weapon or armor bearing seals, make an Intelligence (Crafting) check against the highest-ranked seal on the item. The DCs are D 13, C 17, B 21, A 25, and S 29. On a success, you learn which seals are present."
+    },
+    "SuperiorCrafting": {
+      "Label": "Superior Crafting",
+      "Description": "Craft higher-quality armor and weapons using the Non-Chakra Enhanced Item rules."
+    },
+    "EnhancedValue": {
+      "Label": "Enhanced Value",
+      "Description": "For every week of downtime spent crafting under the Non-Chakra Enhanced Item rules, increase the market value of items you can craft by an additional 150 ryo."
+    },
+    "CreateDiversion": {
+      "Label": "Create Diversion",
+      "Description": "As an action, use a gesture, trick, or words to draw attention elsewhere. Make a Charisma (Deception) check against the passive Perception of every creature you are trying to distract. If you succeed against all of them, all other allies gain a 1d6 bonus to their Stealth checks."
+    },
+    "Lie": {
+      "Label": "Lie",
+      "Description": "As an action, tell a lie and make a Charisma (Deception) check against each target’s passive Insight. A target believes you on a success. The GM can adjust for plausibility, particularly for elaborate lies or lies told to large groups. At the GM’s discretion, a target who first believed you can later contest your original result with Wisdom (Insight) or Intelligence (History)."
+    },
+    "Impersonate": {
+      "Label": "Impersonate",
+      "Description": "Adjust your voice and mannerisms to pass as another person or thing, then make a Charisma (Deception) check. Others must beat that result to see through the impersonation unless you make the deception obvious. Creatures very familiar with what you impersonate have advantage on those checks."
+    },
+    "Feint": {
+      "Label": "Feint",
+      "Description": "As a bonus action while engaged with a hostile creature, contest your Charisma (Deception) against its Wisdom (Insight). On a win, add 1d4 to your next melee attack. After you Feint against a creature, your next Feint against it has disadvantage unless you spend one full round without attempting another Feint against it."
+    },
+    "CastGenjutsuScroll": {
+      "Label": "Cast Genjutsu Scroll(s)",
+      "Description": "You can cast Genjutsu from scrolls you find, buy, or make. The maximum rank is D without proficiency, B with Illusions proficiency, or S with at least one Illusions Mastery rank."
+    },
+    "ReadTheEnemyIllusions": {
+      "Label": "Read The Enemy",
+      "Description": "As a reaction when you see an enemy make the hand seals (HS) needed for Genjutsu, make a Wisdom or Intelligence (Illusions) check against its Genjutsu save DC. On a success you identify the jutsu and, until the current turn ends, gain either +2 AC or advantage on the saving throw to resist it."
+    },
+    "IdentifyGenjutsu": {
+      "Label": "Identify Genjutsu",
+      "Description": "To identify a Genjutsu affecting an object, area, or creature, make a Wisdom (Illusions) check against its save DC + 5. Success reveals the jutsu and its effects. If it has a special condition required to end it, you also learn that ordinary means cannot end it."
+    },
+    "SeeThroughLies": {
+      "Label": "See Through Lies",
+      "Description": "As a reaction to a creature telling you something, attempt a Wisdom (Insight) check. The GM should resolve the check secretly even if the target tells the truth. If the target is lying, contest your result with its Charisma (Deception). Success reveals a possible lie, though it may not reveal why. Undeniable evidence can be roleplayed without a roll. After failure, you cannot make another Insight check for the same statement or situation."
+    },
+    "SenseMotive": {
+      "Label": "Sense Motive",
+      "Description": "As an action, choose a creature you can see and use Wisdom (Insight) to assess suspicious behavior, body language, or nervousness. The GM should resolve the check secretly even if the target is behaving normally. If the target is lying, contest your result with its Charisma (Deception). Success helps you understand the target’s likely intentions and any chakra-based effect influencing it. You cannot repeat this against the same creature until the circumstances change significantly, as the GM decides."
+    },
+    "RecallKnowledge": {
+      "Label": "Recall Knowledge",
+      "Description": "As an action or reaction, try to recall information relevant to the current situation. Make an Intelligence (History) check against a DC the GM sets from the Skill Check DC table. Success recalls specific details about the scenario or event."
+    },
+    "Coerce": {
+      "Label": "Coerce",
+      "Description": "Outside combat, threaten a creature you can see and converse with it for at least 1 minute. Contest your Charisma (Intimidation) check against its Wisdom saving throw. The GM can grant circumstance bonuses to either side. On success the creature complies but will likely retaliate. If you win by at least 10, the creature may decide against retaliating in the short term."
+    },
+    "Demoralize": {
+      "Label": "Demoralize",
+      "Description": "As an action, choose a creature you can see within 30 feet and contest your Charisma (Intimidation) against its Wisdom or Charisma (Insight). On a success it gains one rank of Fear against you. After two uses against that creature, you cannot try again against it for 1 hour. If you have two Intimidation Mastery ranks and win by 10 or more, it gains two ranks of Fear instead."
+    },
+    "Study": {
+      "Label": "Study",
+      "Description": "Spend 1 minute studying a memory, object, creature, book, clue, or other source. Make an Intelligence (Investigation) check at the GM’s DC from the Skill Check DC table. On a success, learn one specific fact you sought or that the GM is willing to provide, such as an item, clan, background, affiliation, disposition, or composition."
+    },
+    "Research": {
+      "Label": "Research",
+      "Description": "Spend between 10 minutes and 8 hours researching a topic or lost knowledge. For time spent up to 1 hour, add +1 per 10 minutes. For each hour after the first, add +1d4. Make an Intelligence (Investigation) check at the GM’s DC from the Skill Check DC table. On a success you gain an important piece of lore. The GM is encouraged to set a challenging DC when appropriate."
+    },
+    "AdministerAid": {
+      "Label": "Administer Aid",
+      "Description": "As an action, choose Bleeding, Bruised, or Concussed on another creature and make a DC 15 Wisdom (Medicine) check. On a success remove one rank of the selected condition, plus one additional rank per 5 points above the DC. You can administer aid to the same creature only once per rest."
+    },
+    "TreatWounds": {
+      "Label": "Treat Wounds",
+      "Description": "Spend at least 10 minutes treating an injured living creature with access to a Medicine Kit. This action uses no kit charge and can overlap with charge-based kit effects that take at least 10 minutes. Use Wisdom (Medicine) and compare current HP divided by maximum HP with the thresholds below. On success, choose an eligible healing tier. Each creature can benefit only once per long rest. With at least one Medicine Mastery rank, a result that beats the critical healing DC grants critical healing.\n\nRemaining HP — Success DC and healing / Critical DC and healing\n80%+ — DC 14, 2d8+5 / DC 18, 4d8+5\n60%+ — DC 18, 2d8+10 / DC 22, 4d8+10\n40%+ — DC 22, 3d8+15 / DC 26, 6d8+15\n20%+ — DC 26, 3d10+20 / DC 30, 6d10+20\n10%+ — DC 30, 4d10+25 / DC 34, 8d10+25"
+    },
+    "CastNinjutsuScroll": {
+      "Label": "Cast Ninjutsu Scroll(s)",
+      "Description": "You can cast Ninjutsu from scrolls you find, buy, or make. The maximum rank is D without proficiency, B with Ninshou proficiency, or S with at least one Ninshou Mastery rank."
+    },
+    "ReadTheEnemyNinshou": {
+      "Label": "Read The Enemy",
+      "Description": "As a reaction when you see an enemy make the hand seals (HS) needed for Ninjutsu, make an Intelligence (Ninshou) check against its Ninjutsu save DC. On a success you identify the jutsu and, until the current turn ends, gain either +2 AC or advantage on the saving throw to resist it."
+    },
+    "IdentifyNinjutsu": {
+      "Label": "Identify Ninjutsu",
+      "Description": "To identify a Ninjutsu affecting an object, area, or creature, make an Intelligence (Ninshou) check against its save DC + 5. Success reveals the jutsu and its effects. If it has a special condition required to end it, you also learn that ordinary means cannot end it."
+    },
+    "Search": {
+      "Label": "Search",
+      "Description": "As an action, make a Wisdom (Perception) check against the target’s Stealth result or Notice DC to discern something that is not obvious, such as a concealed object or a hidden creature."
+    },
+    "Perform": {
+      "Label": "Perform",
+      "Description": "As an action, begin a performance. It can influence the DC of later Persuasion, Intimidation, or Insight checks against observers, or slightly alter their attitudes at the GM’s discretion.\n\nUntrained performers can specifically attract commoners, artisans, and Genin. Proficient performers can also attract merchants, minor nobles, and Chunin. At least one Mastery rank can draw high nobility, royalty, or Jonin."
+    },
+    "GatherInformation": {
+      "Label": "Gather Information",
+      "Description": "Spend about 2–3 hours asking around communities, bars, markets, or gathering places. Make a Charisma (Persuasion) check at the GM’s DC from the Skill Check DC table. Success yields one specific fact you sought or that the GM is willing to share."
+    },
+    "MakeImpressionRequest": {
+      "Label": "Make an Impression/Request",
+      "Description": "After at least 1 minute of conversation, flattery, or goodwill, make a Charisma (Persuasion) check against 10 + the target’s Wisdom save bonus. On a success, it grants the request in exchange for something. If you beat the DC by at least 10, it asks for nothing. On a failure it declines, but may offer an alternative that benefits it more."
+    },
+    "Haggle": {
+      "Label": "Haggle",
+      "Description": "When buying an item, make a Charisma (Persuasion) check against the seller’s passive Insight. A success gives a (2d4+5)% discount, or (2d4+10)% if you win by at least 10. The GM may grant advantage or disadvantage based on rarity. On failure you cannot try again with that seller for 24 hours. If you lose by at least 5, the price rises by (2d4+5)%. Each success increases the DC by 5 for the next 24 hours."
+    },
+    "Upsell": {
+      "Label": "Upsell",
+      "Description": "When selling an item, make a Charisma (Persuasion) check against the GM’s DC. On a success the buyer pays 50% more ryo. On failure they offer the base price. On failure by 10 or more, they may lose interest and, if you successfully upsold them in the last hour, demand the extra money back."
+    },
+    "PalmObject": {
+      "Label": "Palm an Object",
+      "Description": "Hide or palm a small unattended object. Make one Dexterity (Sleight of Hand) check against the passive Perception of anyone who is not directly watching. Anyone watching contests with Wisdom (Perception) and notices the attempt if they beat your result."
+    },
+    "Steal": {
+      "Label": "Steal",
+      "Description": "Try to take a small, one-handed object from a creature. You automatically fail if it is in combat or on guard. Make a Dexterity (Sleight of Hand) check against its passive Perception, with −5 if the object is in its pockets or clothing. The GM can apply further penalties for difficult objects. On success take the object with one hand. Others in the room notice if their passive Perception beats your check."
+    },
+    "DisableDeviceTrap": {
+      "Label": "Disable a Device/Trap",
+      "Description": "With a Trapper’s Kit or another toolkit appropriate to the device, make a Dexterity (Sleight of Hand) check against its Disable DC. If it has no listed DC, the GM selects one from the Skill Check DC table. On success you disable the device or trap."
+    },
+    "PickLock": {
+      "Label": "Pick a Lock",
+      "Description": "Use a Security Kit to pick the lock under the Security Toolkit rules."
+    },
+    "Hide": {
+      "Label": "Hide",
+      "Description": "Use cover, heavy obscurement, or darkness and make a Dexterity (Stealth) check against the passive Perception of creatures unaware of you. You do not need to reroll while you stay still and do not Sneak. A creature that knows you are present but lacks your location can Search. You cannot hide from a creature that sees you. Noise gives away your location. An invisible creature can try to hide but must still stay quiet, and signs of its passage can be noticed. If a hostile creature sees you, its allies learn where you are.\n\nObserved/Seen: Creatures see you, and you get no Hidden or Undetected benefit.\nHidden/Unseen/Aware: Creatures know you are present, but cannot see or locate you without Search.\nUnaware/Undetected: Creatures do not know you are present or where you are. You can surprise them."
+    },
+    "Sneak": {
+      "Label": "Sneak",
+      "Description": "While Hidden or Undetected, move up to half speed and make a Dexterity (Stealth) check. This also works while burrowing, climbing, flying, or swimming. Compare the result to the passive Perception of creatures within 30 feet. They become aware of your presence on a failure, even if they cannot immediately see you. If they actively look for you, make another Dexterity (Stealth) check against their Wisdom (Perception). On a success you stay Unseen. On a failure they know your location and you become Observed. Do not repeat the Sneak check unless another effect calls for it."
+    },
+    "SenseDirection": {
+      "Label": "Sense Direction",
+      "Description": "Once a day or every 8 hours, as the GM decides, use landmarks and natural cues to make a Wisdom (Survival) check against the GM’s DC. Success tells you the cardinal directions and your position on a local map. Unfamiliar places may require proficiency, and a totally foreign or alien environment may impose disadvantage.\n\nUntrained: cardinal directions or a natural forest. Proficient: a featureless desert, hedge maze, or foreign country. At least two Mastery ranks: an alien world, shifting dream realm, alternate reality, or another dimension."
+    },
+    "CoverTracks": {
+      "Label": "Cover Tracks",
+      "Description": "Cover your tracks while traveling at half speed. You make no check. A pursuer must make a Survival check against your passive Survival, which equals 10 + your Survival bonus."
+    },
+    "Track": {
+      "Label": "Track",
+      "Description": "Follow a single creature’s tracks at up to half travel speed. Make a Wisdom (Survival) check against the target’s passive Survival, its Stealth result, or a DC the GM sets from the Skill Check DC table. On a success you can track the creature for up to 1 hour before repeating the check."
+    },
+    "ReadTheEnemyMartialArts": {
+      "Label": "Read The Enemy",
+      "Description": "As a reaction when you see an enemy use the complex body movements (M) needed for Taijutsu or Bukijutsu, use Strength (Athletics) or Intelligence (Martial Arts) against its Taijutsu save DC. On a success you identify the jutsu and, until the current turn ends, gain either +2 AC or advantage on the saving throw to resist it."
+    },
+    "IdentifyTaijutsuBukijutsu": {
+      "Label": "Identify Taijutsu/Bukijutsu",
+      "Description": "To identify a Taijutsu or Bukijutsu affecting an object, area, or creature, make a Strength or Intelligence (Martial Arts) check against its save DC + 5. Success reveals the jutsu and its effects. If a special condition is required to end it, you also learn that ordinary means cannot end it."
     }
   },
   "Hardcore": {

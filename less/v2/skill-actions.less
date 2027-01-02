@@ -80,6 +80,7 @@
     color: var(--color-text-primary);
     font: 700 var(--font-size-13) / 1.2 var(--dnd5e-font-roboto-condensed);
     text-align: center;
+    overflow-wrap: anywhere;
 
     &:is(:hover, :focus-visible, [aria-pressed="true"]) {
       background: color-mix(in srgb, var(--dnd5e-color-gold) 16%, var(--skill-actions-background));
@@ -98,18 +99,20 @@
     border-top: 1px solid var(--skill-actions-border);
     font-size: var(--font-size-12);
     line-height: 1.35;
+    white-space: pre-line;
 
     &:empty { display: none; }
   }
 
   .skill-action-controls:not([hidden]) {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: end;
     align-items: center;
     gap: 6px;
     margin-top: 7px;
 
-    label {
+    label:not([hidden]) {
       display: flex;
       align-items: center;
       gap: 5px;
@@ -117,6 +120,8 @@
     }
 
     input { width: 54px; }
+    .skill-action-check-choice { flex: 1 0 100%; }
+    select { min-width: 0; flex: 1; }
     > button { width: auto; padding-inline: 10px; }
   }
 }
