@@ -51,11 +51,11 @@ export async function useSkillAction(actor, key, dc, event) {
 /**
  * Roll a skill action for the character who used it and resolve any explicit failed-check effect.
  */
-export async function rollSkillAction(actor, action, target, event) {
+export async function rollSkillAction(actor, action, target, event, messageId) {
   if ( !canUseSkillAction(actor, action) ) return;
   const rolls = await actor.rollSkill({ event, target, ability: action.ability, skill: action.skill }, {
     options: { chooseAbility: false }
-  });
+  }, { data: { flags: { n5eb: { originatingMessage: messageId } } } });
   if ( action.proneOnFailure && rolls?.[0]?.isFailure ) {
     await actor.toggleStatusEffect("prone", { active: true });
   }

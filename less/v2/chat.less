@@ -1233,7 +1233,7 @@ enchantment-application {
 }
 
 
-/* Paired attack, save and damage results linked to the original activity card. */
+/* Roll results linked to the original activity card. */
 :is(.chat-popout, #chat-log, .chat-log) > .message.n5eb-linked-roll-source {
   display: none;
 }
@@ -1266,6 +1266,7 @@ enchantment-application {
 
   .n5eb-combat-roll-cell:is(.attack, .save) > .message-content > .dice-roll { grid-column: 1; }
   .n5eb-combat-roll-cell.damage > .message-content > .dice-roll { grid-column: 2; }
+  .n5eb-combat-roll-cell.skill > .message-content > .dice-roll { grid-column: 1 / -1; }
 
   /* The individual result heading is already represented by its activity card. */
   .n5eb-combat-roll-cell .chat-card > .description { display: none; }
