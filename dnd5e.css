@@ -21407,6 +21407,7 @@ document-embed.spells ul li {
   color: var(--color-text-primary);
   font: 700 var(--font-size-13) / 1.2 var(--dnd5e-font-roboto-condensed);
   text-align: center;
+  overflow-wrap: anywhere;
 }
 .dnd5e2.sheet.actor.character .skills n5eb-skill-actions .skill-action-card:is(:hover, :focus-visible, [aria-pressed="true"]) {
   background: color-mix(in srgb, var(--dnd5e-color-gold) 16%, var(--skill-actions-background));
@@ -21422,18 +21423,20 @@ document-embed.spells ul li {
   border-top: 1px solid var(--skill-actions-border);
   font-size: var(--font-size-12);
   line-height: 1.35;
+  white-space: pre-line;
 }
 .dnd5e2.sheet.actor.character .skills n5eb-skill-actions .skill-action-description:empty {
   display: none;
 }
 .dnd5e2.sheet.actor.character .skills n5eb-skill-actions .skill-action-controls:not([hidden]) {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: end;
   align-items: center;
   gap: 6px;
   margin-top: 7px;
 }
-.dnd5e2.sheet.actor.character .skills n5eb-skill-actions .skill-action-controls:not([hidden]) label {
+.dnd5e2.sheet.actor.character .skills n5eb-skill-actions .skill-action-controls:not([hidden]) label:not([hidden]) {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -21441,6 +21444,13 @@ document-embed.spells ul li {
 }
 .dnd5e2.sheet.actor.character .skills n5eb-skill-actions .skill-action-controls:not([hidden]) input {
   width: 54px;
+}
+.dnd5e2.sheet.actor.character .skills n5eb-skill-actions .skill-action-controls:not([hidden]) .skill-action-check-choice {
+  flex: 1 0 100%;
+}
+.dnd5e2.sheet.actor.character .skills n5eb-skill-actions .skill-action-controls:not([hidden]) select {
+  min-width: 0;
+  flex: 1;
 }
 .dnd5e2.sheet.actor.character .skills n5eb-skill-actions .skill-action-controls:not([hidden]) > button {
   width: auto;

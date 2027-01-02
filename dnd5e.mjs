@@ -35784,26 +35784,145 @@ class BaseCheckActivityData extends BaseActivityData {
   }
 }
 
+const ACTIONS_BY_SKILL = {
+  acr: {
+    MaintainBalance: { proneOnFailure: true },
+    CatFall: { activation: "reaction", proficient: true },
+    SqueezeThrough: { proficient: true }
+  },
+  ani: {
+    CalmAnimal: { activation: "reaction" },
+    TameAnimal: { proficient: true },
+    TrainAnimal: { activation: "special", mastery: 1, dc: 25 }
+  },
+  ath: {
+    Trip: { activation: "special" },
+    Grapple: {},
+    Shove: { activation: "special" },
+    Disarm: { activation: "special", proficient: true }
+  },
+  ccl: {
+    MaintainFocus: { proficient: true },
+    SuppressChakra: { activation: "minute", time: 1, proficient: true },
+    DrawReserves: { activation: "minute", time: 10, mastery: 1, dc: 20 }
+  },
+  cra: {
+    BasicRepair: { activation: "minute", time: 10 },
+    CraftNonChakraEnhancedItem: { activation: "special", proficient: true, utility: true },
+    CraftArmorOrWeaponSeals: { activation: "special", proficient: true, utility: true },
+    IdentifySeals: { activation: "reaction", proficient: true },
+    SuperiorCrafting: { activation: "special", mastery: 1, utility: true },
+    EnhancedValue: { activation: "special", mastery: 1, utility: true }
+  },
+  dec: {
+    CreateDiversion: {},
+    Lie: {},
+    Impersonate: { activation: "special", proficient: true },
+    Feint: { activation: "bonus", mastery: 1 }
+  },
+  ill: {
+    CastGenjutsuScroll: { activation: "special", utility: true },
+    ReadTheEnemyIllusions: { activation: "reaction", proficient: true, checks: [
+      { skill: "ill", ability: "wis" }, { skill: "ill", ability: "int" }
+    ] },
+    IdentifyGenjutsu: { activation: "special", proficient: true }
+  },
+  ins: {
+    SeeThroughLies: { activation: "reaction" },
+    SenseMotive: { proficient: true }
+  },
+  his: {
+    RecallKnowledge: { activation: "special" }
+  },
+  itm: {
+    Coerce: { activation: "minute", time: 1 },
+    Demoralize: { proficient: true }
+  },
+  inv: {
+    Study: { activation: "minute", time: 1 },
+    Research: { activation: "special", proficient: true }
+  },
+  med: {
+    AdministerAid: { dc: 15 },
+    TreatWounds: { activation: "minute", time: 10, proficient: true }
+  },
+  nsh: {
+    CastNinjutsuScroll: { activation: "special", utility: true },
+    ReadTheEnemyNinshou: { activation: "reaction", proficient: true },
+    IdentifyNinjutsu: { activation: "special", proficient: true }
+  },
+  prc: {
+    Search: {}
+  },
+  prf: {
+    Perform: { utility: true }
+  },
+  per: {
+    GatherInformation: { activation: "special" },
+    MakeImpressionRequest: { activation: "minute", time: 1 },
+    Haggle: { activation: "special", proficient: true },
+    Upsell: { activation: "special", mastery: 1 }
+  },
+  slt: {
+    PalmObject: { activation: "special" },
+    Steal: { activation: "special" },
+    DisableDeviceTrap: { proficient: true },
+    PickLock: { activation: "special", proficient: true, utility: true }
+  },
+  ste: {
+    Hide: {},
+    Sneak: { activation: "special" }
+  },
+  sur: {
+    SenseDirection: { activation: "special" },
+    CoverTracks: { activation: "special", proficient: true, utility: true },
+    Track: { activation: "special", proficient: true }
+  },
+  mar: {
+    ReadTheEnemyMartialArts: { activation: "reaction", proficient: true, checks: [
+      { skill: "ath", ability: "str" }, { skill: "mar", ability: "int" }
+    ] },
+    IdentifyTaijutsuBukijutsu: { activation: "special", proficient: true, checks: [
+      { skill: "mar", ability: "str" }, { skill: "mar", ability: "int" }
+    ] }
+  }
+};
+
 /**
- * Skill actions available from character sheets.
+ * Skill action definitions keyed by the identifiers stored on temporary features.
  */
-const skillActions = new Map([
-  ["MaintainBalance", { skill: "acr", ability: "dex", activation: "action", proneOnFailure: true }],
-  ["CatFall", { skill: "acr", ability: "dex", activation: "reaction", proficient: true }],
-  ["SqueezeThrough", { skill: "acr", ability: "dex", activation: "action", proficient: true }]
-]);
+const skillActions = new Map(Object.entries(ACTIONS_BY_SKILL).flatMap(([skill, actions]) =>
+  Object.entries(actions).map(([key, action]) => [key, { skill, activation: "action", ...action }])
+));
+
+/**
+ * List action identifiers for one skill in the same order as the rules.
+ */
+function getSkillActionKeys(skill) {
+  return Object.keys(Object.hasOwn(ACTIONS_BY_SKILL, skill) ? ACTIONS_BY_SKILL[skill] : {});
+}
+
+/**
+ * List legal roll combinations, including alternative abilities or skills specified by an action.
+ */
+function getSkillActionChecks(action) {
+  if ( action.utility ) return [];
+  return action.checks ?? [{ skill: action.skill, ability: CONFIG.DND5E.skills[action.skill].ability }];
+}
 
 /**
  * Whether an actor can use a skill action.
  */
 function canUseSkillAction(actor, action) {
-  return !!actor?.isOwner && (!action.proficient || (actor.system.skills?.[action.skill]?.value >= 1));
+  if ( !actor?.isOwner || !action ) return false;
+  const training = actor.system.skills?.[action.skill];
+  return (!action.proficient || (training?.value >= 1)) && (!action.mastery || (training?.mastery >= action.mastery));
 }
 
 /**
- * Use a temporary feature with a native Check activity, without adding it to the actor's items.
+ * Use a temporary feature with a native Check or Utility activity.
  */
-async function useSkillAction(actor, key, dc, event) {
+async function useSkillAction(actor, key, { dc, checkIndex=0, event }={}) {
   const action = skillActions.get(key);
   if ( !action || !canUseSkillAction(actor, action) ) return;
 
@@ -35811,19 +35930,25 @@ async function useSkillAction(actor, key, dc, event) {
   const activityId = foundry.utils.randomID();
   const name = game.i18n.localize(`N5EB.SkillAction.${key}.Label`);
   const description = game.i18n.localize(`N5EB.SkillAction.${key}.Description`);
-  const html = `<p>${foundry.utils.escapeHTML(description)}</p>`;
+  const html = description.split("\n\n").map(section => {
+    return `<p>${foundry.utils.escapeHTML(section).replaceAll("\n", "<br>")}</p>`;
+  }).join("");
+  const checks = getSkillActionChecks(action);
+  const check = checks[checkIndex] ?? checks[0];
+  const target = action.dc ?? (Number.isInteger(dc) && (dc > 0) ? dc : null);
+  const activity = {
+    _id: activityId, type: check ? "check" : "utility",
+    activation: { type: action.activation, value: action.time ?? 1 }
+  };
+  if ( check ) activity.check = {
+    ability: check.ability, associated: [check.skill], dc: { formula: target ? String(target) : "" }
+  };
   const item = new Item.implementation({
     _id: id, name, type: "feat", img: CONFIG.DND5E.skills[action.skill].icon,
     flags: { n5eb: { skillAction: key } },
     system: {
       description: { value: html, chat: html },
-      activities: {
-        [activityId]: {
-          _id: activityId, type: "check",
-          activation: { type: action.activation, value: 1 },
-          check: { ability: action.ability, associated: [action.skill], dc: { formula: dc ? String(dc) : "" } }
-        }
-      }
+      activities: { [activityId]: activity }
     }
   }, { parent: actor });
   item.prepareFinalAttributes();
@@ -35837,9 +35962,12 @@ async function useSkillAction(actor, key, dc, event) {
 /**
  * Roll a skill action for the character who used it and resolve any explicit failed-check effect.
  */
-async function rollSkillAction(actor, action, target, event, messageId) {
+async function rollSkillAction(actor, action, { skill, ability, target, event, messageId }) {
   if ( !canUseSkillAction(actor, action) ) return;
-  const rolls = await actor.rollSkill({ event, target, ability: action.ability, skill: action.skill }, {
+  const checks = getSkillActionChecks(action);
+  const check = checks.find(option => (option.skill === skill) && (option.ability === ability)) ?? checks[0];
+  if ( !check ) return;
+  const rolls = await actor.rollSkill({ event, target, ability: check.ability, skill: check.skill }, {
     options: { chooseAbility: false }
   }, { data: { flags: { n5eb: { originatingMessage: messageId } } } });
   if ( action.proneOnFailure && rolls?.[0]?.isFailure ) {
@@ -35939,7 +36067,10 @@ class CheckActivity extends ActivityMixin(BaseCheckActivityData) {
     const skillAction = skillActions.get(this.item.getFlag("n5eb", "skillAction"));
     if ( skillAction ) {
       const dc = Number(target.dataset.dc);
-      return rollSkillAction(message.getAssociatedActor(), skillAction, dc || this.check.dc.value, event, message.id);
+      return rollSkillAction(message.getAssociatedActor(), skillAction, {
+        skill: this.check.associated.first(), ability: this.check.ability,
+        target: skillAction.dc ?? (dc || this.check.dc.value), event, messageId: message.id
+      });
     }
 
     const targets = getSceneTargets();
@@ -84342,15 +84473,22 @@ class SkillActionsElement extends HTMLElement {
     }
 
     const popup = this.querySelector(":scope > .skill-actions-popover");
-    if ( !popup ) return;
+    const keys = getSkillActionKeys(this.dataset.skill);
+    if ( !popup || !keys.length ) return;
+    this.#renderCards(popup, keys);
     button.popoverTargetElement = popup;
     popup.addEventListener("toggle", event => {
-      if ( event.newState === "open" ) this.#positionPopup(button, popup);
+      if ( event.newState === "open" ) {
+        this.#positionPopup(button, popup);
+        const selected = popup.querySelector('.skill-action-card[aria-pressed="true"]');
+        if ( selected ) popup.querySelector(".skill-action-use").disabled
+          = !canUseSkillAction(this.#actor, skillActions.get(selected.dataset.skillAction));
+      }
       else delete popup.dataset.placement;
     }, options);
     popup.addEventListener("click", event => this.#selectAction(event, popup), options);
     const dcInput = popup.querySelector('input[type="number"]');
-    dcInput.addEventListener("change", event => event.stopPropagation(), options);
+    popup.addEventListener("change", event => event.stopPropagation(), options);
     dcInput.addEventListener("keydown", event => {
       if ( event.key !== "Enter" ) return;
       event.preventDefault();
@@ -84360,9 +84498,11 @@ class SkillActionsElement extends HTMLElement {
       if ( !dcInput.reportValidity() ) return;
       const card = popup.querySelector('.skill-action-card[aria-pressed="true"]');
       const key = card?.dataset.skillAction;
-      if ( !key ) return;
+      if ( !key || !canUseSkillAction(this.#actor, skillActions.get(key)) ) return;
       popup.hidePopover();
-      useSkillAction(this.#actor, key, dcInput.valueAsNumber, event).catch(error => {
+      useSkillAction(this.#actor, key, {
+        dc: dcInput.valueAsNumber, checkIndex: popup.querySelector("select").selectedIndex, event
+      }).catch(error => {
         Hooks.onError("SkillActionsElement#use", error, { log: "error", notify: "error" });
       });
     }, options);
@@ -84411,6 +84551,26 @@ class SkillActionsElement extends HTMLElement {
     popup.dataset.placement = above ? "above" : "below";
   }
 
+  #renderCards(popup, keys) {
+    const cards = keys.map(key => {
+      const action = skillActions.get(key);
+      const button = this.ownerDocument.createElement("button");
+      const label = this.ownerDocument.createElement("span");
+      const tier = this.ownerDocument.createElement("small");
+      const requirement = action.mastery ? "RequiresMastery"
+        : action.proficient ? "RequiresProficiency" : "AnyProficiency";
+      button.type = "button";
+      button.className = "skill-action-card";
+      button.dataset.skillAction = key;
+      button.setAttribute("aria-pressed", "false");
+      label.textContent = game.i18n.localize(`N5EB.SkillAction.${key}.Label`);
+      tier.textContent = game.i18n.localize(`N5EB.SkillAction.${requirement}`);
+      button.append(label, tier);
+      return button;
+    });
+    popup.querySelector(".skill-actions-grid").replaceChildren(...cards);
+  }
+
   #selectAction(event, popup) {
     const card = event.target.closest(".skill-action-card");
     if ( !card ) return;
@@ -84423,9 +84583,28 @@ class SkillActionsElement extends HTMLElement {
     else {
       card.setAttribute("aria-pressed", "true");
       const key = card.dataset.skillAction;
+      const action = skillActions.get(key);
       description.textContent = game.i18n.localize(`N5EB.SkillAction.${key}.Description`);
-      controls.querySelector("input").value = "";
-      controls.querySelector("button").disabled = !canUseSkillAction(this.#actor, skillActions.get(key));
+      controls.querySelector("button").disabled = !canUseSkillAction(this.#actor, action);
+      const dcLabel = controls.querySelector(".skill-action-dc");
+      const input = dcLabel.querySelector("input");
+      dcLabel.hidden = action.utility === true;
+      dcLabel.querySelector("span").textContent = game.i18n.localize(action.dc
+        ? "DND5E.AbbreviationDC" : "N5EB.SkillAction.DC");
+      input.value = action.dc ?? "";
+      input.readOnly = !!action.dc;
+      const choices = controls.querySelector(".skill-action-check-choice");
+      const checks = getSkillActionChecks(action);
+      choices.hidden = checks.length < 2;
+      const options = checks.map(check => {
+        const option = this.ownerDocument.createElement("option");
+        option.textContent = game.i18n.format("EDITOR.DND5E.Inline.SpecificCheck", {
+          ability: CONFIG.DND5E.abilities[check.ability].label,
+          type: CONFIG.DND5E.skills[check.skill].label
+        });
+        return option;
+      });
+      choices.querySelector("select").replaceChildren(...options);
     }
   }
 }

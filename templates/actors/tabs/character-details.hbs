@@ -247,46 +247,30 @@
     <div class="passive">{{ passive }}</div>
     {{/if}}
     {{#if showSkillActions}}
-    <n5eb-skill-actions>
+    <n5eb-skill-actions data-skill="{{ key }}">
         <button type="button" class="gold-button" aria-label="{{ localize 'N5EB.SkillActions' }}">
             <i class="fas fa-star" inert></i>
         </button>
-        {{#if (eq key "acr")}}
         <div class="skill-actions-popover" popover="auto" role="group" aria-label="{{ label }}">
             <div class="skill-actions-content">
-                <div class="skill-actions-grid">
-                    {{> ".skill-action-card" title="N5EB.SkillAction.MaintainBalance.Label"
-                        action="MaintainBalance"
-                        proficiency="N5EB.SkillAction.AnyProficiency" }}
-                    {{> ".skill-action-card" title="N5EB.SkillAction.CatFall.Label"
-                        action="CatFall"
-                        proficiency="N5EB.SkillAction.RequiresProficiency" }}
-                    {{> ".skill-action-card" title="N5EB.SkillAction.SqueezeThrough.Label"
-                        action="SqueezeThrough"
-                        proficiency="N5EB.SkillAction.RequiresProficiency" }}
-                </div>
+                <div class="skill-actions-grid"></div>
                 <p class="skill-action-description" aria-live="polite"></p>
                 <div class="skill-action-controls" hidden>
-                    <label>
-                        {{ localize "N5EB.SkillAction.DC" }}
+                    <label class="skill-action-check-choice" hidden>
+                        {{ localize "N5EB.SkillAction.CheckChoice" }}
+                        <select></select>
+                    </label>
+                    <label class="skill-action-dc">
+                        <span>{{ localize "N5EB.SkillAction.DC" }}</span>
                         <input type="number" min="1" step="1" inputmode="numeric">
                     </label>
                     <button type="button" class="skill-action-use">{{ localize "DND5E.Use" }}</button>
                 </div>
             </div>
         </div>
-        {{/if}}
     </n5eb-skill-actions>
     {{/if}}
 </li>
-{{/inline}}
-
-{{#*inline ".skill-action-card"}}
-<button type="button" class="skill-action-card" aria-pressed="false"
-        data-skill-action="{{ action }}">
-    <span>{{ localize title }}</span>
-    <small>{{ localize proficiency }}</small>
-</button>
 {{/inline}}
 
 {{#*inline ".ability-prof"}}
